@@ -15,7 +15,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const domains={Hex:'Cube (Hex)',Tet:'Tetrahedron (Tet)',Quad:'Quadrilateral (Quad)',Triangle:'Triangle'};
 const periods=['unit_x_len','unit_y_len','unit_z_len'];
 const signature=params=>stringifyNumericJson(params);
-const fieldKeys=type=>isMeshType(type)?['meshfile',...(type==='ConformalLattice'?['la_name']:[]),'k','field_mode']:['ladomain',...(type==='strut'?['pts','cnnt']:type.startsWith('TPMS')?[...periods,'expr']:['file'])];
+const fieldKeys=type=>isMeshType(type)?['meshfile',...(type==='ConformalLattice'?['la_name','ExportFEAMeshFile']:[]),'k','field_mode']:['ladomain',...(type==='strut'?['pts','cnnt']:type.startsWith('TPMS')?[...periods,'expr']:['file'])];
 
 // Draft values belong to the definition object, rather than a transient DOM tree.
 // This preserves unfinished edits through selection, viewer and language updates.
@@ -44,6 +44,7 @@ export function createLatticeDefinitionEditor(options){
       if(value===state.originalValues[key])continue;
       if(['pts','cnnt'].includes(key))definition.definition[key]=parseNumericJson(value);
       else if(key==='k'){if(value.trim())setNumber(definition.definition,key,value,'float');else delete definition.definition[key];}
+      else if(key==='ExportFEAMeshFile'&&!value.trim())delete definition.definition[key];
       else definition.definition[key]=value.trim();
     }
     const error=definitionError(definition);if(error)throw Error(error);
@@ -79,7 +80,13 @@ export function createLatticeDefinitionEditor(options){
       else cell+='<p class="field-help">Create referenced grid fields earlier with OP_Fit_GridField. Expressions are evaluated by Artisan.</p>';
     }else if(mesh){
       cell=field(state,'meshfile','Mesh file or mesh variable',{path:true,help:'Use a mesh file or a mesh variable created earlier in the workflow.'});
-      if(type==='ConformalLattice')cell+=field(state,'la_name','Unit lattice',{picker:true,help:'Match the unit-cell reference domain to the mesh.'});
+      if(type==='ConformalLattice'){
+        cell+=field(state,'la_name','Unit lattice',{picker:true,help:'Match the unit-cell reference domain to the mesh.'});
+        cell+=field(state,'ExportFEAMeshFile','FEA mesh output (optional)',{
+          path:true,
+          help:'Choose an Abaqus .inp output. Add_Lattice writes beams for strut cells or shells for TPMS cells when it uses this definition. Leave blank to skip FEA export.',
+        });
+      }
       const mode=state.values.field_mode,validMode=['band','full'].includes(mode);
       advanced=`<div class="field"><label for="lattice-field_mode">Strut field mode</label><select id="lattice-field_mode" data-lattice-field="field_mode" data-kind="text" aria-describedby="lattice-field-mode-help">${validMode?'':`<option value="${esc(mode)}" selected disabled>Choose a field mode</option>`}<option value="band" ${mode==='band'?'selected':''}>Band (default)</option><option value="full" ${mode==='full'?'selected':''}>Full field</option></select><p class="field-help" id="lattice-field-mode-help">Band uses local regions. Full completes distant values for later offsets. Applies to struts.</p></div>`+field(state,'k','Joint smoothing (k)',{number:true,help:'0 means no smoothing. Higher values blend joints and add material.'});
     }else{
@@ -153,7 +160,7 @@ export function createLatticeDefinitionEditor(options){
     q('#export-lattice').onclick=async()=>{try{if(applyOne(params))await options.onExport(params);}catch(error){report(error);}};
     q('#delete-lattice').onclick=()=>options.onRemove(params);
     host.querySelectorAll('[data-ld-use-step]').forEach(button=>button.onclick=()=>options.onNavigate(button.dataset.ldUseStep));
-    host.querySelectorAll('[data-lattice-browse]').forEach(button=>button.onclick=async()=>{try{const key=button.dataset.latticeBrowse,input=q('#lattice-'+key),path=await options.onBrowse(key);
+    host.querySelectorAll('[data-lattice-browse]').forEach(button=>button.onclick=async()=>{try{const key=button.dataset.latticeBrowse,input=q('#lattice-'+key),path=await options.onBrowse(key,input.value);
       if(path&&current===params&&input.isConnected){input.value=path;if(key==='la_name'){input.style.display='';q('#lattice-la_name-select').value='';}update(input);}
     }catch(error){report(error);}});
     // Keep the local action menu out of the way after a choice.

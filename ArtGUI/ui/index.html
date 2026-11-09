@@ -74,8 +74,37 @@
 
     <aside class="panel project-panel">
 
-      <div class="panel-heading"><div><h2>Project</h2><p>Geometry and project files</p></div></div>
-
+      <div class="panel-heading"><h2>Project</h2><div class="project-heading-actions"><button class="button" id="project-settings-button">Settings</button><button class="button" id="project-collapse" aria-expanded="true" aria-controls="project-tree">Collapse</button></div></div>
+      <div class="project-tools">
+        <div class="project-search-row">
+          <input id="project-search" type="search" placeholder="Search project" aria-label="Search project">
+          <details id="project-add">
+            <summary class="button primary">Add…</summary>
+            <div class="project-add-menu">
+              <strong>Models</strong>
+              <button type="button" data-project-add="source">Load source</button>
+              <button type="button" data-project-add="result">Load result</button>
+              <button type="button" data-project-add="geometry">Reference geometry</button>
+              <strong>Fields &amp; data</strong>
+              <button type="button" data-project-add="field">HDF5 field</button>
+              <button type="button" data-project-add="points">CSV point cloud</button>
+              <button type="button" data-project-add="support">Supporting file</button>
+              <strong>Definitions</strong>
+              <button type="button" data-project-add="mesh">New mesh or conformal lattice</button>
+              <button type="button" data-project-add="cell">New custom unit cell</button>
+              <button type="button" data-project-add="mld">Import .mld…</button>
+              <button type="button" data-project-add="txt">Import .txt…</button>
+            </div>
+          </details>
+        </div>
+        <div class="project-filters" role="group" aria-label="Project object type">
+          <button type="button" data-project-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-project-filter="models" aria-pressed="false">Models</button>
+          <button type="button" data-project-filter="data" aria-pressed="false">Data</button>
+          <button type="button" data-project-filter="definitions" aria-pressed="false">Definitions</button>
+        </div>
+      </div>
+      <div id="project-object-actions" popover role="dialog" aria-label="Project object actions"></div>
       <div class="tree" id="project-tree"></div>
 
       <div class="side-note"><span class="status-dot"></span><span>Artisan engine</span><span class="note-value" id="backend-indicator">Not connected</span></div>

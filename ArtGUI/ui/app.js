@@ -1,5 +1,7 @@
+import {createSeedPointsEditor} from './seed-points-editor.js';
+import {expressionSpec,renderExpressionEditor,bindExpressionEditor} from './expression-editor.js';
 import {createFieldMergeEditor} from './field-merge-editor.js';
-import {fieldMergeKeyword,fieldMergeKeys,fieldMergeModeKeys,fieldMergeWorkflowError,fieldMergePreviewWorkflow,fieldMergeFingerprint} from './field-merge-model.js';
+import {earlierMergeFields,fieldMergeKeyword,fieldMergeKeys,fieldMergeModeKeys,fieldMergeWorkflowError,fieldMergePreviewWorkflow,fieldMergeFingerprint} from './field-merge-model.js';
 import {createGeometryFieldEditor} from './geometry-field-editor.js';
 import {geometryFieldKeywords,geometryFieldTitles,geometryFieldWorkflowError,geometryFieldPreviewWorkflow,geometryFieldFingerprint,isDistanceField} from './geometry-field-model.js';
 import {workflowPanelSubtitle} from './workflow-panel-subtitle.js';
@@ -403,6 +405,22 @@ let viewerReady = Promise.resolve();
     removeReference:id=>{doc.ArtGUI.pointClouds=doc.ArtGUI.pointClouds.filter(r=>r.id!==id);if(selected==='points:'+id)selected='setup';markDirty();},
     onSelect:id=>{selected='points:'+id;refreshAll();},onChange:()=>{refreshTree();if(selected?.startsWith('points:'))refreshProperties();},onReferenceChanged:markDirty,
     showModal,closeModal,toast,ready:()=>viewerReady,pauseMemory:(assessment,signal)=>pauseFullDetailMemory(assessment,previewRequest,signal)});
+  const seedPointsEditor=createSeedPointsEditor({
+    references:()=>doc.ArtGUI?.pointClouds||[],
+    readCloud:(...args)=>pointCloudInspector.readSeeds(...args),
+    getViewer:()=>viewer,
+    showOverlay:async(result,cloudId,current)=>{
+      const {showSeedOverlay}=await import('./seed-points-overlay.js');
+      return current()&&viewer?showSeedOverlay(viewer,result,cloudId):null;
+    },
+    onCommit:(params,points)=>{params.start_points=points;markDirty();},
+    onClose:()=>{seedPointsEditor.close();refreshProperties();$('properties-content').querySelector('[data-edit-seeds]')?.focus();},
+  });
+  function openSeedPoints(params){
+    $('properties-title').textContent='Seed Points';
+    $('properties-subtitle').textContent='SDF Vector Field Line Mesh';
+    seedPointsEditor.open($('properties-content'),params);
+  }
   function nameForPath(p){return String(p||'').split(/[\\/]/).pop()||'No geometry selected';}
   function workflowJson(value=doc){return stringifyNumericJson(value)+'\n';}
   function normalizeWorkflow(value){
@@ -452,12 +470,10 @@ let viewerReady = Promise.resolve();
   function latticeDefinitions(){return stepKeys().filter(k=>doc.WorkFlow[k]?.Define_Lattice).map(key=>({key,params:doc.WorkFlow[key].Define_Lattice}));}
   function latticeTree(){
     const definitions=latticeDefinitions(),refs=[...new Set(latticeReferences(doc).map(r=>r.value).filter(v=>/\.(txt|mld)$/i.test(v)))];
-    return [true,false].map(mesh=>`<div class="tree-group"><div class="project-group-heading"><span class="tree-label">${mesh?'Mesh / Conformal lattices':'Custom unit cells'}</span><button class="text-button" data-new-lattice="${mesh?'mesh':'cell'}" aria-label="Add ${mesh?'mesh or conformal lattice':'custom unit cell'}">＋ Add</button></div>${definitions.filter(({params})=>isMeshType(params.definition?.type)===mesh).map(({key,params})=>`<button class="tree-item project-file ${selected===key?'active':''}" data-lattice-step="${esc(key)}"><span class="project-file-text"><strong translate="no">${esc(params.la_name)}</strong><small>${esc(definitionTypes[params.definition?.type]||params.definition?.type||'Definition')}</small></span></button>`).join('')}${refs.filter(v=>/\.mld$/i.test(v)===mesh).map(v=>`<button class="tree-item project-file" data-lattice-reference="${esc(v)}" title="${esc(v)}"><span class="project-file-text"><strong translate="no">${esc(nameForPath(v))}</strong><small>External definition · import to edit</small></span></button>`).join('')}<button class="text-button lattice-import" data-import-lattice="${mesh?'mesh':'cell'}">Import .${mesh?'mld':'txt'}…</button></div>`).join('');
+    return [true,false].map(mesh=>`${definitions.filter(({params})=>isMeshType(params.definition?.type)===mesh).map(({key,params})=>`<button class="tree-item project-file ${selected===key?'active':''}" data-lattice-step="${esc(key)}"><span class="tree-icon">${operationIcon(mesh?'network':'boxes')}</span><span class="project-file-text"><strong translate="no">${esc(params.la_name)}</strong><small>${esc(definitionTypes[params.definition?.type]||params.definition?.type||'Definition')}</small></span></button>`).join('')}${refs.filter(v=>/\.mld$/i.test(v)===mesh).map(v=>`<button class="tree-item project-file" data-lattice-reference="${esc(v)}" title="${esc(v)}"><span class="tree-icon">${operationIcon(mesh?'network':'boxes')}</span><span class="project-file-text"><strong translate="no">${esc(nameForPath(v))}</strong><small>External definition · import to edit</small></span></button>`).join('')}`).join('');
   }
   function bindLatticeTree(){
-    $('project-tree').querySelectorAll('[data-new-lattice]').forEach(b=>b.onclick=()=>newLatticeDialog(b.dataset.newLattice==='mesh'));
     $('project-tree').querySelectorAll('[data-lattice-step]').forEach(b=>b.onclick=()=>{selected=b.dataset.latticeStep;refreshAll();});
-    $('project-tree').querySelectorAll('[data-import-lattice]').forEach(b=>b.onclick=()=>importLattice(null,b.dataset.importLattice));
     $('project-tree').querySelectorAll('[data-lattice-reference]').forEach(b=>b.onclick=()=>importLattice(b.dataset.latticeReference));
   }
   function latticeNameError(name,params=null){
@@ -560,7 +576,11 @@ let viewerReady = Promise.resolve();
     onRemove:()=>removeStep(),
     onNavigate:key=>{selected=key;refreshAll();},
     onReveal:params=>{const key=stepKeys().find(k=>doc.WorkFlow[k]?.Define_Lattice===params);if(key){selected=key;refreshAll();}},
-    onBrowse:async kind=>{if(!invoke){toast('File browsing is available in the desktop app.');return null;}return invoke('choose_lattice_input',{kind});},
+    onBrowse:async (kind,path)=>{
+      if(!invoke){toast('File browsing is available in the desktop app.');return null;}
+      if(kind==='ExportFEAMeshFile')return invoke('choose_output',{kind:'conformal_fea',path:path||null});
+      return invoke('choose_lattice_input',{kind});
+    },
     notify:toast
   });
   applyLatticeDraft=()=>latticeDefinitionEditor.applyAll()&&mesherEditor.applyAll()&&primitiveMeshEditor.applyAll()&&geometryFieldEditor.applyAll()&&fieldMergeEditor.applyAll()&&contourEditor.applyAll()&&slotEditor.applyAll();
@@ -583,21 +603,149 @@ let viewerReady = Promise.resolve();
   function ensureFiles(){doc.ArtGUI ||= {version:1,geometry:[],supportingFiles:[]};return doc.ArtGUI;}
   function fileRecord(id){return id==='source'?{id,path:doc.Setup.Geomfile||''}:projectFiles().find(f=>f.id===id)||supportingFiles().find(f=>f.id===id);}
   function fileStats(layer){return layer.metadata?`${layer.metadata.nodeCount.toLocaleString()} nodes · ${layer.metadata.elementCount.toLocaleString()} elements`:`${layer.shown.toLocaleString()} triangles`;}
+  let projectFilter='all';
+  function filterProjectList(){
+    const search=$('project-search').value.trim().toLocaleLowerCase();
+    const groups=$('project-tree').querySelectorAll('[data-project-kind]');
+    let count=0;
+    for(const group of groups){
+      for(const row of group.children){
+        const match=(projectFilter==='all'||projectFilter===group.dataset.projectKind)
+          && (!search||[row.textContent,row.querySelector('[title]')?.title,row.title].join(' ').toLocaleLowerCase().includes(search));
+        row.hidden=!match;
+        if(match)count++;
+      }
+    }
+    $('project-list-empty').hidden=count>0;
+  }
+
   function refreshTree(){
     pointCloudInspector.setActive(selected?.startsWith('points:')?selected.slice(7):null);
     const item=(file,support=false)=>{
-      const key=file.id==='source'?'geometry':'file:'+file.id,layer=viewer?.layers.get(file.id),loaded=layer?.path===file.path;
-      return `<button class="tree-item project-file ${selected===key?'active':''}" data-file="${esc(file.id)}" title="${esc(file.path)}"><span class="tree-icon">${support?'▤':'◇'}</span><span class="project-file-text"><strong ${file.path?'translate="no"':''}>${esc(file.path?nameForPath(file.path):'Source geometry')}</strong><small>${support?'Supporting file':file.id==='source'?'Workflow source':file.id==='result'?'Generated result':'Reference geometry'}${fileIssues.has(file.id)?' · Load failed':loaded?' · '+(layer.mesh.visible?'Shown':'Hidden'):''}</small></span></button>`;
+      const key=file.id==='source'?'geometry':'file:'+file.id;
+      const layer=viewer?.layers.get(file.id),loaded=!!file.path&&layer?.path===file.path;
+      const label=file.label||nameForPath(file.path),name=esc(label),id=esc(file.id);
+      const role=support?'Supporting file':file.id==='source'?'Source':file.id==='result'?'Result':'Reference geometry';
+      const status=fileIssues.has(file.id)?' · Load failed':!support&&!loaded?' · Not loaded':'';
+      const visibility=support?'':`<button class="project-row-action" data-project-visible="${id}" aria-label="${loaded&&layer.mesh.visible?'Hide':'Show'} ${name}" title="${loaded&&layer.mesh.visible?'Hide':'Show'} in workspace">${loaded&&layer.mesh.visible?'Hide':'Show'}</button>`;
+      return `<div class="project-object ${selected===key?'active':''}">
+        <button class="tree-item project-file" data-file="${id}" title="${esc(file.path)}" ${selected===key?'aria-current="true"':''}>
+          <span class="tree-icon">${operationIcon(support?'file-input':'box')}</span><span class="project-file-text"><strong translate="no">${name}</strong><small>${role}${status}</small></span>
+        </button>${visibility}
+        <button class="project-row-action" data-project-menu="${id}" aria-label="Actions for ${name}" aria-haspopup="dialog" title="Object actions">More</button>
+      </div>`;
     };
-    $('project-tree').innerHTML=`<div class="tree-group"><div class="tree-label">Project</div><button class="tree-item ${selected==='setup'?'active':''}" data-select="setup"><span class="tree-icon">◈</span>Project settings</button></div>
-      <div class="tree-group"><div class="project-group-heading"><span class="tree-label">Geometry</span><button class="text-button" id="add-project-geometry" aria-label="Add reference geometry">＋ Add</button></div>${item({id:'source',path:doc.Setup.Geomfile||''})}${projectFiles().map(f=>item(f)).join('')}</div>
-${pointCloudInspector.treeHtml()}<div class="tree-group"><div class="project-group-heading"><span class="tree-label">Supporting files</span><button class="text-button" id="add-supporting-file" aria-label="Add supporting file">＋ Add</button></div>${supportingFiles().map(f=>item(f,true)).join('')||'<p class="project-empty">Attach field data, point clouds, or other project files.</p>'}</div>${latticeTree()}${fieldInspector.treeHtml()}`;
-    $('project-tree').querySelector('[data-select]').onclick=()=>{selected='setup';refreshAll();};
+    const group=(kind,html)=>`<div data-project-kind="${kind}">${html}</div>`;
+    const models=(doc.Setup.Geomfile?item({id:'source',path:doc.Setup.Geomfile}):'')+projectFiles().map(f=>item(f)).join('');
+    $('project-tree').innerHTML=group('models',models)
+      +group('data',fieldInspector.treeHtml(selected?.startsWith('field:')?selected.slice(6):null)
+        +pointCloudInspector.treeHtml()+supportingFiles().map(f=>item(f,true)).join(''))
+      +group('definitions',latticeTree())
+      +'<p id="project-list-empty" class="project-empty" role="status">No matching project objects. Use Add… to bring files or definitions into this project.</p>';
     $('project-tree').querySelectorAll('[data-file]').forEach(button=>button.onclick=()=>{
-      const id=button.dataset.file;selected=id==='source'?'geometry':'file:'+id;refreshTree();refreshProperties();refreshTimeline();
-      const file=fileRecord(id);if(!supportingFiles().some(f=>f.id===id)&&file?.path){const layer=viewer?.layers.get(id);if(layer?.path===file.path)viewer.setActiveLayer(id);else loadPreview(file.path,'auto',id);}
+      const id=button.dataset.file;
+      selected=id==='source'?'geometry':'file:'+id;
+      refreshAll();
+      $('project-tree').querySelector(`[data-file="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
     });
-    pointCloudInspector.bindTree();fieldInspector.bindTree();$('add-project-geometry').onclick=()=>addProjectFile(false);$('add-supporting-file').onclick=()=>addProjectFile(true);bindLatticeTree();
+    $('project-tree').querySelectorAll('[data-project-visible]').forEach(button=>button.onclick=async()=>{
+      const id=button.dataset.projectVisible,file=fileRecord(id),layer=viewer?.layers.get(id);
+      if(layer&&layer.path===file.path)viewer.setLayerVisible(id,!layer.mesh.visible);
+      else await loadPreview(file.path,'auto',id);
+      $('project-tree').querySelector(`[data-project-visible="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
+    });
+    $('project-tree').querySelectorAll('[data-project-menu]').forEach(button=>button.onclick=()=>showProjectActions(button));
+    pointCloudInspector.bindTree();
+    fieldInspector.bindTree();
+    bindLatticeTree();
+    filterProjectList();
+  }
+
+  function showProjectActions(anchor){
+    const id=anchor.dataset.projectMenu,file=fileRecord(id),layer=viewer?.layers.get(id);
+    const menu=$('project-object-actions');
+    const mesh=!!file.path&&(!supportingFiles().includes(file)||/\.(stl|obj|ply|inp)$/i.test(file.path));
+    const actions=[];
+    if(mesh){
+      actions.push(['Fit to object',async()=>{
+        if(layer?.path!==file.path)await loadPreview(file.path,'auto',id);
+        const current=viewer?.layers.get(id);
+        if(current?.path===file.path){viewer.setLayerVisible(id,true);viewer.fit(current.box);}
+      }]);
+      actions.push(['Show only this model',async()=>{
+        if(layer?.path!==file.path)await loadPreview(file.path,'auto',id);
+        if(viewer?.layers.get(id)?.path!==file.path)return;
+        for(const key of viewer.layers.keys())viewer.setLayerVisible(key,key===id);
+        viewer.fit(viewer.layers.get(id).box);
+      }]);
+    }
+    if(id!=='source')actions.push(['Rename display label',()=>{
+      showModal(`<div class="modal-head"><h2>Rename display label</h2><button class="icon-button" data-close aria-label="Close">×</button></div>
+        <form id="project-label-form"><div class="modal-body field"><label for="project-label">Display label</label>
+        <input id="project-label" type="text" maxlength="120" value="${esc(file.label||'')}" placeholder="${esc(nameForPath(file.path))}">
+        <p class="field-help">Leave blank to use the filename.</p></div>
+        <div class="modal-foot"><button type="button" class="button" data-close>Cancel</button><button class="button primary" type="submit">Save label</button></div></form>`);
+      $('project-label-form').onsubmit=event=>{
+        event.preventDefault();
+        const label=$('project-label').value.trim();
+        if(label)file.label=label;else delete file.label;
+        closeModal();markDirty();refreshTree();
+      };
+      $('project-label').select();
+    }]);
+    actions.push(['Copy file path',async()=>{
+      try{await navigator.clipboard.writeText(file.path);toast('File path copied');}
+      catch{toast('Could not copy the file path');}
+    }]);
+    if(id==='source')actions.push(['Replace source geometry',loadGeometry]);
+    else actions.push(['Remove from project',()=>removeProjectFile(file)]);
+    menu.replaceChildren(...actions.map(([label,action])=>{
+      const button=document.createElement('button');
+      button.type='button';button.textContent=label;
+      button.onclick=()=>{menu.hidePopover();action();};
+      return button;
+    }));
+    menu.showPopover();
+    const rect=anchor.getBoundingClientRect();
+    menu.style.left=Math.max(8,rect.right-menu.offsetWidth)+'px';
+    menu.style.top=Math.max(8,Math.min(rect.bottom+4,innerHeight-menu.offsetHeight-8))+'px';
+    menu.firstElementChild?.focus();
+  }
+
+  function bindProjectList(){
+    $('project-search').oninput=filterProjectList;
+    document.addEventListener('click',event=>{
+      const add=$('project-add');
+      if(add.open&&!add.contains(event.target))add.open=false;
+    });
+    $('project-add').addEventListener('keydown',event=>{
+      if(event.key==='Escape'){$('project-add').open=false;$('project-add').querySelector('summary').focus();}
+    });
+    $('project-settings-button').onclick=()=>{selected='setup';refreshAll();};
+    $('project-collapse').onclick=()=>{
+      const collapsed=document.querySelector('.workspace').classList.toggle('project-collapsed');
+      $('project-collapse').setAttribute('aria-expanded',String(!collapsed));
+      $('project-collapse').textContent=collapsed?'Show Project':'Collapse';
+    };
+    for(const button of document.querySelectorAll('[data-project-filter]')){
+      button.onclick=()=>{
+        projectFilter=button.dataset.projectFilter;
+        for(const other of document.querySelectorAll('[data-project-filter]'))other.setAttribute('aria-pressed',String(other===button));
+        filterProjectList();
+      };
+    }
+    const actions={
+      source:loadGeometry,result:loadResult,geometry:()=>addProjectFile(false),
+      field:fieldInspector.browse,points:pointCloudInspector.browse,support:()=>addProjectFile(true),
+      mesh:()=>newLatticeDialog(true),cell:()=>newLatticeDialog(false),
+      mld:()=>importLattice(null,'mesh'),txt:()=>importLattice(null,'cell')
+    };
+    for(const button of document.querySelectorAll('[data-project-add]')){
+      button.onclick=()=>{
+        $('project-add').open=false;
+        actions[button.dataset.projectAdd]();
+      };
+    }
   }
   async function addProjectFile(support){
     if(!invoke){toast('File browsing is available in the desktop app.');return;}
@@ -631,7 +779,11 @@ ${pointCloudInspector.treeHtml()}<div class="tree-group"><div class="project-gro
     if($('preview-project-file'))$('preview-project-file').onclick=()=>loadPreview(file.path,'auto',file.id);
     if($('file-visible'))$('file-visible').onchange=e=>{layer.mesh.visible=e.target.checked;viewer.pending=[];viewer.refreshHelpers();viewer.updateSection();viewer.redrawMeasurements();viewer.refreshLayers();};
     if(source){$('choose-source-geometry').onclick=loadGeometry;return;}
-    $('remove-project-file').onclick=()=>{cancelPreview();const files=ensureFiles();files.geometry=files.geometry.filter(f=>f.id!==file.id);files.supportingFiles=files.supportingFiles.filter(f=>f.id!==file.id);viewer?.removeLayer(file.id);selected='setup';markDirty();refreshAll();if(!viewer?.layers.size){$('viewport-empty').classList.remove('hidden');$('mesh-info').textContent='No model loaded';loadedGeometryPath='';$('preview-mode').disabled=true;}else if(loadedLayerId===file.id){const id=viewer.layers.keys().next().value;viewer.setActiveLayer(id);}};
+    $('remove-project-file').onclick=()=>removeProjectFile(file);
+  }
+
+  function removeProjectFile(file){
+    cancelPreview();const files=ensureFiles();files.geometry=files.geometry.filter(f=>f.id!==file.id);files.supportingFiles=files.supportingFiles.filter(f=>f.id!==file.id);viewer?.removeLayer(file.id);if(selected==='file:'+file.id)selected='setup';markDirty();refreshAll();if(!viewer?.layers.size){$('viewport-empty').classList.remove('hidden');$('mesh-info').textContent='No model loaded';loadedGeometryPath='';$('preview-mode').disabled=true;}else if(loadedLayerId===file.id){const id=viewer.layers.keys().next().value;viewer.setActiveLayer(id);}
   }
 
   function refreshTimeline(){
@@ -745,6 +897,8 @@ ${pointCloudInspector.treeHtml()}<div class="tree-group"><div class="project-gro
       const path=await invoke(output||args?'choose_output':'choose_geometry',args);if(path){updateField(el.dataset.browse,path);if(el.dataset.browse==='Setup.Geomfile')loadPreview(path);}});
   }
   function refreshProperties(){
+    if(seedPointsEditor.activeFor(selectedStep()?.Gen_SDFVectorFieldLineMesh))return;
+    if(seedPointsEditor.active())seedPointsEditor.close();
     workspace.classList.toggle('lattice-definition-mode',!!definitionTypes[selectedStep()?.Define_Lattice?.definition?.type]);
     $('properties-content').classList.remove('ld-host');
     let returnButton=$('quad-return');if(!returnButton){returnButton=document.createElement('button');returnButton.id='quad-return';returnButton.className='button subtle quad-return';returnButton.textContent='Return to meshing';document.querySelector('.properties-panel').insertBefore(returnButton,$('properties-content'));}
@@ -823,10 +977,34 @@ ${pointCloudInspector.treeHtml()}<div class="tree-group"><div class="project-gro
       $('properties-title').textContent='Project settings';$('properties-subtitle').textContent='Domain, sampling and generation';
       setupEditor.show(host,doc.Setup,doc.PostProcess);return;
     }else if(selectedStep()){
-      const step=selectedStep(), commands=Object.entries(step);$('properties-title').textContent=titleFor(commands[0]?.[0]||'Operation');$('properties-subtitle').textContent=workflowPanelSubtitle(doc.WorkFlow,selected);
-      host.innerHTML=commands.map(([keyword,params])=>keyword==='Proc_BoxSlices'?'':keyword==='Add_Lattice'&&spatialEntry?.[0]===keyword?latticeOtherProperties(params):transitionKeywords.includes(keyword)&&spatialEntry?.[0]===keyword?transitionOtherProperties(keyword,params):geometryKeywords.includes(keyword)&&spatialEntry?.[0]===keyword?geometryOtherProperties(keyword,params):section(titleFor(keyword),parameterPresetControl(keyword,params)+(fieldOperationHelp(keyword)?`<p class="field-help">${esc(fieldOperationHelp(keyword))}</p>`:'')+(keyword==='Proc_BoxSlices'?'':keyword==='Export'?renderExportProperties(params):Object.entries(params).map(([k,v])=>field(k,v,`${keyword}.${k}`,updateField)).join('')))).join('');
+      const step=selectedStep(), commands=Object.entries(step);const keyword=commands[0]?.[0];
+      const expression=commands.length===1&&expressionSpec(keyword);
+      $('properties-title').textContent=expression?.title||titleFor(keyword||'Operation');
+      $('properties-subtitle').textContent=expression?keyword:workflowPanelSubtitle(doc.WorkFlow,selected);
+      host.innerHTML=commands.map(([keyword,params])=>expressionSpec(keyword)&&params&&typeof params==='object'&&!Array.isArray(params)
+        ?renderExpressionEditor(keyword,params,earlierMergeFields(doc.WorkFlow,selected),parameterPresetControl(keyword,params),
+          (key,value)=>field(key,value,`${keyword}.${key}`,updateField))
+        :keyword==='Proc_BoxSlices'?'':keyword==='Add_Lattice'&&spatialEntry?.[0]===keyword?latticeOtherProperties(params):transitionKeywords.includes(keyword)&&spatialEntry?.[0]===keyword?transitionOtherProperties(keyword,params):geometryKeywords.includes(keyword)&&spatialEntry?.[0]===keyword?geometryOtherProperties(keyword,params):section(titleFor(keyword),parameterPresetControl(keyword,params)+(fieldOperationHelp(keyword)?`<p class="field-help">${esc(fieldOperationHelp(keyword))}</p>`:'')+(keyword==='Proc_BoxSlices'?'':keyword==='Export'?renderExportProperties(params):Object.entries(params).map(([k,v])=>field(k,v,`${keyword}.${k}`,updateField)).join('')))).join('');
     }else{$('properties-title').textContent='Properties';$('properties-subtitle').textContent='Select a project or workflow step';host.innerHTML='<div class="empty-properties">Select project settings or a workflow step to view and edit its parameters.</div>';}
     attachPropertyEvents();
+    for(const editor of host.querySelectorAll('[data-expression-editor]')){
+      const keyword=editor.dataset.expressionEditor;
+      const params=selectedStep()[keyword],{kind}=expressionSpec(keyword);
+      bindExpressionEditor(editor,params,{
+        domain:()=>{
+          if(kind!=='vector'&&doc.Setup.Type==='Sample')return doc.Setup.Sample?.Domain;
+          const box=influenceMeshBounds(kind==='vector'?params.inp_meshfile:doc.Setup.Geomfile);
+          return box?.[0].map((min,axis)=>[min,box[1][axis]]);
+        },
+        fields:earlierMergeFields(doc.WorkFlow,selected),changed:markDirty,refresh:refreshProperties,notify:toast,editSeeds:openSeedPoints,
+        browse:(key,path)=>{
+          if(!invoke)throw Error('File browsing is available in the desktop app.');
+          return key==='inp_meshfile'?invoke('choose_geometry'):invoke('choose_output',{
+            kind:key==='out_gridFieldFile'?'grid_csv':'line_mesh',path:path||null
+          });
+        },
+      });
+    }
     if(spatialEntry)spatialEditor.show(host,...spatialEntry);
   }
   function latticeOtherProperties(params){
@@ -905,7 +1083,7 @@ ${pointCloudInspector.treeHtml()}<div class="tree-group"><div class="project-gro
   function refreshAll(){$('project-name').translate=!currentPath;refreshTree();refreshTimeline();refreshProperties();$('project-name').textContent=currentPath?nameForPath(currentPath).replace(/\.json$/i,''):'Untitled workflow';updateGeometryLabel();}
   function updateGeometryLabel(){const p=doc.Setup.Geomfile||'';$('geometry-label').translate=!p;$('geometry-label').textContent=p?nameForPath(p):'Load a model to preview your design';}
   function guardUnsaved(){return (!dirty&&!latticeDefinitionEditor.hasPending()&&!mesherEditor.hasPending()&&!primitiveMeshEditor.hasPending()&&!geometryFieldEditor.hasPending()&&!fieldMergeEditor.hasPending())||confirm(t('Discard unsaved changes?'));}
-  function resetViewer(){slotEditor.reset();contourEditor.hide();fieldMergeEditor.hide();geometryFieldEditor.hide();primitiveMeshEditor.hide();setupEditor.hide();regionEditor.hide();morphEditor.hide();spatialEditor.hide();mesherEditor.hide();mesherReturn=null;morphReturn=null;pointCloudInspector.reset();fieldInspector.reset();fileIssues.clear();cancelPreview();viewer?.clear();loadedGeometryPath='';loadedPreviewMode='';loadedLayerId='source';$('preview-mode').disabled=true;$('mesh-info').textContent='No model loaded';$('viewport-empty').classList.remove('hidden');}
+  function resetViewer(){seedPointsEditor.close();slotEditor.reset();contourEditor.hide();fieldMergeEditor.hide();geometryFieldEditor.hide();primitiveMeshEditor.hide();setupEditor.hide();regionEditor.hide();morphEditor.hide();spatialEditor.hide();mesherEditor.hide();mesherReturn=null;morphReturn=null;pointCloudInspector.reset();fieldInspector.reset();fileIssues.clear();cancelPreview();viewer?.clear();loadedGeometryPath='';loadedPreviewMode='';loadedLayerId='source';$('preview-mode').disabled=true;$('mesh-info').textContent='No model loaded';$('viewport-empty').classList.remove('hidden');}
   function newProject(){if(runProgress.busy||!guardUnsaved())return;runProgress.reset();resetViewer();doc={Setup:clone(defaultSetup),WorkFlow:{},PostProcess:clone(defaultPost)};currentPath='';selected='setup';dirty=false;$('dirty-state').textContent='All changes saved';$('project-name').textContent='Untitled workflow';refreshAll();}
   async function openProject(){if(!guardUnsaved())return;if(invoke){try{const f=await invoke('open_workflow');if(!f)return;loadWorkflow(f.contents,f.path);}catch(e){toast(`Could not open workflow: ${e}`);}}else{$('fallback-file').click();}}
   function loadWorkflow(text,path){try{const parsed=parseNumericJson(text);if(!parsed.Setup||!parsed.WorkFlow)throw Error('Expected Setup and WorkFlow sections.');const nextDoc=normalizeWorkflow(parsed);resetViewer();doc=nextDoc;applyGeometryColours(viewer,doc);applyGeometryOpacities(viewer,doc);runProgress.reset();currentPath=path||'';selected='setup';dirty=false;$('dirty-state').textContent='All changes saved';refreshAll();if(doc.Setup.Type==='Geometry'&&doc.Setup.Geomfile)loadPreview(doc.Setup.Geomfile);toast('Workflow opened');}catch(e){toast(`Could not read workflow: ${e.message}`);}}
@@ -1325,6 +1503,7 @@ ${pointCloudInspector.treeHtml()}<div class="tree-group"><div class="project-gro
   async function init(){
     $('backend-indicator').textContent=backendPath?nameForPath(backendPath):'Not connected';if(backendPath)$('backend-indicator').title=backendDescription();
     $('help-button').onclick=showAbout;
+    bindProjectList();
     $('new-project').onclick=newProject;$('open-project').onclick=openProject;$('save-project').onclick=()=>saveProject();$('save-project-as').onclick=()=>saveProject(true);$('json-button').onclick=openJson;$('add-operation-bottom').onclick=showPicker;$('reset-properties').onclick=editSetup;$('remove-step').onclick=removeStep;$('move-up').onclick=()=>moveStep(-1);$('move-down').onclick=()=>moveStep(1);$('clear-workflow').onclick=clearWorkflow;$('choose-backend').onclick=chooseBackend;$('load-geometry').onclick=$('empty-load').onclick=loadGeometry;$('fit-view').onclick=()=>viewer?.fit();$('view-cube').onclick=()=>viewer?.reset();$('clean-scratch').onclick=cleanScratch;$('load-result').onclick=loadResult;$('view-generated-field').onclick=viewField;$('preview-mode').onclick=()=>{if(loadedGeometryPath)loadPreview(loadedGeometryPath,loadedPreviewMode==='quick'?'full':'quick',loadedLayerId);};$('cancel-preview').onclick=cancelPreview;$('generate').onclick=generate;
     document.body.insertAdjacentHTML('beforeend','<input id="fallback-file" type="file" accept=".json,application/json" hidden>');$('fallback-file').onchange=e=>{const f=e.target.files[0];if(f){const r=new FileReader();r.onload=()=>loadWorkflow(r.result,f.name);r.readAsText(f);}};
     document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject(e.shiftKey);}if(e.key==='Escape')closeModal();});refreshAll();selected='setup';refreshTree();refreshProperties();

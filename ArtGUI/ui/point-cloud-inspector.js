@@ -1,3 +1,4 @@
+import {operationIcon} from './operation-icons.js';
 import {isOpacity} from './object-opacity.js';
 import {PointCloudLayer} from './point-cloud-layer.js';
 import {validatePointMapping} from './csv-points.mjs';
@@ -93,8 +94,8 @@ export function createPointCloudInspector({invoke,getViewer,getReferences,getCsv
  function treeHtml(){
   const saved=new Set(getReferences().map(ref=>csvPathKey(ref.path)));
   const discovered=getCsvReferences().filter(path=>!saved.has(csvPathKey(path)));
-  return `<div class="tree-group point-tree"><div class="project-group-heading"><span class="tree-label">Point clouds</span><button class="text-button" id="add-point-cloud" aria-label="Add CSV point cloud">+ Add</button></div>${getReferences().map(ref=>{const e=entries.get(ref.id);return `<button class="tree-item project-file ${active===ref.id?'point-selected':''}" data-point-cloud="${esc(ref.id)}" title="${esc(ref.path)}"><span class="project-file-text"><strong translate="no">${esc(name(ref.path))}</strong><small>${e?.loading?'Loading…':e?.data?`${e.data.shown.toLocaleString()} of ${e.data.total.toLocaleString()} points · ${ref.style.visible?'Shown':'Hidden'}`:e?.error?'Could not load':'Open to view points'}</small></span></button>`;}).join('')}${discovered.map(path=>`<button class="tree-item project-file" data-point-reference="${esc(path)}" title="${esc(path)}"><span class="project-file-text"><strong translate="no">${esc(name(path))}</strong><small>Referenced CSV · open to view points</small></span></button>`).join('')}</div>`;}
- function bindTree(){$('add-point-cloud').onclick=browse;document.querySelectorAll('[data-point-cloud]').forEach(b=>b.onclick=()=>select(b.dataset.pointCloud));document.querySelectorAll('[data-point-reference]').forEach(b=>b.onclick=()=>importSource(b.dataset.pointReference));}
+  return `${getReferences().map(ref=>{const e=entries.get(ref.id);return `<button class="tree-item project-file ${active===ref.id?'point-selected':''}" data-point-cloud="${esc(ref.id)}" title="${esc(ref.path)}"><span class="tree-icon">${operationIcon('grid-3x3')}</span><span class="project-file-text"><strong translate="no">${esc(name(ref.path))}</strong><small>${e?.loading?'Loading…':e?.data?`${e.data.shown.toLocaleString()} of ${e.data.total.toLocaleString()} points · ${ref.style.visible?'Shown':'Hidden'}`:e?.error?'Could not load':'Open to view points'}</small></span></button>`;}).join('')}${discovered.map(path=>`<button class="tree-item project-file" data-point-reference="${esc(path)}" title="${esc(path)}"><span class="tree-icon">${operationIcon('grid-3x3')}</span><span class="project-file-text"><strong translate="no">${esc(name(path))}</strong><small>Referenced CSV · open to view points</small></span></button>`).join('')}`;}
+ function bindTree(){document.querySelectorAll('[data-point-cloud]').forEach(b=>b.onclick=()=>select(b.dataset.pointCloud));document.querySelectorAll('[data-point-reference]').forEach(b=>b.onclick=()=>importSource(b.dataset.pointReference));}
  function renderProperties(id){
   active=id;const e=entries.get(id),ref=e?.ref||getReferences().find(r=>r.id===id);$('properties-title').textContent='Point cloud';$('properties-subtitle').textContent=name(ref?.path||'CSV file');const host=$('properties-content');
   if(!e?.layer||e.loading){host.innerHTML=`<div class="point-inspector"><p role="status">${esc(e?.loading?'Reading CSV points…':e?.error||'Open the CSV from the Point clouds tree.')}</p>${e?.loading?'<button class="button" id="cancel-csv-load">Cancel loading</button>':''}</div>`;if($('cancel-csv-load'))$('cancel-csv-load').onclick=()=>e.controller.abort();return;}
@@ -114,5 +115,12 @@ export function createPointCloudInspector({invoke,getViewer,getReferences,getCsv
  function reset(){epoch++;if($('csv-import-confirm'))closeModal();for(const e of entries.values()){e.controller?.abort();e.layer?.dispose();}entries.clear();active='';paintLegend();}
  function cancel(){for(const e of entries.values())if(e.loading)e.controller?.abort();}
  function setActive(value){active=value||'';paintLegend();}
- return {browse,importSource,select,treeHtml,bindTree,renderProperties,attachViewer,reset,cancel,setActive};
+ async function readSeeds(id,sampling,signal,progress){
+  const ref=getReferences().find(item=>item.id===id);
+  if(!ref)throw Error('Choose a project point cloud.');
+  const entry=entries.get(id);
+  const input=await source(ref.path,entry?.file);
+  return runWorker(input,{type:'seeds',config:ref.config,columns:ref.columns.length,sampling},signal,progress);
+ }
+ return {readSeeds,browse,importSource,select,treeHtml,bindTree,renderProperties,attachViewer,reset,cancel,setActive};
 }

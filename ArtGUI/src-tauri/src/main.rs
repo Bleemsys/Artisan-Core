@@ -128,6 +128,14 @@ fn choose_output(kind: Option<String>, path: Option<String>) -> Option<String> {
         rfd::FileDialog::new()
             .add_filter("HDF5 field", &["h5", "hdf5"])
             .set_file_name("Artisan_output.h5")
+    } else if kind.as_deref() == Some("conformal_fea") {
+        rfd::FileDialog::new()
+            .add_filter("Abaqus FEA mesh", &["inp"])
+            .set_file_name("ConformalLattice.inp")
+    } else if kind.as_deref() == Some("grid_csv") {
+        rfd::FileDialog::new()
+            .add_filter("Grid field CSV", &["csv"])
+            .set_file_name("GridField.csv")
     } else if kind.as_deref()==Some("contour") {
         rfd::FileDialog::new().add_filter("Contour data or Line mesh", &["contour","inp","vtk","vtu","msh","med"]).set_file_name("contours.contour")
     } else if kind.as_deref()==Some("line_mesh") {

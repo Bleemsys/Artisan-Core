@@ -1,3 +1,4 @@
+import {operationIcon} from './operation-icons.js';
 import {isosurfaceGeometry} from './field-isosurface.js';
 import {isOpacity} from './object-opacity.js';
 import {decodeFieldSlice,defaultFieldRange,colourStops,normalizedValues} from './field-data.js';
@@ -117,11 +118,11 @@ export function createFieldInspector({invoke,isTemporary=()=>false,isDiscarded=(
     catch(error){if(epoch===currentEpoch&&sequence===e.sequence)toast(`Could not probe field: ${error.message||error}`);}
     finally{if(epoch===currentEpoch&&sequence===e.sequence){e.probeLoading=false;refresh();}}
   }
-  function treeHtml() {
+  function treeHtml(selectedId) {
     const refs=[...getReferences(),...[...entries.values()].filter(e=>e.temporary).map(e=>e.ref)];
-    return `<div class="tree-group"><div class="project-group-heading"><span class="tree-label">Fields</span><button class="text-button" id="add-field-file" aria-label="Add HDF5 field">＋ Add</button></div>`+(refs.map(ref=>{
-      const e=entries.get(ref.id);return `<button class="tree-item project-file" data-field-file="${esc(ref.id)}" title="${esc(ref.path)}"><span class="tree-icon">▤</span><span class="project-file-text"><strong translate="no">${esc(filename(ref.path))}</strong><small>${errors.has(ref.id)?'Could not load':e?(e.temporary?'Temporary preview':'HDF5 field snapshot'):generationSuspended?'Closed for generation':'Open to inspect'}</small></span></button>`+(e?e.info.fields.map(f=>`<button class="tree-item field-tree-child ${active===ref.id&&e.ref.fieldId===f.id?'field-active':''}" data-field-file="${esc(ref.id)}" data-field-id="${esc(f.id)}"><span class="tree-icon">≈</span>${esc(f.id)}</button>`).join(''):'');
-    }).join('')||'<p class="project-empty">Open an exported .h5 file to inspect grid values.</p>')+'</div>';
+    return refs.map(ref=>{
+      const e=entries.get(ref.id);return `<button class="tree-item project-file" data-field-file="${esc(ref.id)}" title="${esc(ref.path)}"><span class="tree-icon">${operationIcon('cylinder')}</span><span class="project-file-text"><strong translate="no">${esc(filename(ref.path))}</strong><small>${errors.has(ref.id)?'Could not load':e?(e.temporary?'Temporary preview':'HDF5 field snapshot'):generationSuspended?'Closed for generation':'Open to inspect'}</small></span></button>`+(e?e.info.fields.map(f=>`<button class="tree-item field-tree-child ${selectedId===ref.id&&e.ref.fieldId===f.id?'field-active':''}" data-field-file="${esc(ref.id)}" data-field-id="${esc(f.id)}"><span class="tree-icon">${operationIcon('waves-horizontal')}</span>${esc(f.id)}</button>`).join(''):'');
+    }) .join('');
   }
   async function browse(){
     if(!invoke){toast('Field reading is available in the desktop app.');return;}
@@ -131,7 +132,7 @@ export function createFieldInspector({invoke,isTemporary=()=>false,isDiscarded=(
       await load(path);
     }catch(error){toast(`Could not open field: ${error.message||error}`);}
   }
-  function bindTree(){const add=$('add-field-file');if(add)add.onclick=browse;document.querySelectorAll('[data-field-file]').forEach(el=>el.onclick=()=>select(el.dataset.fieldFile,el.dataset.fieldId));}
+  function bindTree(){document.querySelectorAll('[data-field-file]').forEach(el=>el.onclick=()=>select(el.dataset.fieldFile,el.dataset.fieldId));}
   function renderProperties(id) {
     const e=entries.get(id);$('properties-title').textContent='Field inspector';$('properties-subtitle').translate=false;$('properties-subtitle').textContent=filename(e?.ref.path||getReferences().find(r=>r.id===id)?.path||'Field file');
     if(!e){$('properties-content').innerHTML=`<p class="field-help">${generationSuspended?'Field files are closed while Artisan generates. Open this field again after the run finishes.':'Open this field file from the Fields tree.'}</p>`;return;}
