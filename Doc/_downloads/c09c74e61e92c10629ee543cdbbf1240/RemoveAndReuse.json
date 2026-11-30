@@ -1,0 +1,37 @@
+{
+  "Setup": {
+    "Type": "Sample",
+    "Sample": {"Domain": [[0, 2], [0, 2], [0, 2]], "Shape": "Box"},
+    "Rot": [0, 0, 0],
+    "res": [0.5, 0.5, 0.5],
+    "Padding": 1,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 1073741824
+  },
+  "WorkFlow": {
+    "1": {"OP_ExprOperation_GridField": {
+      "expression": "x + y",
+      "out_gridFieldFile": "TemporaryField"
+    }},
+    "2": {"Copy_GridField": {
+      "input_field": "TemporaryField",
+      "output_field": "SavedField"
+    }},
+    "3": {"Remove_GridField": {"FieldID": "TemporaryField"}},
+    "4": {"OP_ExprOperation_GridField": {
+      "expression": "SavedField + 10",
+      "out_gridFieldFile": "TemporaryField"
+    }},
+    "5": {"Export": {
+      "outfile": "../../../Test_results/FieldRouting_RemoveAndReuse.h5",
+      "GridFieldIDs": ["SavedField", "TemporaryField"]
+    }}
+  },
+  "PostProcess": {
+    "CombineMeshes": false,
+    "RemovePartitionMeshFile": false,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

@@ -8,7 +8,7 @@ and inspecting the resulting meshes. You can open an existing workflow, change
 its parameters, and compare the source geometry with the generated model in
 one window.
 
-This guide covers **ArtGUI 0.1.2, the Artisan Workbench interface**. It describes
+This guide covers **ArtGUI 0.1.4, the Artisan Workbench interface**. It describes
 the workbench with a Project panel, a central 3D Workspace and Workflow, and a
 Properties panel. The older ribbon-style ArtGUI interface has different controls.
 
@@ -31,7 +31,13 @@ in the relevant chapters.
 Recent workbench updates
 ========================
 
-* Use **Save as** beside Save to create a project variation; see
+* Design continuous **Spinodoid structures** with topology, solid volume
+  fraction and seeded realizations; see :doc:`ArtGUI/lattices`.
+
+* Create automatic or explicit-block hex meshes with the new
+  **Multi-block hex mesh** panel; see :doc:`ArtGUI/multiblock`.
+
+* Use **File → Save as…** to create a project variation; see
   :doc:`ArtGUI/projects`.
 * Select a geometry, field or point cloud to adjust only its own opacity in
   Properties. Geometry display colours and opacity settings are saved with
@@ -64,10 +70,12 @@ an existing result without running the calculation again.
    ArtGUI/workspace
    ArtGUI/projects
    ArtGUI/workflows
+   ArtGUI/multiblock
    ArtGUI/lattices
    ArtGUI/generation
    ArtGUI/viewer
    ArtGUI/troubleshooting
+   ArtGUI/help
 
 Where to find more detail
 =========================
@@ -78,5 +86,6 @@ individual operations. Useful next chapters are :doc:`QStart/QStart`,
 :doc:`Customization/Customization`, :doc:`Mesh`, :doc:`Conformal`, and
 :doc:`TransLattice`.
 
-In the application, choose **Help**, then **Online help manual** to open the
-manual. The Help dialog also shows the ArtGUI version and credits.
+Choose **Help → Open user manual** to read the bundled offline manual in a
+separate window. Use **User manual → View latest online** for the web edition.
+The **About & licences** tab contains the ArtGUI version, credits and notices.

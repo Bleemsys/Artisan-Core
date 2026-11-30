@@ -88,7 +88,7 @@ appropriate to its own input configuration.
 * ``domain_mask`` is required. Outside it the deformation is zero.
 * ``fixed_mask`` optionally names a protected region. An empty string (default)
   omits this additional region; the outside and grid boundary remain fixed.
-* ``moving_regions`` is a nonempty list of up to 32 independent rigid movements.
+* ``moving_regions`` is a nonempty ordered instruction list for up to 32 distinct masks.
   Each entry requires a ``mask``. A mask must select at least one grid point.
 * The remaining space inside the domain supplies the deformable transition.
 
@@ -116,7 +116,7 @@ lost in the sampled input cannot be recovered by morphing.
 Movement parameters
 -------------------
 
-Each moving entry accepts:
+Each rigid moving entry accepts:
 
 .. list-table:: Rigid movement
    :header-rows: 1
@@ -139,13 +139,144 @@ Each moving entry accepts:
      - Rotation pivot in original model coordinates.
 
 Unknown parameter names are rejected, including misspellings inside moving
-entries. Scaling and other non-rigid prescribed transformations are not exposed
-in this version.
+entries. Sweep and twist use the nested parameters described below. There is
+no separate ``scale`` parameter.
+
+.. _morph-sweep-twist:
+
+Sweep and twist
+---------------
+
+Sweep and twist prescribe movement with **named scalar fields**. A sweep field
+supplies a distance at each original point; a twist field supplies an angle.
+Create those fields before the morph, for example with
+``Define_ScalarField_Ramp`` or ``OP_ExprOperation_GridField``. A scalar field
+contains values only; ``Proc_Field_Morph`` applies their meaning as movement.
+
+The geometry field, masks and control fields must have the same grid axes.
+Control fields must be separate named fields, not ``lattice``, and contain only
+finite values. Lengths follow the model coordinate units. Positive twist angles
+follow the right-hand rule about the specified axis; negative distances and
+angles reverse the corresponding movement.
+
+Sweep
+~~~~~
+
+``sweep`` shifts each selected point along one model-space direction. The scalar
+value at that point determines the distance. A constant distance field produces
+a rigid translation; a distance that varies along the span can bend the blade
+centreline. The ramp's direction determines **where values vary**; the sweep's
+direction determines **where points move**. For example, values can vary along
+Z while movement is along X.
+
+.. list-table:: Parameters inside ``sweep``
+   :header-rows: 1
+   :widths: 25 20 55
+
+   * - Parameter
+     - Default
+     - Meaning
+   * - ``distance_field``
+     - Required
+     - Named scalar field supplying signed movement distances in model units.
+   * - ``direction``
+     - Required
+     - Three finite coordinates forming a nonzero direction; normalized internally.
+
+An entry in ``moving_regions`` can be written as:
+
+.. code-block:: json
+
+   {
+     "mask": "MovingBlade",
+     "sweep": {
+       "distance_field": "SweepDistance",
+       "direction": [1.0, 0.0, 0.0]
+     }
+   }
+
+In ArtGUI, choose **Sweep**, select the distance field, and set **Sweep direction**.
+Use **Aim direction**, the rotation dial or the X/Y/Z presets to edit the direction
+in the viewport. The arrow length is a guide; the scalar field sets the distance.
+
+Twist
+~~~~~
+
+``twist`` rotates each selected point about a model-space axis by the angle in
+its scalar field. A constant angle produces a rigid rotation about that axis.
+An angle that varies along the span gives different sections different
+orientations. If the control depends only on span and the axis is aligned with
+that span, each cross-section can remain rigid while the blade as a whole twists.
+A general field that also varies within a section can deform that section too.
+
+.. list-table:: Parameters inside ``twist``
+   :header-rows: 1
+   :widths: 25 20 55
+
+   * - Parameter
+     - Default
+     - Meaning
+   * - ``angle_field``
+     - Required
+     - Named scalar field supplying the signed rotation angle at each point.
+   * - ``axis_origin``
+     - ``[0, 0, 0]``
+     - A point on the rotation axis, in model coordinates.
+   * - ``axis_direction``
+     - ``[0, 0, 1]``
+     - Finite nonzero axis direction; normalized internally.
+   * - ``angle_units``
+     - ``"degrees"``
+     - ``"degrees"`` or ``"radians"``; specifies how angle-field values are interpreted.
+
+.. code-block:: json
+
+   {
+     "mask": "MovingBlade",
+     "twist": {
+       "angle_field": "TwistAngle",
+       "axis_origin": [0.0, 0.0, 0.0],
+       "axis_direction": [0.0, 0.0, 1.0],
+       "angle_units": "degrees"
+     }
+   }
+
+``value_units`` on a ramp is descriptive metadata; it does not convert values.
+Set ``twist.angle_units`` to match the actual numbers in the angle field.
+The ramp origin and twist-axis origin serve different purposes and need not
+coincide. In ArtGUI, use **Move axis origin** or **Pick axis origin** for the
+twist axis, and **Aim direction** to orient it.
+
+Ordered movements and original coordinates
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use a separate list entry for each sweep, twist or nonzero constant movement.
+An entry cannot combine ``sweep`` and ``twist``. Entries sharing a ``mask``
+compose from top to bottom on the same originally selected material points.
+For example, the blade example uses two ``MovingBlade`` entries: twist, then
+sweep. Reversing them generally changes the result because the sweep offset
+is rotated when sweep comes first.
+
+Every scalar control is sampled at the **original material position**, including
+after a previous entry has moved that point. Each transformation acts on the
+position produced by the preceding entry. Directions, axes and origins remain
+in model coordinates; earlier movements do not automatically move a later axis.
+The fixed and domain masks still apply. Different moving masks must satisfy
+the existing overlap and one-cell protection rules; repeating the same mask
+creates a sequence rather than another competing constraint group.
+
+Within one rigid entry, rotation still precedes translation. To translate first
+and rotate second, repeat the same mask in two entries. The same ordering rule
+applies when rigid and scalar-controlled entries are mixed.
+
+See :ref:`blade-sweep-twist` for complete sweep-only, twist-only and combined
+workflows, their control curves, and computed STL results.
 
 Staged movement
 ---------------
 
-``stages`` is a positive integer, default 1. Use a larger count to divide the
+``stages`` is a positive integer, default 1, and supports rigid movements,
+sweep and twist. For translation and rotation, use a larger count to divide the
 total translation and rotation of every moving region into equal increments
 within this same ``Proc_Field_Morph`` operation. For example, a translation of
 20 units and rotation of 60 degrees with ``stages: 10`` uses increments of
@@ -153,7 +284,8 @@ within this same ``Proc_Field_Morph`` operation. For example, a translation of
 not the original field. The rotation centre follows the accumulated translation
 so the final rigid pose matches the requested rotation followed by translation.
 
-The masks supplied by the user describe the original configuration. Moving
+The masks supplied by the user describe the original configuration. For rigid
+movements, moving
 selections are regenerated internally from their original mask values and
 accumulated rigid poses, using trilinear sampling and ``mask_threshold`` on the
 same grid. They are not repeatedly resampled from earlier mask results. Fixed
@@ -177,6 +309,23 @@ the maximum stage gradient is not a bound on the composed displacement.
 ``inverse_tolerance`` applies to each stage, not to the complete accumulated
 coordinate error. Repeated field resampling can blur thin features; staging
 does not remove the need for sufficient transition space or a feasible target.
+
+Sweep and twist support ``stages > 1`` through their material-coordinate stage
+calculation. At progress
+``s``, the solver scales each instruction's distance, angle and constant movement
+by ``s`` and composes the instructions in list order to obtain an absolute target.
+All axes and origins stay in model coordinates. Controls are sampled at original
+material positions, including after preceding instructions. Before advancing a
+constraint node, the solver inverts the previous prescribed target, including
+newly covered one-cell halos, then computes its displacement to the next target.
+It does not repeatedly apply the same fraction of the final displacement.
+
+Original moving masks are sampled through an inverse-warped material-coordinate
+grid. This grid uses trilinear interpolation per stage, whose accumulated error
+is separate from ``inverse_tolerance``. Fixed and domain masks stay stationary.
+Rigid-only workflows retain their separate affine stage and mask-transport path;
+the solvers share constraint construction, native deformation checks and quality
+report aggregation. ``stage_solver`` identifies the path in the quality report.
 
 Numerical controls
 ------------------
@@ -208,7 +357,7 @@ Numerical controls
      - Per-query inverse iteration limit, 1 to 1000.
    * - ``stages``
      - 1
-     - Positive integer number of equal translation/rotation increments.
+     - Positive integer number of movement stages, including sweep and twist.
        Each stage starts from the preceding solved field.
    * - ``max_grid_points``
      - 10000000
@@ -223,7 +372,7 @@ Numerical controls
 Control samples are selected deterministically from constraint interfaces.
 The native engine fits all three displacement components using one RBF matrix
 factorization. It evaluates the free grid vertices and enforces the prescribed
-rigid/zero displacement at every protected vertex. The final forward map uses
+rigid, sweep, twist or zero displacement at every protected vertex. The final forward map uses
 this continuous trilinear displacement grid.
 
 Every cell receives a bound on the displacement gradient throughout its interior,
@@ -259,11 +408,179 @@ Limits and subsequent operations
 * The gradient bound checks the coordinate map. It is not a check of final wall
   thickness, manufacturability, or an extracted surface mesh's quality.
 
+.. _bar-sweep-twist:
+
+.. _blade-sweep-twist:
+
+Gas turbine blade: sweep, twist and their combination
+-----------------------------------------------------
+
+The reference workflows below use ``sample-obj/gas-turbine-blade.stl``. The
+blade already has camber, taper, sweep, lean and twist; these examples prescribe
+**additional** movement. The mounting root, platform and lower fillet are fixed.
+
+.. list-table:: Reference example files
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - Workflow
+     - Added movement at the tip
+     - Stages
+   * - ``FieldMorph_Bar_Sweep.json``
+     - 8 mm along model +X
+     - 4
+   * - ``FieldMorph_Bar_Twist.json``
+     - 25 degrees about model Z
+     - 4
+   * - ``FieldMorph_SweepTwist.json``
+     - 25 degrees, followed by 8 mm along +X
+     - 8
+
+Open these example files from ``Test_json/FieldContainer/Morph/`` in the
+application folder. The legacy filenames containing ``Bar`` are retained for
+existing references, but all three cases use the blade. The figures use the
+packaged 25-degree reference case; a locally edited working copy may have
+different settings. The JSON mesh path is
+``../../../sample-obj/gas-turbine-blade.stl`` relative to its directory. Keep
+``Test_json`` and ``sample-obj`` alongside each other when moving the examples,
+or update ``inp_meshfile`` explicitly.
+
+Masks and free transition space
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The model measures 56 x 36 x 122.6 mm. Its mounting root spans Z = -25 to 0 mm,
+the platform Z = 0 to 4 mm, the fillet Z = 4 to 7 mm, and the blade ends at
+Z = 97.6 mm. The three masks are created with ``Define_ScalarField_CombineGeometry``:
+
+.. list-table:: Reference mask bounds in model millimetres
+   :header-rows: 1
+   :widths: 28 24 24 24
+
+   * - Field
+     - X interval
+     - Y interval
+     - Z interval
+   * - ``MorphDomain``
+     - [-54, 62]
+     - [-46, 46]
+     - [-38, 134]
+   * - ``FixedRoot``
+     - [-32, 32]
+     - [-22, 22]
+     - [-31, 7]
+   * - ``MovingBlade``
+     - [-28, 28]
+     - [-18, 18]
+     - [13, 103]
+
+The gap from Z = 7 to 13 mm leaves a transition between the fixed and moving
+selections. Leave free space around the airfoil and above its tip as well.
+The source sampling box is X = [-60, 68], Y = [-52, 52], Z = [-44, 140] mm.
+
+.. figure:: pictures/FieldMorph_SweepTwist_Masks.png
+   :alt: Original turbine blade with its mounting root and platform in blue, transition in gold, upper airfoil in teal, and wireframe domain and selection boxes.
+   :width: 100%
+   :align: center
+
+   Original-coordinate masks and transition space. The boxes show the geometric
+   selections before the solver adds its one-cell protection layer. The gold
+   strip is free transition space, not another moving mask.
+
+Scalar controls along the span
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Create ``SweepDistance`` with a Quadratic ramp from 0 to 8 mm and ``TwistAngle``
+with a Smoothstep ramp from 0 to 25 degrees. Both use ``origin: [0, 0, 0]``,
+``direction: [0, 0, 1]``, ``input_range: [10, 97]`` and ``outside_range: "Clamp"``.
+At original Z = 53.5 mm, the values are 2 mm and 12.5 degrees. At and above
+Z = 97 mm, they stay at 8 mm and 25 degrees. Both controls are zero below Z = 10 mm.
+
+.. figure:: pictures/FieldMorph_SweepTwist_Controls.png
+   :alt: Quadratic sweep-distance and smoothstep twist-angle curves over Z equals 10 to 97 millimetres, marking midpoint values of 2 millimetres and 12.5 degrees.
+   :width: 100%
+   :align: center
+
+   Two independent scalar fields describe the prescribed distances and angles.
+   Their common Z direction defines how values vary; it does not set the sweep
+   movement direction or relocate the twist axis.
+
+Apply twist before sweep
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+After ``Body``, the masks and both scalar fields exist, the combined morph step is:
+
+.. code-block:: json
+
+   {
+     "Proc_Field_Morph": {
+       "input_field": "Body",
+       "output_field": "lattice",
+       "domain_mask": "MorphDomain",
+       "fixed_mask": "FixedRoot",
+       "moving_regions": [
+         {
+           "mask": "MovingBlade",
+           "twist": {
+             "angle_field": "TwistAngle",
+             "axis_origin": [0.0, 0.0, 0.0],
+             "axis_direction": [0.0, 0.0, 1.0],
+             "angle_units": "degrees"
+           }
+         },
+         {
+           "mask": "MovingBlade",
+           "sweep": {
+             "distance_field": "SweepDistance",
+             "direction": [1.0, 0.0, 0.0]
+           }
+         }
+       ],
+       "stages": 8,
+       "max_control_points": 512,
+       "max_gradient": 0.95,
+       "quality_report": "blade-sweep-twist-quality.json"
+     }
+   }
+
+The fixed Z axis passes through the model origin. Because the input blade is
+already swept and leaned, twisting also rotates that existing offset. The
+following sweep adds displacement along model +X. If their order is reversed,
+the added sweep offset is rotated too. In ArtGUI, use the movement-list arrows
+to change the order, then recompute the preview.
+
+Results and sampling
+~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: pictures/FieldMorph_SweepTwist_BladeComparison.png
+   :alt: Original turbine blade and computed sweep-only, twist-only and twist-then-sweep STL results, with the same mounting root and platform protected.
+   :width: 100%
+   :align: center
+
+   Computed reference results. Sweep changes the centreline; twist changes
+   section orientation. The combined example applies those effects in list order.
+
+All reference cases use CPU calculation, a 1 mm sampling grid and 512 control
+points. Four stages suffice for the individual cases; eight smaller stages let
+the combined reference motion pass the same ``max_gradient: 0.95`` check. These
+are example settings, not fixed stage-count requirements for sweep or twist.
+
+The three reference runs produce one watertight solid each and preserve the
+field values in ``FixedRoot`` exactly. Their STL/HDF5 output stems are
+``blade-sweep``, ``blade-twist`` and ``blade-sweep-twist``, with corresponding
+``*-quality.json`` reports. HDF5 includes ``Body``, ``DeformedBody``, both selection
+masks and both scalar controls. Compare ``Body`` and ``DeformedBody`` in the field
+inspector; the lattice result supplies the STL surface.
+
+Fixed **field values** do not imply an identical triangulation to the input STL.
+Surface extraction from the 1 mm grid can round the thin trailing edge, chamfers
+and root grooves, including in the fixed region. Finer sampling requires more
+memory; additional stages cannot restore detail absent from the sampled field.
+
 .. _scalar-field-combine-geometry:
 
 
 Scalar Fields from Geometry Regions
-====================================
+===================================
 
 ``Define_ScalarField_CombineGeometry`` creates a named scalar field using
 geometry regions. It samples the current lattice grid defined by ``Setup``;
@@ -451,7 +768,7 @@ size and thickness setting of 1.2.
    below each crop is the field value at its center.
 
 Save and reuse the field
--------------------------
+------------------------
 
 Use ``Export`` to save the values and grid coordinates in HDF5:
 
@@ -484,3 +801,4 @@ The standalone field example is
 ``Test_json/FieldContainer/CombineGeometry/CombineGeometry.json``.
 For field creation, tet meshing and conformal infill together, see
 :ref:`graded-tet-lattice`.
+

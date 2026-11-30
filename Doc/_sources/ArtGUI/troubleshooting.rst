@@ -97,7 +97,7 @@ reserve memory for the viewer.
 Keep an original design and reload a changed result
 ====================================================
 
-Choose **Save as** beside Save to create another project JSON. Subsequent Save
+Choose **File → Save as…** to create another project JSON. Subsequent Save
 actions use the new path. Choose a different Export output filename as well if
 you want to preserve the earlier mesh or field.
 

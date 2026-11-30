@@ -1,7 +1,13 @@
-Customization 
-*************
+.. _customization:
 
-Artisan integrates a number of lattice design, including:
+Lattices and Custom Lattice Design
+**********************************
+
+This chapter introduces Artisan's built-in lattice types and explains how to
+create custom lattices using strut connections, implicit surface equations,
+or geometry mesh files, and describes continuous Spinodoid structures.
+
+Artisan includes the following built-in lattice types:
 
 .. list-table:: 
    :widths: 30 30 40
@@ -15,17 +21,175 @@ Artisan integrates a number of lattice design, including:
      - Rhombic, Star, Icosahedral, Voronoi, Kagome, Tetrahedron
 
 
+Spinodoid is also available as a continuous structure definition with
+Isotropic, Lamellar and Columnar topologies; see :ref:`spinodoid-lattices`.
+Unlike the unit-cell types above, it does not repeat a Hex or Tet cell.
+
 We plan to expand the list mentioned above in future developments. Strut and TPMS lattices are generally used in hexahedral domains, which have 6 faces and 8 nodes, such as a cube. Strut lattices in tetrahedral domains are primarily utilized in the generation of conformal lattices when tetrahedral meshes are provided. It's important to note that Artisan does not check the lattice domain types during the filling process, but be aware that using mismatched lattice types can lead to unexpected results. Lattices in tetrahedral domains will be discussed in a later section.
 
-We understand that this might not satisfy all users' requirements at certain stages. Artisan is capable of incorporating users' lattice definitions into the design. Users can define a lattice in three different ways:
+We understand that this might not satisfy all users' requirements at certain stages. Artisan is capable of incorporating users' lattice definitions into the design. Users can define lattices in the following ways:
 
  - Strut lattice, i.e. topological connections;
  - Surface lattice, i.e. mathematical/implicit equations such as TPMS;   
- - Geometric shape, i.e. a file contains geometry mesh.
+ - Geometric shape, i.e. a file contains geometry mesh;
+ - Spinodoid, a continuous random-field structure with a chosen topology and solid fraction.
 
-In practice, users only need to set the :code:`la_name` parameter in all keywords to the file containing the definitions. Please note that this file must have a .txt extension. Artisan automatically detects the customized definition and interprets its content. The definition file contains a JSON structure that specifies the type of customized lattice and how it is defined.
+For an external unit-cell definition, set :code:`la_name` to its definition file, using a .txt extension. Alternatively, store a definition in a preceding :code:`Define_Lattice` step and refer to its name. The Spinodoid example below uses this inline workflow form. Artisan automatically detects the customized definition and interprets its content. The definition file contains a JSON structure that specifies the type of customized lattice and how it is defined.
 
-We have presented a few examples with the :code:`Add_Lattice` keyword. Users can extend this feature to the :code:`Lin_Interpolate`, :code:`HS_Interpolate`, and :code:`Attractor` keywords.
+The examples use :code:`Add_Lattice`. Compatibility with other operations depends on the definition type; use the Spinodoid definition directly with :code:`Add_Lattice` as shown below.
+
+.. _spinodoid-lattices:
+
+====================
+Spinodoid structures
+====================
+
+Spinodoid generates a continuous random-field structure rather than tiling a
+repeating unit cell. Define it with ``type: "Spinodoid"`` and refer to the
+definition name in ``Add_Lattice``. The type name is case-sensitive.
+Spinodoid is a definition type, not a built-in ``la_name`` to select directly.
+
+Choose a topology
+-----------------
+
+.. figure:: ../pictures/spinodoid-topology.png
+   :width: 100%
+   :alt: Computed Spinodoid volumes comparing Isotropic, Lamellar and Columnar structures with the same wavelength, target solid fraction and seed.
+
+   Artisan-generated volumes: Isotropic, Lamellar and Columnar. Each sample
+   uses a 4 × 4 × 4 box, wavelengths [1.2, 1.2, 1.2], density 0.4,
+   seed 19 and 256 waves. Lamellar and Columnar use a 30-degree cone half-angle.
+   The figures use 96 sampling intervals along the longest box axis.
+
+.. list-table:: Spinodoid topologies
+   :widths: 25 75
+   :header-rows: 1
+
+   * - ``topology``
+     - Appearance and orientation
+   * - ``Isotropic``
+     - No preferred direction. Do not include ``cone_angle`` in this definition.
+   * - ``Lamellar``
+     - A layered structure whose layer normal is local Z.
+   * - ``Columnar``
+     - An elongated, column-like structure directed along local Z.
+
+Local directions rotate with ``Add_Lattice.Rot``. The labels describe the
+structure's directional character, not a guarantee of a particular mechanical
+response or of connectivity in every finite sample.
+
+Parameters and placement
+------------------------
+
+.. list-table:: Spinodoid definition parameters
+   :widths: 25 75
+   :header-rows: 1
+
+   * - Parameter
+     - Meaning and accepted values
+   * - ``topology``
+     - ``Isotropic``, ``Lamellar`` or ``Columnar``.
+   * - ``density``
+     - Target solid volume fraction, strictly greater than 0 and less than 1.
+       For example, 0.4 means 40% solid and a target porosity of 60%.
+   * - ``seed``
+     - Non-negative JSON integer. Use the same seed and settings to reproduce
+       a realization; choose a different seed for another realization.
+   * - ``wave_count``
+     - Positive JSON integer. More waves improve the random-field
+       approximation and increase computation. This is not the mesh resolution.
+   * - ``cone_angle``
+     - Cone half-angle in degrees, from 15 to 90, for Lamellar and Columnar.
+       Controls the directional spread. Omit it for Isotropic.
+
+ArtGUI starts a new Spinodoid definition with Isotropic, density 0.4,
+seed 19 and 256 waves. These are starting settings, not a requirement to use
+the same values for every design. Keep integer parameters encoded as integers,
+for example ``19`` rather than ``19.0``.
+
+In the consuming ``Add_Lattice`` operation:
+
+* ``size`` contains positive XYZ **wavelengths**, in model units. Larger
+  wavelengths give a coarser pattern in the same box. They are not unit-cell
+  dimensions or sample-box dimensions.
+* Set ``thk`` to **0**. Set the solid fraction with ``density`` rather than
+  by changing thickness.
+* ``Rot`` sets the lattice rotation in radians; ``Trans`` sets its translation
+  in model units. Use these placement controls to orient the structure.
+* Set ``Setup.onGPU`` to **false**. Spinodoid uses CPU calculation.
+
+Spinodoid has no ``ladomain`` setting. It cannot be used as the repeating base
+cell of a ``ConformalLattice`` definition; use it directly with ``Add_Lattice``.
+
+.. figure:: ../pictures/spinodoid-density.png
+   :width: 100%
+   :alt: Computed isotropic Spinodoid volumes at target solid fractions of 25, 40 and 60 percent, with other settings held fixed.
+
+   Increasing density adds solid material. These isotropic samples use the
+   same box, wavelengths, seed, wave count and sampling as the topology figure.
+   The percentages are target fractions; a finite realization and its sampled
+   mesh can have a different measured solid fraction.
+
+Complete CPU example
+--------------------
+
+The following workflow generates a Columnar structure and exports an STL in
+the JSON file's folder. It uses 64 sampling intervals per box axis; use a finer ``res``
+for a more detailed mesh. It requires a backend with Spinodoid support.
+The bundled ``Test_json/Spinodoid/Spinodoid_Box.json`` is another runnable
+starting example.
+
+.. code-block:: json
+
+   {
+     "Setup": {
+       "Type": "Sample",
+       "Sample": {"Domain": [[0.0, 4.0], [0.0, 4.0], [0.0, 4.0]], "Shape": "Box"},
+       "Rot": [0.0, 0.0, 0.0],
+       "res": [0.0625, 0.0625, 0.0625],
+       "Padding": 2,
+       "onGPU": false,
+       "memorylimit": 1073741824,
+       "JsonWorkDir": true
+     },
+     "WorkFlow": {
+       "1": {"Define_Lattice": {
+         "la_name": "MySpinodoid",
+         "definition": {
+           "type": "Spinodoid",
+           "definition": {
+             "topology": "Columnar",
+             "density": 0.4,
+             "seed": 19,
+             "wave_count": 256,
+             "cone_angle": 30.0
+           }
+         }
+       }},
+       "2": {"Add_Lattice": {
+         "la_name": "MySpinodoid",
+         "size": [1.2, 1.2, 1.2],
+         "thk": 0.0,
+         "Rot": [0.0, 0.0, 0.0],
+         "Trans": [0.0, 0.0, 0.0],
+         "Inv": false,
+         "Fill": true,
+         "Cube_Request": {}
+       }},
+       "3": {"Export": {"outfile": "./Spinodoid_Box.stl"}}
+     },
+     "PostProcess": {
+       "CombineMeshes": true,
+       "CleanExportedMesh": true,
+       "RemovePartitionMeshFile": true,
+       "RemoveIsolatedParts": false,
+       "ExportLazPts": false
+     }
+   }
+
+For creating and inspecting the definition interactively, see
+:doc:`../ArtGUI/lattices` and its **Spinodoid volume designer** instructions.
+
 
 =============
 Strut Lattice

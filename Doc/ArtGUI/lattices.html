@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Define and reuse lattices &#8212; Artisan 0.2.19 documentation</title>
+    <title>Define and reuse lattices &#8212; Artisan 0.2.20 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=377e7130"></script>
+    <script src="../_static/documentation_options.js?v=0423034f"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -44,7 +44,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Generate models and read the log" href="generation.html" />
-    <link rel="prev" title="Build and edit workflows" href="workflows.html" />
+    <link rel="prev" title="Multi-block hex mesh panel" href="multiblock.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -132,7 +132,7 @@
   
   
   
-    <p class="title logo__title">Artisan 0.2.19 documentation</p>
+    <p class="title logo__title">Artisan 0.2.20 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -154,7 +154,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../OtherTools.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../QStart/QStart.html">Basics 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../GeomOPT/GeomOPT.html">Basics 02</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Customization/Customization.html">Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Customization/Customization.html">Lattices and Custom Lattice Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Mesh.html">Mesh Lattice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Mesher_01.html">Meshing 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Mesher_02.html">Meshing 02</a></li>
@@ -181,10 +181,12 @@
 <li class="toctree-l2"><a class="reference internal" href="workspace.html">Find your way around</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Define and reuse lattices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generation.html">Generate models and read the log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="help.html">Help and the offline user manual</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../Supports.html">Supports</a></li>
@@ -337,6 +339,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-custom-unit-cell">Create a custom unit cell</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-spinodoid-structure">Create a Spinodoid structure</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-mesh-or-conformal-lattice">Create a mesh or conformal lattice</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-existing-definitions">Import existing definitions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-rename-and-export">Apply, rename and export</a></li>
@@ -355,10 +358,13 @@ document.write(`
 <h1>Define and reuse lattices<a class="headerlink" href="#define-and-reuse-lattices" title="Link to this heading">#</a></h1>
 <p>Integrated lattices such as <code class="docutils literal notranslate"><span class="pre">Cubic</span></code> and <code class="docutils literal notranslate"><span class="pre">SchwarzDiamond</span></code> are already
 available in lattice-name selectors. Create a definition when you need your
-own unit cell, a lattice based on a mesh, or a conformal lattice.</p>
+own unit cell, a lattice based on a mesh, a conformal lattice, or a continuous
+Spinodoid structure.</p>
 <p>ArtGUI groups definitions in two sections of the Project panel:
 <strong>Mesh / Conformal lattices</strong> and <strong>Custom unit cells</strong>. Definitions are stored
 as <code class="docutils literal notranslate"><span class="pre">Define_Lattice</span></code> steps in the workflow JSON.</p>
+<p>The <strong>Custom unit cells</strong> creation dialog also offers <strong>Spinodoid structure</strong>.
+Spinodoid does not use a repeating reference cell.</p>
 <section id="create-a-custom-unit-cell">
 <h2>Create a custom unit cell<a class="headerlink" href="#create-a-custom-unit-cell" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
@@ -409,6 +415,54 @@ the unit cube. <strong>Tet</strong> uses the standard tetrahedron: coordinates a
 non-negative and X + Y + Z must not exceed 1. <strong>Quad</strong> and <strong>Triangle</strong> are for quadrilateral and triangular
 surface-cell workflows respectively. A domain selection does not convert an incompatible
 mesh into a compatible one.</p>
+</section>
+<section id="create-a-spinodoid-structure">
+<h2>Create a Spinodoid structure<a class="headerlink" href="#create-a-spinodoid-structure" title="Link to this heading">#</a></h2>
+<p>Spinodoid is a continuous random-field structure, not a repeating unit cell.
+For topology illustrations, parameter meanings and a complete CPU workflow,
+see <a class="reference internal" href="../Customization/Customization.html#spinodoid-lattices"><span class="std std-ref">Spinodoid structures</span></a>.</p>
+<ol class="arabic simple">
+<li><p>Choose <strong>+ Add</strong> beside <strong>Custom unit cells</strong> and select
+<strong>Spinodoid structure</strong> as the definition type. Enter a unique name and
+choose <strong>Create definition</strong> to open the <strong>Spinodoid volume designer</strong>.</p></li>
+<li><p>Choose <strong>Isotropic</strong>, <strong>Lamellar</strong> or <strong>Columnar</strong>, set
+<strong>Solid volume fraction (%)</strong>, and, for the directional types, set
+<strong>Cone half-angle (degrees)</strong>. The designer percentage is stored as a
+fraction: 40% becomes <code class="docutils literal notranslate"><span class="pre">density:</span> <span class="pre">0.4</span></code>.</p></li>
+<li><p>Set <strong>Seed</strong>, or choose <strong>New realization</strong> to change it. <strong>Wave count</strong>
+controls the random-field approximation rather than mesh resolution.</p></li>
+<li><p>Inspect <strong>Volume</strong>, or choose <strong>Section</strong> and adjust its axis and position.
+Drag to orbit, scroll to zoom, and use <strong>Fit volume</strong> to frame the preview.</p></li>
+<li><p>Choose <strong>Apply and return</strong> to keep the definition. An existing definition
+can be reopened with <strong>Open Spinodoid volume designer</strong> in Properties.</p></li>
+<li><p>Choose <strong>Use in Add_Lattice…</strong> to insert a consuming step. Set its
+<strong>Wavelength (model units)</strong> and placement, keep <code class="docutils literal notranslate"><span class="pre">thk</span></code> at 0, and turn off
+GPU in Project settings. Save the project and generate the workflow.</p></li>
+</ol>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/spinodoid-designer.png"><img alt="Spinodoid volume designer showing a computed Columnar structure, 40 percent solid volume fraction, a 30-degree cone half-angle, seed 19 and 256 waves." src="../_images/spinodoid-designer.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The volume designer previews a Columnar realization. Structure parameters
+are on the right; the box, wavelengths and quality below the view are
+preview-only settings.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Preview only</strong> settings do not set placement in <code class="docutils literal notranslate"><span class="pre">Add_Lattice</span></code> and are not
+saved in the Spinodoid definition. Set the final wavelengths in the consuming
+step and the final geometry/domain and sampling in Project settings.
+<strong>Coarse</strong>, <strong>Standard</strong> and <strong>Fine</strong> preview quality use 32, 64 and 96 sampling intervals
+along the longest box axis. The preview requires at least four samples per
+wavelength; increase quality or reduce the preview box if it is undersampled.</p>
+<p>Changing structure or preview settings updates the temporary preview.
+<strong>Update preview</strong> retries it explicitly. If a preview fails, the designer
+shows the error and may retain a previous volume; that volume does not verify
+the changed settings. Interactive preview supports up to 4096 waves; a valid
+definition can still be applied without a successful preview. <strong>Cancel</strong>
+does not apply edits, and asks whether to discard a changed draft.</p>
+<p>Spinodoid definitions appear as <strong>Spinodoid structures</strong> in lattice selectors.
+They have no reference-domain selector and cannot be chosen as the repeating
+base cell of a conformal lattice.</p>
 </section>
 <section id="create-a-mesh-or-conformal-lattice">
 <h2>Create a mesh or conformal lattice<a class="headerlink" href="#create-a-mesh-or-conformal-lattice" title="Link to this heading">#</a></h2>
@@ -478,12 +532,12 @@ the actual geometry. Review the result after any definition change.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="workflows.html"
+       href="multiblock.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Build and edit workflows</p>
+        <p class="prev-next-title">Multi-block hex mesh panel</p>
       </div>
     </a>
     <a class="right-next"
@@ -512,6 +566,7 @@ the actual geometry. Review the result after any definition change.</p>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-custom-unit-cell">Create a custom unit cell</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-spinodoid-structure">Create a Spinodoid structure</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-mesh-or-conformal-lattice">Create a mesh or conformal lattice</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-existing-definitions">Import existing definitions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-rename-and-export">Apply, rename and export</a></li>

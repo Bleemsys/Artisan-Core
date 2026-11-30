@@ -1,0 +1,30 @@
+{
+  "Setup": {
+    "Type": "Geometry",
+    "Geomfile": "./sample-obj/crank_handle.stl",
+    "Rot": [0.0, 0.0, 0.0],
+    "res": [0.25, 0.25, 0.25],
+    "Padding": 4,
+    "onGPU": false,
+    "memorylimit": 16106127360
+  },
+  "WorkFlow": {
+    "1": {
+      "Gen_VoronoiPolyMesh": {
+        "Geomfile": "./sample-obj/crank_handle.stl",
+        "size": [3.0, 3.0, 3.0],
+        "boundary_mode": "clip",
+        "preserve_feature_edges": true,
+        "feature_angle_range_deg": [45.0, 180.0],
+        "feature_snap_distance": 0.6,
+        "Meshfile": "./Test_results/crank_handle_voronoi_features.inp"
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": false,
+    "RemovePartitionMeshFile": false,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

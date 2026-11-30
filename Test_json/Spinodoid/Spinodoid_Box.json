@@ -1,0 +1,56 @@
+{
+  "Setup": {
+    "Type": "Sample",
+    "Sample": {
+      "Domain": [[0, 4], [0, 4], [0, 4]],
+      "Shape": "Box"
+    },
+    "Rot": [0, 0, 0],
+    "res": [0.05, 0.05, 0.05],
+    "Padding": 2,
+    "onGPU": false,
+    "memorylimit": 1073741824,
+    "JsonWorkDir": true
+  },
+  "WorkFlow": {
+    "1": {
+      "Define_Lattice": {
+        "la_name": "BoneStructure",
+        "definition": {
+          "type": "Spinodoid",
+          "definition": {
+            "topology": "Columnar",
+            "density": 0.4,
+            "seed": 19,
+            "wave_count": 256,
+            "cone_angle": 30
+          }
+        }
+      }
+    },
+    "2": {
+      "Add_Lattice": {
+        "la_name": "BoneStructure",
+        "size": [1.2, 1.2, 1.2],
+        "thk": 0,
+        "Rot": [0, 0, 0],
+        "Trans": [0, 0, 0],
+        "Inv": false,
+        "Fill": true,
+        "Cube_Request": {}
+      }
+    },
+    "3": {
+      "Export": {
+        "outfile": "./Spinodoid_Box.stl"
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "CleanExportedMesh": true,
+    "RemovePartitionMeshFile": true,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

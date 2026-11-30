@@ -34,8 +34,8 @@ the JSON alone does not copy those files.
 
 #. Launch the **ArtGUI / Artisan Workbench** desktop application supplied with
    your installation.
-#. Choose **Open** in ArtGUI and select the supplied example JSON.
-#. Before editing it, choose **Save as** beside Save and use a name such as
+#. Choose **File → Open…** in ArtGUI and select the supplied example JSON.
+#. Before editing it, choose **File → Save as…** and use a name such as
    ``EngineBracket_trial.json``. Keep the new JSON in ``Test_json`` for this
    walkthrough. Check that the new name appears in the top bar.
 #. Check that the Project panel lists ``EngineBracket.STL`` and that the

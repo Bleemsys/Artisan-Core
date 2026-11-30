@@ -1,0 +1,295 @@
+{
+  "Setup": {
+    "Type": "Geometry",
+    "Sample": {
+      "Domain": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "Shape": "Box"
+    },
+    "Geomfile": ".//sample-obj//jointimplant.stl",
+    "Rot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "res": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "Padding": 5,
+    "onGPU": false,
+    "JsonWorkDir": false,
+    "memorylimit": 16106127360
+  },
+  "WorkFlow": {
+    "1": {
+      "Gen_TetMesh_Adaptive": {
+        "mesh_file": ".//sample-obj//jointimplant.stl",
+        "export_mesh": ".//Test_results//jointimplant_sixblock_adaptive_tet.inp",
+        "sampling_size": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "padding": 12.0,
+        "hsiz": 10.0,
+        "hmin": 2.0,
+        "hmax": 0.0,
+        "hausd": 0.1,
+        "hgrad": 1.3,
+        "angle": 45.0,
+        "detect_sharp_edges": false,
+        "allow_swaps": true,
+        "max_points": 750000,
+        "adaptive": true,
+        "surface_size": 1.5,
+        "feature_size": 0.75,
+        "adapt_band": 1.5,
+        "adapt_iterations": 8
+      }
+    },
+    "2": {
+      "Proc_Mesh_PolyCube": {
+        "inp_meshfile": ".//Test_results//jointimplant_sixblock_adaptive_tet.inp",
+        "out_meshfile": ".//Test_results//jointimplant_sixblock_polycube.inp",
+        "cube": 100.0,
+        "smoothness": 10.0,
+        "distortion_angle": 10.0,
+        "distortion_volume": 10.0,
+        "max_iteration": 600,
+        "minimum_jacobian": 0.001,
+        "continuation_steps": 3,
+        "ftol": 1e-08,
+        "gtol": 1e-06,
+        "quality_report": ".//Test_results//jointimplant_sixblock_polycube_quality.json"
+      }
+    },
+    "3": {
+      "Proc_Mesh_ExtractSurf": {
+        "inp_meshfile": ".//Test_results//jointimplant_sixblock_polycube.inp",
+        "out_meshfile": ".//Test_results//jointimplant_sixblock_polycube_exterior.stl",
+        "isSplitTris": false,
+        "Elem_Type": "Tet"
+      }
+    },
+    "4": {
+      "Gen_MultiBlockHexMesh": {
+        "method": "CuboidUnion",
+        "blocks": [
+          {
+            "id": "implant_02",
+            "bounds": [
+              [
+                -7.5,
+                7.5
+              ],
+              [
+                -7.5,
+                45.0
+              ],
+              [
+                -6.25,
+                6.25
+              ]
+            ]
+          },
+          {
+            "id": "B01",
+            "bounds": [
+              [
+                -7.5,
+                10.0
+              ],
+              [
+                45.0,
+                82.5
+              ],
+              [
+                -6.25,
+                6.25
+              ]
+            ]
+          },
+          {
+            "id": "B02",
+            "bounds": [
+              [
+                -7.5,
+                15.0
+              ],
+              [
+                82.5,
+                92.5
+              ],
+              [
+                -6.25,
+                6.25
+              ]
+            ]
+          },
+          {
+            "id": "B03",
+            "bounds": [
+              [
+                -7.5,
+                25.0
+              ],
+              [
+                92.5,
+                100.0
+              ],
+              [
+                -6.25,
+                6.25
+              ]
+            ]
+          },
+          {
+            "id": "B04",
+            "bounds": [
+              [
+                -5.0,
+                37.5
+              ],
+              [
+                100.0,
+                125.0
+              ],
+              [
+                -5.0,
+                5.0
+              ]
+            ]
+          },
+          {
+            "id": "B05",
+            "bounds": [
+              [
+                37.5,
+                55.0
+              ],
+              [
+                120.0,
+                135.0
+              ],
+              [
+                -5.0,
+                5.0
+              ]
+            ]
+          }
+        ],
+        "cell_size": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "grid_origin": [
+          0.0,
+          0.0,
+          1.25
+        ],
+        "padding_fraction": 0.0,
+        "max_cells": 250000,
+        "out_meshfile": ".//Test_results//jointimplant_sixblock_explicit_polycube_seed.inp",
+        "quality_report": ".//Test_results//jointimplant_sixblock_explicit_polycube_seed_quality.json"
+      }
+    },
+    "5": {
+      "Proc_Mesh_FitHexToSurface": {
+        "inp_source_meshfile": ".//Test_results//jointimplant_sixblock_explicit_polycube_seed.inp",
+        "inp_target_meshfile": ".//Test_results//jointimplant_sixblock_polycube_exterior.stl",
+        "out_meshfile": ".//Test_results//jointimplant_sixblock_explicit_polycube_fitted.med",
+        "surface_tolerance": 1.46,
+        "min_scaled_jacobian": 1e-07,
+        "quality_report": ".//Test_results//jointimplant_sixblock_explicit_polycube_fit_quality.json"
+      }
+    },
+    "6": {
+      "Proc_Mesh_MappingHexElem": {
+        "inp_original_meshfile": ".//Test_results//jointimplant_sixblock_polycube.inp",
+        "inp_deformed_meshfile": ".//Test_results//jointimplant_sixblock_adaptive_tet.inp",
+        "inp_Hex_meshfile": ".//Test_results//jointimplant_sixblock_explicit_polycube_fitted.med",
+        "out_meshfile": ".//Test_results//jointimplant_sixblock_hex_mesh.med",
+        "method": "OptimizedPullback",
+        "inp_target_meshfile": "",
+        "surface_tolerance": 0.75,
+        "min_scaled_jacobian": 0.026,
+        "quality_report": ".//Test_results//jointimplant_sixblock_mapping_quality.json"
+      }
+    },
+    "7": {
+      "Define_Lattice": {
+        "la_name": "jointimplant_conformal",
+        "definition": {
+          "type": "ConformalLattice",
+          "definition": {
+            "meshfile": ".//Test_results//jointimplant_sixblock_hex_mesh.med",
+            "la_name": "SchwarzPrimitive",
+            "ExportFEAMeshFile": "",
+            "k": 0.0
+          }
+        }
+      }
+    },
+    "8": {
+      "Add_Lattice": {
+        "la_name": "jointimplant_conformal",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "thk": 0.15,
+        "Rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Trans": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Inv": false,
+        "Fill": false,
+        "Cube_Request": {}
+      }
+    },
+    "9": {
+      "Export": {
+        "outfile": ".//Test_results//jointimplant_sixblock_explicit_polycube_SchwarzPrimitive.stl"
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "CleanExportedMesh": false,
+    "RemovePartitionMeshFile": false,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  },
+  "ArtGUI": {
+    "version": 1,
+    "geometry": [
+      {
+        "id": "result",
+        "path": ".//Test_results//jointimplant_sixblock_explicit_polycube_SchwarzPrimitive.stl"
+      }
+    ],
+    "supportingFiles": []
+  }
+}

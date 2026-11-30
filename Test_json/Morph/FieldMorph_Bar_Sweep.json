@@ -1,0 +1,230 @@
+{
+  "Setup": {
+    "Type": "Sample",
+    "Sample": {
+      "Domain": [
+        [
+          -60.0,
+          68.0
+        ],
+        [
+          -52.0,
+          52.0
+        ],
+        [
+          -44.0,
+          140.0
+        ]
+      ],
+      "Shape": "Box"
+    },
+    "Geomfile": "",
+    "Rot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "res": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Padding": 1,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 2147483648
+  },
+  "WorkFlow": {
+    "1": {
+      "OP_GeomSDF_GridField": {
+        "inp_meshfile": "../../sample-obj/gas-turbine-blade.stl",
+        "out_gridfieldFile": "Body"
+      }
+    },
+    "2": {
+      "Define_ScalarField_CombineGeometry": {
+        "field_id": "MorphDomain",
+        "default_value": 0.0,
+        "overlap": "Maximum",
+        "regions": [
+          {
+            "name": "MorphDomain",
+            "geometry": {
+              "type": "Box",
+              "center": [
+                4.0,
+                0.0,
+                48.0
+              ],
+              "size": [
+                116.0,
+                92.0,
+                172.0
+              ]
+            },
+            "value": 1.0,
+            "transition_width": 0.0
+          }
+        ]
+      }
+    },
+    "3": {
+      "Define_ScalarField_CombineGeometry": {
+        "field_id": "FixedRoot",
+        "default_value": 0.0,
+        "overlap": "Maximum",
+        "regions": [
+          {
+            "name": "FixedRoot",
+            "geometry": {
+              "type": "Box",
+              "center": [
+                0.0,
+                0.0,
+                -12.0
+              ],
+              "size": [
+                64.0,
+                44.0,
+                38.0
+              ]
+            },
+            "value": 1.0,
+            "transition_width": 0.0
+          }
+        ]
+      }
+    },
+    "4": {
+      "Define_ScalarField_CombineGeometry": {
+        "field_id": "MovingBlade",
+        "default_value": 0.0,
+        "overlap": "Maximum",
+        "regions": [
+          {
+            "name": "MovingBlade",
+            "geometry": {
+              "type": "Box",
+              "center": [
+                0.0,
+                0.0,
+                58.0
+              ],
+              "size": [
+                56.0,
+                36.0,
+                90.0
+              ]
+            },
+            "value": 1.0,
+            "transition_width": 0.0
+          }
+        ]
+      }
+    },
+    "5": {
+      "Define_ScalarField_Ramp": {
+        "field_id": "SweepDistance",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "input_range": [
+          10.0,
+          97.0
+        ],
+        "output_range": [
+          0.0,
+          8.0
+        ],
+        "distribution": "Quadratic",
+        "outside_range": "Clamp",
+        "value_units": "mm"
+      }
+    },
+    "6": {
+      "Define_ScalarField_Ramp": {
+        "field_id": "TwistAngle",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "input_range": [
+          10.0,
+          97.0
+        ],
+        "output_range": [
+          0.0,
+          25.0
+        ],
+        "distribution": "Smoothstep",
+        "outside_range": "Clamp",
+        "value_units": "deg"
+      }
+    },
+    "7": {
+      "Proc_Field_Morph": {
+        "input_field": "Body",
+        "output_field": "lattice",
+        "domain_mask": "MorphDomain",
+        "fixed_mask": "FixedRoot",
+        "moving_regions": [
+          {
+            "mask": "MovingBlade",
+            "sweep": {
+              "distance_field": "SweepDistance",
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "stages": 4,
+        "max_control_points": 512,
+        "max_gradient": 0.95,
+        "quality_report": "../../Test_results/blade-sweep-quality.json"
+      }
+    },
+    "8": {
+      "Copy_GridField": {
+        "input_field": "lattice",
+        "output_field": "DeformedBody",
+        "overwrite": true
+      }
+    },
+    "9": {
+      "Export": {
+        "outfile": "../../Test_results/blade-sweep.stl",
+        "fieldfile": "../../Test_results/blade-sweep.h5",
+        "GridFieldIDs": [
+          "Body",
+          "DeformedBody",
+          "FixedRoot",
+          "MovingBlade",
+          "SweepDistance",
+          "TwistAngle"
+        ]
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "RemovePartitionMeshFile": true,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

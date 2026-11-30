@@ -1,0 +1,27 @@
+2026-11-16 21:57:14,728 [INFO] This is testing package of Artisan distributed under CC BY-NC-ND 3.0 license.If you have been granted a trial business license,the terms of that license may supersede the above CC BY-NC-ND 3.0 license.Please refer to your specific business license agreement for more details.
+2026-11-16 21:57:14,728 [INFO] Disclaimer: This software is provided "as is," and the author or provider makes no representations or warranties, express or implied,including but not limited to warranties of merchantability orfitness for a particular purpose or that the use of the software will not infringe any patent,copyright, trademark, or other proprietary rights.
+2026-11-16 21:57:14,746 [INFO] Version: 0.2.19
+2026-11-16 21:57:14,746 [INFO] Working Directory: C:\Users\wangy\Documents\Project-Artisan\Artisan\Artisan\Artisan_Dist
+2026-11-16 21:57:14,746 [INFO] reading Json file: C:\Users\wangy\AppData\Roaming\org.artisan.workbench\runs\artisan_run_2a122db8-d74c-4522-89be-1d35fe25143e.json
+2026-11-16 21:57:14,746 [INFO] cmd: {'Setup': {'Type': 'Sample', 'Sample': {'Domain': [[0.0, 4.0], [0.0, 4.0], [0.0, 4.0]], 'Shape': 'Box'}, 'Geomfile': '', 'Rot': [0.0, 0.0, 0.0], 'res': [0.25, 0.25, 0.25], 'Padding': 2, 'onGPU': False, 'JsonWorkDir': False, 'memorylimit': 1073741824}, 'WorkFlow': {'1': {'Add_Lattice': {'la_name': 'BCCubic', 'size': [2.0, 2.0, 2.0], 'thk': 0.2, 'Rot': [0.0, 0.0, 0.0], 'Trans': [0.0, 0.0, 0.0], 'Inv': False, 'Fill': True, 'Cube_Request': {}}}, '2': {'OP_Fit_GridField': {'inp_ptFieldFile': './Test_json/FieldContainer/FitField/cube_points_sdf.csv', 'out_gridFieldFile': 'SizeField'}}, '3': {'Export': {'outfile': './Test_results/HDF5Export.stl', 'fieldfile': './Test_results/HDF5Export.h5', 'GridFieldIDs': ['SizeField']}}, '4': {'OP_ExprOperation_GridField': {'expression': 'SizeField + 10', 'out_gridFieldFile': 'OffsetField'}}, '5': {'Export': {'outfile': './Test_results/HDF5Export_Offset.h5', 'GridFieldIDs': ['OffsetField']}}}, 'PostProcess': {'CombineMeshes': True, 'CleanExportedMesh': False, 'RemovePartitionMeshFile': True, 'RemoveIsolatedParts': False, 'ExportLazPts': False}}
+2026-11-16 21:57:14,749 [INFO] Setup basic fill domain......
+2026-11-16 21:57:14,749 [INFO] Number of Domain Partition: 1
+2026-11-16 21:57:14,750 [INFO] Calculating Sub-Domain:1
+2026-11-16 21:57:14,750 [INFO] Building Up Sample Domain
+2026-11-16 21:57:14,750 [INFO] Geometry & Field Domain Infomation: 
+2026-11-16 21:57:14,750 [INFO] Domain: 
+2026-11-16 21:57:14,751 [INFO] Lower Bound: [-0.75 -0.75 -0.75]
+2026-11-16 21:57:14,751 [INFO] Upper Bound: [4.75 4.75 4.75]
+2026-11-16 21:57:14,751 [INFO] Resolution: [0.26190476 0.26190476 0.26190476]
+2026-11-16 21:57:14,751 [INFO] Workflow Calculation: 
+2026-11-16 21:57:14,751 [INFO] Calculating Add_Lattice
+2026-11-16 21:57:14,754 [INFO] Calculating OP_Fit_GridField
+2026-11-16 21:57:14,832 [INFO] Calculating Export
+2026-11-16 21:57:14,912 [INFO] Calculating OP_ExprOperation_GridField
+2026-11-16 21:57:14,915 [INFO] Calculating Export
+2026-11-16 21:57:14,925 [INFO] PostProcessing Meshes......
+2026-11-16 21:57:14,936 [INFO] Export step 3: wrote C:\Users\wangy\Documents\Project-Artisan\Artisan\Artisan\Artisan_Dist\Test_results\HDF5Export.stl
+2026-11-16 21:57:14,940 [INFO] Export step 3: wrote HDF5 field C:\Users\wangy\Documents\Project-Artisan\Artisan\Artisan\Artisan_Dist\Test_results\HDF5Export.h5
+2026-11-16 21:57:14,942 [INFO] Export step 5: wrote HDF5 field C:\Users\wangy\Documents\Project-Artisan\Artisan\Artisan\Artisan_Dist\Test_results\HDF5Export_Offset.h5
+2026-11-16 21:57:14,942 [INFO] Process finished, check the result file.
+2026-11-16 21:57:14,942 [INFO] Peak Memory Usage: 4.5632734298706055 MB

@@ -1,0 +1,52 @@
+{
+  "Setup": {
+    "Type": "Sample",
+    "Sample": {"Domain": [[-6.0, 6.0], [-6.0, 6.0], [-6.0, 6.0]], "Shape": "Box"},
+    "Geomfile": "",
+    "Rot": [0.0, 0.0, 0.0],
+    "res": [0.25, 0.25, 0.25],
+    "Padding": 2,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 1073741824
+  },
+  "WorkFlow": {
+    "1": {"Add_Geometry": {
+      "Name": "Sphere",
+      "Paras": {"ori": [-1.5, 0.0, 0.0], "r": 2.75},
+      "k_factor": 0.0,
+      "push2GeomField": false
+    }},
+    "2": {"Copy_GridField": {"input_field": "lattice", "output_field": "LeftSphere"}},
+    "3": {"Clear_LatticeField": {}},
+    "4": {"Add_Geometry": {
+      "Name": "Sphere",
+      "Paras": {"ori": [1.5, 0.0, 0.0], "r": 2.75},
+      "k_factor": 0.0,
+      "push2GeomField": false
+    }},
+    "5": {"Copy_GridField": {"input_field": "lattice", "output_field": "RightSphere"}},
+    "6": {"OP_Boolean_GridField": {
+      "operation": "Union",
+      "input_field": "LeftSphere",
+      "tool_field": "RightSphere",
+      "output_field": "CombinedSpheres"
+    }},
+    "7": {"OP_Boolean_GridField": {
+      "operation": "Intersection",
+      "input_field": "LeftSphere",
+      "tool_field": "RightSphere",
+      "output_field": "SphereOverlap"
+    }},
+    "8": {"Export": {
+      "outfile": "../../../Test_results/FieldRouting_BooleanUnionIntersection.h5",
+      "GridFieldIDs": ["LeftSphere", "RightSphere", "CombinedSpheres", "SphereOverlap"]
+    }}
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "RemovePartitionMeshFile": true,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

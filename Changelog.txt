@@ -182,9 +182,24 @@ This is simple change log recording the major and minor updates
 - Doc updates
 
 0.2.19
-- Bug fix
-- Add new keywords for the morphing
+- Size-controlled quad surface lattices. Use Gen_QuadMesh_SizeField to generate a quad surface mesh from a scalar field that specifies local target edge lengths. Use the mesh to distribute conformal lattice cells across a surface, with finer cells where more detail is needed and coarser cells elsewhere.
+- Morph implicit fields. Use Proc_Field_Morph to deform an existing lattice or geometry field. Define where deformation is allowed, which regions stay fixed, and how selected regions translate or rotate. These controls let you bend, twist, or stretch a design before exporting it.
+- Regional scalar fields. Define_ScalarField_CombineGeometry supports box, cylinder, and sphere regions alongside mesh inputs. Linear, Smoothstep, and InverseDistance interpolation let you vary field values between separate regions.
+- Field-driven lattice transitions. OP_FieldMerge can use a named grid field created earlier in the workflow as the transition input, alongside CSV input.
+- Full strut fields. Mesh and conformal strut lattices can use field_mode: "full" when downstream operations such as offsets need complete distance values. Band mode remains the default.
+- Reusable layer contours. Store contours from Gen_Z_ContourLines as named line meshes for reuse or export with ExportMeshID.
+- bug fix
 - ArtGUI 0.1.3
+- Doc updates
+
+0.2.20
+- Size-controlled hex domain lattice infill.
+- Improved mesh remapping for conformal hex lattice 
+- Local mesh refinement for octree and conformal lattice generation workflow
+- Spinodoid structure
+- Field drive sweep and twist on existing stl geometry
+- ArtGUI 0.1.4
+- bug fix
 - Doc updates
 
 

@@ -62,6 +62,9 @@ be supported by your selected Artisan backend.
    * - Import, export & storage
      - Read, write, compress or recover workflow data.
 
+For the dedicated automatic and mapped-block mesher controls, see
+:doc:`multiblock`.
+
 Edit parameters and presets
 ===========================
 

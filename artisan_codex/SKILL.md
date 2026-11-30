@@ -2,12 +2,12 @@
 name: artisan
 description: Help Artisan users choose lattice parameters, create and check JSON workflows, use ArtGUI, export results, and troubleshoot runs with the installed application. Uses public inputs and outputs; original source code is not required.
 metadata:
-  skill-version: "0.1.0"
+  skill-version: "0.1.1"
 ---
 
 # Artisan user guide
 
-Turn a user's design goal into a small, usable Artisan workflow. Explain what the controls change and supply the routine parameters yourself. This skill is version 0.1.0; its parameter reference was checked against Artisan 0.2.18.dev. Packaged releases can differ.
+Turn a user's design goal into a small, usable Artisan workflow. Explain what the controls change and supply the routine parameters yourself. This skill is version 0.1.1; its parameter reference was checked against Artisan 0.2.18.dev. Packaged releases can differ.
 
 ## Working with the user
 
@@ -33,4 +33,6 @@ General parameter help does not need an installation path. When running or check
 
 Prefer `ArtisanMain.exe -v` and `ArtisanMain.exe -f <workflow.json>` with the installed application. Use `ArtGUI.exe` for the workbench. If the executable cannot be found in known locations, ask for the application folder; do not search for a development repository or require Python. Keep execution results in the user's project/output folder.
 
-For SDK tasks explicitly requested by the user, read [references/api-usage.md](references/api-usage.md). For manual chapter navigation, read [references/docs-map.md](references/docs-map.md). The public workflow-project template is [repo-templates/AGENTS.md](repo-templates/AGENTS.md); never install it automatically.
+For SDK tasks explicitly requested by the user, read [references/api-usage.md](references/api-usage.md). For detailed or release-specific questions, read the public RST chapters installed in the ArtGUI program folder. Locate them using [references/docs-map.md](references/docs-map.md); the manual is readable while ArtGUI is closed. Installed-manual definitions take priority over an older bundled parameter reference when versions differ.
+
+For manual chapter navigation, read [references/docs-map.md](references/docs-map.md). The public workflow-project template is [repo-templates/AGENTS.md](repo-templates/AGENTS.md); never install it automatically.

@@ -1,0 +1,76 @@
+{
+  "Setup": {
+    "Type": "Geometry",
+    "Geomfile": "../../sample-obj/crank_handle.stl",
+    "Rot": [0.0, 0.0, 0.0],
+    "res": [0.25, 0.25, 0.25],
+    "Padding": 4,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 6442450944
+  },
+  "WorkFlow": {
+    "1": {
+      "Gen_MultiBlockHexMesh": {
+        "inp_meshfile": "../../sample-obj/crank_handle.inp",
+        "out_meshfile": "../../Test_results/crank_handle_multiblock_seed.inp",
+        "method": "CuboidUnion",
+        "cell_size": [2.5, 2.5, 2.5],
+        "decomposition_resolution": 48,
+        "max_blocks": 256,
+        "cuboid_iterations": 24,
+        "padding_fraction": 0.0,
+        "surface_tolerance": 6.0,
+        "quality_iterations": 0,
+        "preserve_features": false,
+        "quality_report": "../../Test_results/crank_handle_multiblock_seed_quality.json"
+      }
+    },
+    "2": {
+      "Proc_Mesh_FitHexToSurface": {
+        "inp_source_meshfile": "../../Test_results/crank_handle_multiblock_seed.inp",
+        "inp_target_meshfile": "",
+        "out_meshfile": "../../Test_results/crank_handle_multiblock_fitted.inp",
+        "surface_tolerance": 1.5,
+        "min_scaled_jacobian": 0.2,
+        "quality_report": "../../Test_results/crank_handle_multiblock_fit_quality.json"
+      }
+    },
+    "3": {
+      "Define_Lattice": {
+        "la_name": "CrankHandleFittedHexEdges",
+        "definition": {
+          "type": "MeshLattice",
+          "definition": {
+            "meshfile": "../../Test_results/crank_handle_multiblock_fitted.inp",
+            "field_mode": "full",
+            "k": 0.2
+          }
+        }
+      }
+    },
+    "4": {
+      "Add_Lattice": {
+        "la_name": "CrankHandleFittedHexEdges",
+        "size": [1.0, 1.0, 1.0],
+        "thk": 0.7,
+        "Rot": [0.0, 0.0, 0.0],
+        "Trans": [0.0, 0.0, 0.0],
+        "Inv": false,
+        "Fill": true,
+        "Cube_Request": {}
+      }
+    },
+    "5": {
+      "Export": {
+        "outfile": "../../Test_results/crank_handle_multiblock_lattice.stl"
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "RemovePartitionMeshFile": true,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

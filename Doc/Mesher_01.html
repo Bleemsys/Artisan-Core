@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Meshing 01 &#8212; Artisan 0.2.19 documentation</title>
+    <title>Meshing 01 &#8212; Artisan 0.2.20 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=377e7130"></script>
+    <script src="_static/documentation_options.js?v=0423034f"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -132,7 +132,7 @@
   
   
   
-    <p class="title logo__title">Artisan 0.2.19 documentation</p>
+    <p class="title logo__title">Artisan 0.2.20 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -154,7 +154,7 @@
 <li class="toctree-l1"><a class="reference internal" href="OtherTools.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="QStart/QStart.html">Basics 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GeomOPT/GeomOPT.html">Basics 02</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Lattices and Custom Lattice Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesh.html">Mesh Lattice</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Meshing 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_02.html">Meshing 02</a></li>
@@ -181,10 +181,12 @@
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workspace.html">Find your way around</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/lattices.html">Define and reuse lattices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/generation.html">Generate models and read the log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/help.html">Help and the offline user manual</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="Supports.html">Supports</a></li>
@@ -636,7 +638,11 @@ document.write(`
 <span class="w">                </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//Ball_Mesh.STL&quot;</span><span class="p">,</span>
 <span class="w">                        </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">100.0</span><span class="p">,</span><span class="mf">100.0</span><span class="p">,</span><span class="mf">100.0</span><span class="p">],</span>
 <span class="w">                        </span><span class="nt">&quot;Meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//Ball_VorMesh.med&quot;</span><span class="p">,</span>
-<span class="w">                        </span><span class="nt">&quot;remove_tol&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span>
+<span class="w">                        </span><span class="nt">&quot;remove_tol&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;boundary_mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;clip&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;preserve_feature_edges&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;feature_angle_range_deg&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">45.0</span><span class="p">,</span><span class="w"> </span><span class="mf">180.0</span><span class="p">],</span>
+<span class="w">                </span><span class="nt">&quot;feature_snap_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">           </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">&quot;2&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Add_Lattice&quot;</span><span class="p">:{</span>
@@ -658,7 +664,37 @@ document.write(`
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The parameter setup is very similar to the keywords <code class="code docutils literal notranslate"><span class="pre">Gen_TetBasicMesh</span></code>. The additional parameter <code class="code docutils literal notranslate"><span class="pre">remove_tol</span></code> defines tolerance of removing the strut which contains the end node outside of the given geometry. The mesh is an approximation of geometry, sometime, the end-nodes may locate beyond the boundary of geometric shape. This parameter allows user to flexibly remove such. The results are shown below.</p>
+<p>The parameter setup is very similar to the keyword <code class="code docutils literal notranslate"><span class="pre">Gen_TetBasicMesh</span></code>. The following boundary and feature-edge parameters are supported by both <code class="code docutils literal notranslate"><span class="pre">Gen_VoronoiPolyMesh</span></code> and <code class="code docutils literal notranslate"><span class="pre">Gen_VoronoiPolyMesh_HexSplit</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">boundary_mode</span></code></p></td>
+<td><p>A string, either <code class="code docutils literal notranslate"><span class="pre">&quot;clip&quot;</span></code> (default) or <code class="code docutils literal notranslate"><span class="pre">&quot;project&quot;</span></code>. Clipping cuts struts at the input surface and retains the portions inside the geometry, including separate portions where a strut crosses a hole or concavity. Projection uses the previous endpoint-removal and surface-projection approach. Use a closed, watertight triangle surface as input.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">remove_tol</span></code></p></td>
+<td><p>A non-negative distance in model units, default <code class="code docutils literal notranslate"><span class="pre">0.0</span></code>. Only used when <code class="code docutils literal notranslate"><span class="pre">boundary_mode</span></code> is <code class="code docutils literal notranslate"><span class="pre">&quot;project&quot;</span></code>: a strut is removed if either endpoint lies farther than this distance outside the geometry; surviving outside endpoints are projected onto the surface. This parameter has no effect in <code class="code docutils literal notranslate"><span class="pre">&quot;clip&quot;</span></code> mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">preserve_feature_edges</span></code></p></td>
+<td><p>A Boolean, default <code class="code docutils literal notranslate"><span class="pre">false</span></code>. Set to <code class="code docutils literal notranslate"><span class="pre">true</span></code> to add selected sharp edges of the input triangle surface to the output line mesh and join nearby surface nodes to these edges. The following two parameters apply only when this option is enabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">feature_angle_range_deg</span></code></p></td>
+<td><p>A list <code class="code docutils literal notranslate"><span class="pre">[minimum,</span> <span class="pre">maximum]</span></code> in degrees, default <code class="code docutils literal notranslate"><span class="pre">[45.0,</span> <span class="pre">180.0]</span></code>, with <code class="code docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">minimum</span> <span class="pre">&lt;=</span> <span class="pre">maximum</span> <span class="pre">&lt;=</span> <span class="pre">180</span></code>. Selects edges by the angle between adjacent triangle normals, including both limits. Coplanar triangulation edges are excluded. For example, <code class="code docutils literal notranslate"><span class="pre">[80.0,</span> <span class="pre">100.0]</span></code> selects creases near 90 degrees. This is the change in surface-normal direction, rather than the interior solid angle.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">feature_snap_distance</span></code></p></td>
+<td><p>A non-negative distance in model units, or <code class="code docutils literal notranslate"><span class="pre">null</span></code> (default), which uses <code class="code docutils literal notranslate"><span class="pre">0.2</span> <span class="pre">*</span> <span class="pre">min(size)</span></code>. Surface nodes within this distance of a selected feature edge may be moved onto it, and the edge is split at the shared junction. Moves that collapse an incident strut or take it outside the geometry are rejected. A value of <code class="code docutils literal notranslate"><span class="pre">0.0</span></code> allows only connections already coincident within numerical tolerance; the selected feature edges are still added.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The results are shown below.</p>
 <img alt="_images/VoriMeshBall.png" src="_images/VoriMeshBall.png" />
 <p>And the cross-section view shows how the mesher generates the element layer by layer.</p>
 <img alt="_images/VoriMeshBall_CrossSection.png" src="_images/VoriMeshBall_CrossSection.png" />
@@ -676,7 +712,11 @@ document.write(`
 <span class="w">                </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//crank_handle.stl&quot;</span><span class="p">,</span>
 <span class="w">                        </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">3.0</span><span class="p">,</span><span class="mf">3.0</span><span class="p">,</span><span class="mf">3.0</span><span class="p">],</span>
 <span class="w">                        </span><span class="nt">&quot;Meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//crank_handle.med&quot;</span><span class="p">,</span>
-<span class="w">                        </span><span class="nt">&quot;remove_tol&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.6</span>
+<span class="w">                        </span><span class="nt">&quot;remove_tol&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.6</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;boundary_mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;clip&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;preserve_feature_edges&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;feature_angle_range_deg&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">45.0</span><span class="p">,</span><span class="w"> </span><span class="mf">180.0</span><span class="p">],</span>
+<span class="w">                </span><span class="nt">&quot;feature_snap_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">           </span><span class="p">},</span>
 <span class="w">       </span><span class="nt">&quot;2&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Add_Lattice&quot;</span><span class="p">:{</span>
@@ -705,9 +745,9 @@ document.write(`
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The result is shown as below. As mentioned before, the current mesh strategy may not handle the sharp edge very well, but, in general, it produces a good fitting of Voronoi polygons.</p>
+<p>The result is shown below. This image illustrates the original mesh without feature-edge preservation. The example above now enables <code class="code docutils literal notranslate"><span class="pre">preserve_feature_edges</span></code> to include selected sharp edges of the component in the output line mesh.</p>
 <img alt="_images/crank_handle_vori_mesh.png" src="_images/crank_handle_vori_mesh.png" />
-<p>Similar to the tetrahedron mesher, Artisan also features a Voronoi mesher that utilizes the vertices of the Cartesian mesh. The example file <code class="code docutils literal notranslate"><span class="pre">GenVorMesh_HexSplit.json</span></code> includes the keyword <code class="code docutils literal notranslate"><span class="pre">Gen_VoronoiPolyMesh</span></code>, which generates a partial Voronoi mesh using the vertices of the Cartesian mesh.</p>
+<p>Similar to the tetrahedron mesher, Artisan also features a Voronoi mesher that utilizes the vertices of the Cartesian mesh. The example file <code class="code docutils literal notranslate"><span class="pre">GenVorMesh_HexSplit.json</span></code> includes the keyword <code class="code docutils literal notranslate"><span class="pre">Gen_VoronoiPolyMesh_HexSplit</span></code>, which generates a partial Voronoi mesh using the vertices of the Cartesian mesh. The boundary and feature-edge parameters listed above also apply to this keyword.</p>
 <img alt="_images/VoriBasic_HexSplit.png" src="_images/VoriBasic_HexSplit.png" />
 </section>
 <section id="surface-remesh">

@@ -303,7 +303,11 @@ Setup the generation of the Voronoi polygons on the given geometry is similar to
                     "Geomfile": ".//sample-obj//Ball_Mesh.STL", 
 		            "size": [100.0,100.0,100.0],
 		            "Meshfile": ".//sample-obj//Ball_VorMesh.med",
-		            "remove_tol": 5.0
+		            "remove_tol": 5.0,
+                    "boundary_mode": "clip",
+                    "preserve_feature_edges": false,
+                    "feature_angle_range_deg": [45.0, 180.0],
+                    "feature_snap_distance": null
                     }
                },
           "2": {"Add_Lattice":{
@@ -324,7 +328,26 @@ Setup the generation of the Voronoi polygons on the given geometry is similar to
                 }
     }
 
-The parameter setup is very similar to the keywords :code:`Gen_TetBasicMesh`. The additional parameter :code:`remove_tol` defines tolerance of removing the strut which contains the end node outside of the given geometry. The mesh is an approximation of geometry, sometime, the end-nodes may locate beyond the boundary of geometric shape. This parameter allows user to flexibly remove such. The results are shown below. 
+The parameter setup is very similar to the keyword :code:`Gen_TetBasicMesh`. The following boundary and feature-edge parameters are supported by both :code:`Gen_VoronoiPolyMesh` and :code:`Gen_VoronoiPolyMesh_HexSplit`.
+
+.. list-table::
+   :widths: 30 70
+   :header-rows: 1
+
+   * - Parameter
+     - Details
+   * - :code:`boundary_mode`
+     - A string, either :code:`"clip"` (default) or :code:`"project"`. Clipping cuts struts at the input surface and retains the portions inside the geometry, including separate portions where a strut crosses a hole or concavity. Projection uses the previous endpoint-removal and surface-projection approach. Use a closed, watertight triangle surface as input.
+   * - :code:`remove_tol`
+     - A non-negative distance in model units, default :code:`0.0`. Only used when :code:`boundary_mode` is :code:`"project"`: a strut is removed if either endpoint lies farther than this distance outside the geometry; surviving outside endpoints are projected onto the surface. This parameter has no effect in :code:`"clip"` mode.
+   * - :code:`preserve_feature_edges`
+     - A Boolean, default :code:`false`. Set to :code:`true` to add selected sharp edges of the input triangle surface to the output line mesh and join nearby surface nodes to these edges. The following two parameters apply only when this option is enabled.
+   * - :code:`feature_angle_range_deg`
+     - A list :code:`[minimum, maximum]` in degrees, default :code:`[45.0, 180.0]`, with :code:`0 <= minimum <= maximum <= 180`. Selects edges by the angle between adjacent triangle normals, including both limits. Coplanar triangulation edges are excluded. For example, :code:`[80.0, 100.0]` selects creases near 90 degrees. This is the change in surface-normal direction, rather than the interior solid angle.
+   * - :code:`feature_snap_distance`
+     - A non-negative distance in model units, or :code:`null` (default), which uses :code:`0.2 * min(size)`. Surface nodes within this distance of a selected feature edge may be moved onto it, and the edge is split at the shared junction. Moves that collapse an incident strut or take it outside the geometry are rejected. A value of :code:`0.0` allows only connections already coincident within numerical tolerance; the selected feature edges are still added.
+
+The results are shown below.
 
 .. image:: ./pictures/VoriMeshBall.png
 
@@ -349,7 +372,11 @@ We can certainly apply this to a more complex geometry. The example below (:code
                     "Geomfile": ".//sample-obj//crank_handle.stl", 
 		            "size": [3.0,3.0,3.0],
 		            "Meshfile": ".//sample-obj//crank_handle.med",
-		            "remove_tol": 0.6
+		            "remove_tol": 0.6,
+                    "boundary_mode": "clip",
+                    "preserve_feature_edges": true,
+                    "feature_angle_range_deg": [45.0, 180.0],
+                    "feature_snap_distance": null
                     }
                },
            "2": {"Add_Lattice":{
@@ -379,11 +406,11 @@ And the mesh lattice defintion (:code:`GenVorMesh_crank_handle.mld`) is:
         }
     }
 
-The result is shown as below. As mentioned before, the current mesh strategy may not handle the sharp edge very well, but, in general, it produces a good fitting of Voronoi polygons. 
+The result is shown below. This image illustrates the original mesh without feature-edge preservation. The example above now enables :code:`preserve_feature_edges` to include selected sharp edges of the component in the output line mesh.
 
 .. image:: ./pictures/crank_handle_vori_mesh.png
 
-Similar to the tetrahedron mesher, Artisan also features a Voronoi mesher that utilizes the vertices of the Cartesian mesh. The example file :code:`GenVorMesh_HexSplit.json` includes the keyword :code:`Gen_VoronoiPolyMesh`, which generates a partial Voronoi mesh using the vertices of the Cartesian mesh.
+Similar to the tetrahedron mesher, Artisan also features a Voronoi mesher that utilizes the vertices of the Cartesian mesh. The example file :code:`GenVorMesh_HexSplit.json` includes the keyword :code:`Gen_VoronoiPolyMesh_HexSplit`, which generates a partial Voronoi mesh using the vertices of the Cartesian mesh. The boundary and feature-edge parameters listed above also apply to this keyword.
 
 .. image:: ./pictures/VoriBasic_HexSplit.png
 

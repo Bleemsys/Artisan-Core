@@ -1,0 +1,2568 @@
+{
+  "method": "WendlandC2_RBF_trilinear_inverse",
+  "status": "success",
+  "control_points": 512,
+  "support_radius": 125.23178510266473,
+  "rbf_fit_residual": 1.2390088954816747e-13,
+  "displacement_gradient_bound": 0.6649146333017998,
+  "jacobian_determinant_lower_bound": 5.001463502966677e-17,
+  "protected_node_counts": [
+    7101120,
+    1560724
+  ],
+  "grid_points": 20504640,
+  "openmp": true,
+  "thread_selection": "automatic",
+  "threads_selected": 20,
+  "signed_distance_restored": false,
+  "invertibility_check": "composition of stages individually passing the invertibility check",
+  "inverse_residual_max": 6.353460472956552e-07,
+  "inverse_iterations_max": 4,
+  "inverse_position_tolerance": 1e-06,
+  "fixed_value_error_max": 0.0,
+  "mask_threshold": 0.5,
+  "constraint_halo_cells": 1,
+  "moving_selected_counts": [
+    1451418
+  ],
+  "fixed_selected_count": 856064,
+  "domain_selected_count": 14684672,
+  "stage": 18,
+  "progress_start": 0.9444444444444444,
+  "progress_end": 1.0,
+  "moving_regions": [
+    {
+      "mask": "MovingBlade",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_degrees": 0.0,
+      "rotation_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "twist": {
+        "angle_field": "TwistAngle",
+        "axis_origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "angle_units": "degrees"
+      },
+      "_operations": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          }
+        },
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweep": {
+            "distance_field": "SweepDistance",
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates",
+  "stages": 18,
+  "stages_completed": 18,
+  "stage_reports": [
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 5.0959236830294685e-14,
+      "displacement_gradient_bound": 0.45674587537935496,
+      "jacobian_determinant_lower_bound": 0.16032789738694578,
+      "protected_node_counts": [
+        7101120,
+        1535352
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.432534843933825e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451520
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 1,
+      "progress_start": 0.0,
+      "progress_end": 0.05555555555555555,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 6.461498003318411e-14,
+      "displacement_gradient_bound": 0.4525855111470548,
+      "jacobian_determinant_lower_bound": 0.16403966138226836,
+      "protected_node_counts": [
+        7101120,
+        1537163
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.474122252481544e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451413
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 2,
+      "progress_start": 0.05555555555555555,
+      "progress_end": 0.1111111111111111,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 4.707345624410664e-14,
+      "displacement_gradient_bound": 0.5166868806355546,
+      "jacobian_determinant_lower_bound": 0.11289787100630976,
+      "protected_node_counts": [
+        7101120,
+        1539092
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 4.833124451344159e-07,
+      "inverse_iterations_max": 3,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451370
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 3,
+      "progress_start": 0.1111111111111111,
+      "progress_end": 0.16666666666666666,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 5.10702591327572e-14,
+      "displacement_gradient_bound": 0.6649146333017998,
+      "jacobian_determinant_lower_bound": 0.037624123157649195,
+      "protected_node_counts": [
+        7101120,
+        1541072
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 3.3508453938222654e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451410
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 4,
+      "progress_start": 0.16666666666666666,
+      "progress_end": 0.2222222222222222,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 6.622480341889059e-14,
+      "displacement_gradient_bound": 0.39854164966790034,
+      "jacobian_determinant_lower_bound": 0.21757884967451024,
+      "protected_node_counts": [
+        7101120,
+        1542869
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 6.014538277267733e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451407
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 5,
+      "progress_start": 0.2222222222222222,
+      "progress_end": 0.2777777777777778,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 6.195044477408373e-14,
+      "displacement_gradient_bound": 0.4785136383172847,
+      "jacobian_determinant_lower_bound": 0.1418171863436353,
+      "protected_node_counts": [
+        7101120,
+        1544710
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.214862329326053e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451468
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 6,
+      "progress_start": 0.2777777777777778,
+      "progress_end": 0.3333333333333333,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 4.574118861455645e-14,
+      "displacement_gradient_bound": 0.4996481658992637,
+      "jacobian_determinant_lower_bound": 0.12526406129995643,
+      "protected_node_counts": [
+        7101120,
+        1546404
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.003513061244833e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451504
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 7,
+      "progress_start": 0.3333333333333333,
+      "progress_end": 0.3888888888888889,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 3.9190872769268026e-14,
+      "displacement_gradient_bound": 0.36465187525717996,
+      "jacobian_determinant_lower_bound": 0.2564692237090041,
+      "protected_node_counts": [
+        7101120,
+        1548109
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 6.353460472956552e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451496
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 8,
+      "progress_start": 0.3888888888888889,
+      "progress_end": 0.4444444444444444,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 5.0182080713057076e-14,
+      "displacement_gradient_bound": 0.4089583617216223,
+      "jacobian_determinant_lower_bound": 0.20646870445253432,
+      "protected_node_counts": [
+        7101120,
+        1549678
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.91041438466077e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451472
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 9,
+      "progress_start": 0.4444444444444444,
+      "progress_end": 0.5,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 6.661338147750939e-14,
+      "displacement_gradient_bound": 0.5502703223188062,
+      "jacobian_determinant_lower_bound": 0.0909608778216823,
+      "protected_node_counts": [
+        7101120,
+        1551063
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 4.497279140453546e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451457
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 10,
+      "progress_start": 0.5,
+      "progress_end": 0.5555555555555556,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 5.284661597215745e-14,
+      "displacement_gradient_bound": 0.4947540038675973,
+      "jacobian_determinant_lower_bound": 0.12897592218474144,
+      "protected_node_counts": [
+        7101120,
+        1552540
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.052454872298234e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451418
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 11,
+      "progress_start": 0.5555555555555556,
+      "progress_end": 0.6111111111111112,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 6.283862319378386e-14,
+      "displacement_gradient_bound": 0.4932484198386787,
+      "jacobian_determinant_lower_bound": 0.130132368635917,
+      "protected_node_counts": [
+        7101120,
+        1553952
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.067508363810667e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451488
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 12,
+      "progress_start": 0.6111111111111112,
+      "progress_end": 0.6666666666666666,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 8.659739592076221e-14,
+      "displacement_gradient_bound": 0.5147593169521841,
+      "jacobian_determinant_lower_bound": 0.11425405330942925,
+      "protected_node_counts": [
+        7101120,
+        1555317
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 4.852405260528199e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451441
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 13,
+      "progress_start": 0.6666666666666666,
+      "progress_end": 0.7222222222222222,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 8.526512829121202e-14,
+      "displacement_gradient_bound": 0.4185687465292556,
+      "jacobian_determinant_lower_bound": 0.19655998830108437,
+      "protected_node_counts": [
+        7101120,
+        1556528
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.814298901255038e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451458
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 14,
+      "progress_start": 0.7222222222222222,
+      "progress_end": 0.7777777777777778,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 6.52811138479592e-14,
+      "displacement_gradient_bound": 0.603261851098832,
+      "jacobian_determinant_lower_bound": 0.06244704437464205,
+      "protected_node_counts": [
+        7101120,
+        1557663
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 3.9673788915896533e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451435
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 15,
+      "progress_start": 0.7777777777777778,
+      "progress_end": 0.8333333333333334,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 7.949196856316121e-14,
+      "displacement_gradient_bound": 0.46367407508180475,
+      "jacobian_determinant_lower_bound": 0.15427173762361565,
+      "protected_node_counts": [
+        7101120,
+        1558679
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.36324159260508e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451363
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 16,
+      "progress_start": 0.8333333333333334,
+      "progress_end": 0.8888888888888888,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 1.2390088954816747e-13,
+      "displacement_gradient_bound": 0.4859433479602915,
+      "jacobian_determinant_lower_bound": 0.13584165067600779,
+      "protected_node_counts": [
+        7101120,
+        1559811
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 5.14056267125749e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451458
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 17,
+      "progress_start": 0.8888888888888888,
+      "progress_end": 0.9444444444444444,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    },
+    {
+      "method": "WendlandC2_RBF_trilinear_inverse",
+      "status": "success",
+      "control_points": 512,
+      "support_radius": 125.23178510266473,
+      "rbf_fit_residual": 7.360778653264788e-14,
+      "displacement_gradient_bound": 0.6346916152796964,
+      "jacobian_determinant_lower_bound": 0.04875048282815868,
+      "protected_node_counts": [
+        7101120,
+        1560724
+      ],
+      "grid_points": 20504640,
+      "openmp": true,
+      "thread_selection": "automatic",
+      "threads_selected": 20,
+      "signed_distance_restored": false,
+      "invertibility_check": "global displacement Lipschitz bound below one; identity outside the grid",
+      "inverse_residual_max": 3.653066134843616e-07,
+      "inverse_iterations_max": 4,
+      "inverse_position_tolerance": 1e-06,
+      "fixed_value_error_max": 0.0,
+      "mask_threshold": 0.5,
+      "constraint_halo_cells": 1,
+      "moving_selected_counts": [
+        1451418
+      ],
+      "fixed_selected_count": 856064,
+      "domain_selected_count": 14684672,
+      "stage": 18,
+      "progress_start": 0.9444444444444444,
+      "progress_end": 1.0,
+      "moving_regions": [
+        {
+          "mask": "MovingBlade",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rotation_degrees": 0.0,
+          "rotation_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "twist": {
+            "angle_field": "TwistAngle",
+            "axis_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "angle_units": "degrees"
+          },
+          "_operations": [
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "twist": {
+                "angle_field": "TwistAngle",
+                "axis_origin": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "angle_units": "degrees"
+              }
+            },
+            {
+              "mask": "MovingBlade",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "rotation_degrees": 0.0,
+              "rotation_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sweep": {
+                "distance_field": "SweepDistance",
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stage_target": "absolute ordered target at progress_end, evaluated in material coordinates"
+    }
+  ],
+  "gradient_bound_scope": "maximum over individual stages, not the composed displacement",
+  "inverse_tolerance_scope": "per stage; interpolation errors accumulate",
+  "stage_solver": "sweep_twist_material_targets",
+  "material_coordinate_transport": "inverse-warped coordinate grid; trilinear interpolation per stage",
+  "material_interpolation_scope": "grid interpolation error is separate from inverse_tolerance",
+  "material_target_refinement": "invert previous prescribed target at current constraint nodes, including newly covered halos",
+  "input_field": "Body",
+  "output_field": "lattice",
+  "domain_mask": "MorphDomain",
+  "fixed_mask": "FixedRoot",
+  "movement_instructions": [
+    {
+      "mask": "MovingBlade",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_degrees": 0.0,
+      "rotation_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "twist": {
+        "angle_field": "TwistAngle",
+        "axis_origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "angle_units": "degrees"
+      }
+    },
+    {
+      "mask": "MovingBlade",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_degrees": 0.0,
+      "rotation_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sweep": {
+        "distance_field": "SweepDistance",
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "operation_order": "list order; rotation then translation within legacy entries",
+  "control_field_coordinates": "original input positions",
+  "field_motion_interpolation": "prescribed at grid nodes; trilinear displacement between nodes"
+}

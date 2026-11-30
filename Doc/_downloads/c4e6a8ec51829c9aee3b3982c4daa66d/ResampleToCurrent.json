@@ -1,0 +1,73 @@
+{
+  "Setup": {
+    "Type": "Sample",
+    "Sample": {
+      "Domain": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "Shape": "Box"
+    },
+    "Geomfile": "",
+    "Rot": [
+      0,
+      0,
+      0
+    ],
+    "res": [
+      0.125,
+      0.125,
+      0.125
+    ],
+    "Padding": 1,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 1073741824
+  },
+  "WorkFlow": {
+    "1": {
+      "ReadGridField": {
+        "inp_GridFieldFile": "coarse.h5",
+        "Gridfield_ID": "Coarse",
+        "FieldID": "Coarse"
+      }
+    },
+    "2": {
+      "Resample_GridField": {
+        "input_field": "Coarse",
+        "output_field": "Aligned",
+        "target_grid": {
+          "type": "current"
+        },
+        "method": "linear",
+        "outside": "error",
+        "quality_report": "resample-quality.json"
+      }
+    },
+    "3": {
+      "Export": {
+        "outfile": "aligned.h5",
+        "GridFieldIDs": [
+          "Coarse",
+          "Aligned"
+        ]
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "RemovePartitionMeshFile": true,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

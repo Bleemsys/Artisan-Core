@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Conformal Lattice 02 &#8212; Artisan 0.2.19 documentation</title>
+    <title>Conformal Lattice 02 &#8212; Artisan 0.2.20 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=377e7130"></script>
+    <script src="_static/documentation_options.js?v=0423034f"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -132,7 +132,7 @@
   
   
   
-    <p class="title logo__title">Artisan 0.2.19 documentation</p>
+    <p class="title logo__title">Artisan 0.2.20 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -154,7 +154,7 @@
 <li class="toctree-l1"><a class="reference internal" href="OtherTools.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="QStart/QStart.html">Basics 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GeomOPT/GeomOPT.html">Basics 02</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Lattices and Custom Lattice Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesh.html">Mesh Lattice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_01.html">Meshing 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_02.html">Meshing 02</a></li>
@@ -181,10 +181,12 @@
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workspace.html">Find your way around</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/lattices.html">Define and reuse lattices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/generation.html">Generate models and read the log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/help.html">Help and the offline user manual</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="Supports.html">Supports</a></li>
@@ -336,16 +338,31 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-options-for-the-polycube-workflow">New Options for the Polycube Workflow</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polycube-generation">PolyCube Generation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polycube-hex-meshing-cartesianfit">Polycube Hex Meshing: CartesianFit</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cartesian-meshing">Cartesian Meshing</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pull-back-transformation">Pull back Transformation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#automatic-cuboid-decomposition-hex-meshing">Automatic cuboid decomposition hex meshing</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-explicit-mapped-blocks">Legacy explicit mapped blocks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-hex-meshing-workflow">Choose a hex meshing workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-hex-mesh-generation">Direct hex mesh generation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regional-multi-block-meshing">Regional multi-block meshing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-mapped-blocks">Explicit mapped blocks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-cuboid-union">Explicit cuboid union</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#artgui-panel">ArtGUI panel</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommendation">Recommendation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polycube-based-hex-meshing">Polycube-based hex meshing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deform-the-tet-mesh-into-a-polycube">Deform the Tet mesh into a polycube</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polycube-hex-meshing-cartesianfit">Polycube Hex Meshing: CartesianFit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#automatic-cuboid-decomposition-hex-meshing">Automatic cuboid decomposition hex meshing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cartesian-meshing">Cartesian Meshing</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-and-map-hex-meshes">Fit and map hex meshes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-an-existing-hex-mesh-to-a-surface">Fit an existing hex mesh to a surface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pull-back-transformation">Pull back Transformation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generate-the-conformal-lattice">Generate the conformal lattice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples-and-quality-checks">Worked examples and quality checks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-mesh-before-infill">Inspect the mesh before infill</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -359,7 +376,7 @@ document.write(`
                   
   <section id="conformal-lattice-02">
 <h1>Conformal Lattice 02<a class="headerlink" href="#conformal-lattice-02" title="Link to this heading">#</a></h1>
-<p>Artisan incorporates a set of keywords designed to facilitate the generation of hexahedral element-based meshes for creating conformal lattices. This process follows a structured pipeline of keywords that handle mesh transformation, deformation, and mapping. The core principle is straightforward: transform the original shape into a near-polycube form, generate the hexahedral mesh in this intermediate state, and then map the mesh back to the original shape. User may find the example work flow (including three JSON files) at the folder <code class="code docutils literal notranslate"><span class="pre">.//Test_json//ConformalLattice//HexConformal//</span></code>.</p>
+<p>The hexahedral domain mesh determines how lattice cells are arranged and deformed inside a part. This chapter shows how to generate that mesh, fit it to a surface or map it between shapes, and use it for conformal infill. If you already have a suitable Hex8 mesh, see <a class="reference internal" href="Conformal.html"><span class="doc">Conformal Lattice 01</span></a> for the lattice definition.</p>
 <p>For the theoretical background of the polycube based hex meshing algorithm, user may refer to the following published papers:</p>
 <blockquote>
 <div><ol class="arabic simple">
@@ -368,74 +385,181 @@ document.write(`
 <li><p>Gregson, J., Sheffer, A. and Zhang, E. (2011), All-Hex Mesh Generation via Volumetric PolyCube Deformation. Computer Graphics Forum, 30: 1407-1416. <a class="reference external" href="https://doi.org/10.1111/j.1467-8659.2011.02015.x">https://doi.org/10.1111/j.1467-8659.2011.02015.x</a></p></li>
 </ol>
 </div></blockquote>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Like any other algorithm, the algorithm/keyword pipeline presented here has its limitations. While it is designed to effectively transform and map meshes for specific use cases, it may not perform optimally for all types of geometries or scenarios. The current implementation is particularly suited for the geometries with smaller lattice unit infill and fewer intricate features, where a higher degree of mesh freedom is necessary to achieve accurate approximations. Users are encouraged to assess its applicability to their specific needs and consider integrating it with other tools or techniques to achieve the best possible results.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>This feature requires users to carefully check up the output of every single step, and make sure the results satisfy the requirements.</p>
-</div>
-<section id="new-options-for-the-polycube-workflow">
-<span id="polycube-workflow-additions"></span><h2>New Options for the Polycube Workflow<a class="headerlink" href="#new-options-for-the-polycube-workflow" title="Link to this heading">#</a></h2>
-<p>The updated workflow can generate an adaptive tetrahedral background mesh,
-deform it into a polycube, and improve the fitted hexahedral mesh before mapping
-it back to the original shape. The main keywords are summarized below.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id1">
-<caption><span class="caption-text">Recent additions</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<section id="choose-a-hex-meshing-workflow">
+<h2>Choose a hex meshing workflow<a class="headerlink" href="#choose-a-hex-meshing-workflow" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
-<col style="width: 30.0%" />
-<col style="width: 70.0%" />
+<col style="width: 43.0%" />
+<col style="width: 57.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Keyword</p></th>
-<th class="head"><p>Purpose and main controls</p></th>
+<tr class="row-odd"><th class="head"><p>Starting point or goal</p></th>
+<th class="head"><p>Keyword and use</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">Gen_TetMesh_Adaptive</span></code></p></td>
-<td><p>Optional first step for generating the background Tet mesh. <code class="code docutils literal notranslate"><span class="pre">sampling_size</span></code> controls the initial sampling; <code class="code docutils literal notranslate"><span class="pre">hsiz</span></code> controls the target element size. Adaptive surface sizing is enabled with <code class="code docutils literal notranslate"><span class="pre">adaptive:</span> <span class="pre">true</span></code> and controlled by <code class="code docutils literal notranslate"><span class="pre">surface_size</span></code> and <code class="code docutils literal notranslate"><span class="pre">feature_size</span></code>.</p></td>
+<tr class="row-even"><td><p>A box, cylinder, sphere or capped cone</p></td>
+<td><p>Use a structured primitive mesher. See <a class="reference internal" href="Primitive.html"><span class="doc">Primitive Design</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">Proc_Mesh_PolyCube</span></code></p></td>
-<td><p>Deforms the Tet mesh with faster energy and derivative calculations. New optional controls are <code class="code docutils literal notranslate"><span class="pre">minimum_jacobian</span></code> (default 0.001), <code class="code docutils literal notranslate"><span class="pre">continuation_steps</span></code> (3), <code class="code docutils literal notranslate"><span class="pre">ftol</span></code> (1e-8), <code class="code docutils literal notranslate"><span class="pre">gtol</span></code> (1e-6), and <code class="code docutils literal notranslate"><span class="pre">quality_report</span></code>. The optimizer limits steps to prevent local Tet inversions and increases the cubeness weight gradually.</p></td>
+<tr class="row-odd"><td><p>Geometry suited to a Cartesian grid</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Gen_BasicCartesianHexMesh</span></code> builds a grid and can project boundary nodes. <code class="docutils literal notranslate"><span class="pre">Gen_BasicCartesianHexMesh_MultiSize</span></code> varies local spacing with attractors. <code class="docutils literal notranslate"><span class="pre">Gen_HexMesh</span></code> derives the grid bounds from the geometry and supports distance field layers.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">Gen_PolyCubeHexMesh</span></code></p></td>
-<td><p>Generates Hex elements directly from the deformed Tet mesh. It uses a basic Cartesian grid, fits the boundary, and improves cell shape and spacing. <code class="code docutils literal notranslate"><span class="pre">cell_size</span></code> controls mesh density; <code class="code docutils literal notranslate"><span class="pre">quality_iterations</span></code> controls the improvement stage; <code class="code docutils literal notranslate"><span class="pre">preserve_features</span></code> enables feature-aware fitting.</p></td>
+<tr class="row-even"><td><p>Surface-following layers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Gen_StackedLayerMesh</span></code> builds hex layers from a quad surface mesh. See <a class="reference internal" href="Mesher_01.html"><span class="doc">Meshing 01</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Control the layout by region</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Gen_MultiBlockHexMesh</span></code> with explicit <code class="docutils literal notranslate"><span class="pre">blocks</span></code>. Choose per-block counts with <code class="docutils literal notranslate"><span class="pre">Mapped</span></code> or common grid spacing with <code class="docutils literal notranslate"><span class="pre">CuboidUnion</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>A near-polycube Tet mesh</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Gen_PolyCubeHexMesh</span></code> fits a Cartesian seed. <code class="docutils literal notranslate"><span class="pre">Gen_MultiBlockHexMesh</span></code> with Tet input discovers and meshes a cuboid union.</p></td>
+</tr>
+<tr class="row-odd"><td><p>An existing hex mesh close to a target surface</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">Proc_Mesh_FitHexToSurface</span></code>. If the mesh lies in a polycube and you have corresponding Tet meshes, use <code class="docutils literal notranslate"><span class="pre">Proc_Mesh_MappingHexElem</span></code> to transfer it to design space.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Use <code class="code docutils literal notranslate"><span class="pre">Gen_PolyCubeHexMesh</span></code> in place of the basic Cartesian meshing step
-when boundary fitting and quality improvement are wanted. For example, insert
-the following operation into the <code class="code docutils literal notranslate"><span class="pre">WorkFlow</span></code> section:</p>
+</section>
+<section id="direct-hex-mesh-generation">
+<h2>Direct hex mesh generation<a class="headerlink" href="#direct-hex-mesh-generation" title="Link to this heading">#</a></h2>
+<p>For an approximately Cartesian layout, start with <code class="docutils literal notranslate"><span class="pre">Gen_BasicCartesianHexMesh</span></code>. Grid counts and bounds control the seed, and the selected cells and boundary projection determine the fit. Use <code class="docutils literal notranslate"><span class="pre">Gen_BasicCartesianHexMesh_MultiSize</span></code> for local spacing changes with attractors. <code class="docutils literal notranslate"><span class="pre">Gen_HexMesh</span></code> builds on the multi-size Cartesian generator using bounds derived from <code class="docutils literal notranslate"><span class="pre">Geomfile</span></code>, target <code class="docutils literal notranslate"><span class="pre">Size</span></code>, and optional displacement layers controlled by <code class="docutils literal notranslate"><span class="pre">layerDepth</span></code> and <code class="docutils literal notranslate"><span class="pre">layerAttractionRatio</span></code>. See <a class="reference internal" href="Mesher_01.html"><span class="doc">Meshing 01</span></a> and <a class="reference internal" href="Mesher_99.html"><span class="doc">Field Driven Meshing</span></a> for Cartesian projection and attractor settings. The <code class="docutils literal notranslate"><span class="pre">Test_json/Test/BingDunDun_Infill_LR.json</span></code> example uses <code class="docutils literal notranslate"><span class="pre">Gen_HexMesh</span></code>.</p>
+<p>For a regular shape, choose <code class="docutils literal notranslate"><span class="pre">Gen_BoxMesh</span></code>, <code class="docutils literal notranslate"><span class="pre">Gen_CylindricalMesh</span></code>, <code class="docutils literal notranslate"><span class="pre">Gen_SphericalMesh</span></code>, or <code class="docutils literal notranslate"><span class="pre">Gen_CappedConeMesh</span></code> to follow its natural coordinate directions. For a shell-like domain, <code class="docutils literal notranslate"><span class="pre">Gen_StackedLayerMesh</span></code> builds one or more hex layers from a quad surface mesh. A primitive or imported mesh can also serve as the starting mesh for surface fitting.</p>
+</section>
+<section id="regional-multi-block-meshing">
+<h2>Regional multi-block meshing<a class="headerlink" href="#regional-multi-block-meshing" title="Link to this heading">#</a></h2>
+<p>Use explicit blocks to describe the initial mesh layout by region. An axis-aligned cuboid can represent a branch, a shoulder, or a segment of the part. Place interfaces near changes in direction or cross-section. Choose bounds in the coordinate system of the surface you intend to fit. When fitting to a polycube exterior, define the bounds in polycube coordinates.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 43.0%" />
+<col style="width: 57.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Input and method</p></th>
+<th class="head"><p>Layout and resolution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blocks</span></code> + <code class="docutils literal notranslate"><span class="pre">Mapped</span></code></p></td>
+<td><p>Non-overlapping blocks with matching interfaces. Set <code class="docutils literal notranslate"><span class="pre">num_elem</span></code> per block, or use <code class="docutils literal notranslate"><span class="pre">cell_size</span></code> to derive missing counts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blocks</span></code> + <code class="docutils literal notranslate"><span class="pre">CuboidUnion</span></code></p></td>
+<td><p>Overlaps and partial-face contacts are supported. Bounds snap to a shared grid with one <code class="docutils literal notranslate"><span class="pre">cell_size</span></code> for the union.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inp_meshfile</span></code> + <code class="docutils literal notranslate"><span class="pre">CuboidUnion</span></code></p></td>
+<td><p>Discovers cuboids from a Tet mesh and fits the hex result to its exterior.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Supply either <code class="docutils literal notranslate"><span class="pre">blocks</span></code> or <code class="docutils literal notranslate"><span class="pre">inp_meshfile</span></code> and give <code class="docutils literal notranslate"><span class="pre">out_meshfile</span></code> as a mesh ID or a volume mesh path such as INP, MED or VTU. With explicit blocks, use a separate fit or mapping step when the mesh needs to follow a curved target.</p>
+<section id="explicit-mapped-blocks">
+<span id="legacy-explicit-mapped-blocks"></span><h3>Explicit mapped blocks<a class="headerlink" href="#explicit-mapped-blocks" title="Link to this heading">#</a></h3>
+<p>Select <code class="code docutils literal notranslate"><span class="pre">method:</span> <span class="pre">&quot;Mapped&quot;</span></code> to retain the original structured-block
+algorithm and per-block <code class="code docutils literal notranslate"><span class="pre">num_elem:</span> <span class="pre">[nx,ny,nz]</span></code>. Blocks must be axis
+aligned, non-overlapping and meet along complete matching faces/edges.
+With <code class="code docutils literal notranslate"><span class="pre">match_intervals:</span> <span class="pre">true</span></code> (default), shared tangential counts increase
+to the maximum in each equality group; false rejects mismatched counts.
+Blocks without counts use <code class="code docutils literal notranslate"><span class="pre">ceil(length</span> <span class="pre">/</span> <span class="pre">cell_size)</span></code> per axis. No cuboid
+discovery, common-grid snapping, padding or surface fitting runs in this mode.</p>
+<p><code class="code docutils literal notranslate"><span class="pre">HexConformal_MultiBlock_LShape.json</span></code> explicitly selects <code class="code docutils literal notranslate"><span class="pre">Mapped</span></code>
+and retains its 52-hex, 117-node result. Existing explicit-block workflows that
+use <code class="code docutils literal notranslate"><span class="pre">num_elem</span></code> should add this method field when upgrading.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;Gen_PolyCubeHexMesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;inp_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube.inp&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;out_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_mesh.med&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;cell_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;quality_iterations&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;preserve_features&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;min_scaled_jacobian&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;quality_report&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_hex_quality.json&quot;</span>
+<span class="w">  </span><span class="nt">&quot;Gen_MultiBlockHexMesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mapped&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;blocks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;base&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;bounds&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">10</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">10</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">10</span>
+<span class="w">          </span><span class="p">]</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;num_elem&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">2</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;right&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;bounds&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">20</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">10</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">10</span>
+<span class="w">          </span><span class="p">]</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;num_elem&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">2</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;upper&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;bounds&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">10</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">20</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">10</span>
+<span class="w">          </span><span class="p">]</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;num_elem&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">2</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;out_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LShapeHex&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;match_intervals&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Continue with <code class="code docutils literal notranslate"><span class="pre">Proc_Mesh_MappingHexElem</span></code> and the conformal lattice
-generation steps described below. Keep the original and deformed Tet meshes
-with identical vertex numbering and element connectivity for this mapping.</p>
-<p>The two quality limits have different meanings: <code class="code docutils literal notranslate"><span class="pre">minimum_jacobian</span></code>
-limits each Tet’s signed volume relative to its original volume, while
-<code class="code docutils literal notranslate"><span class="pre">min_scaled_jacobian</span></code> controls Hex shape quality. Inspect the quality
-reports before mapping; a valid polycube mesh may still be an unconverged
-partial result, and the mapped Hex mesh needs a separate quality check.</p>
-<p>A complete combined example is provided in
-<code class="code docutils literal notranslate"><span class="pre">.//Test_json//ConformalLattice//HexConformal//HexConformal_AdaptiveTet_CartesianFit_AllSteps.json</span></code>.
-The detailed parameter descriptions and the original Cartesian workflow remain
-in the following sections.</p>
+<p>In this L-shape, <code class="docutils literal notranslate"><span class="pre">base</span></code> shares an X-normal face with <code class="docutils literal notranslate"><span class="pre">right</span></code>, so their Y and Z counts must agree. It also shares a Y-normal face with <code class="docutils literal notranslate"><span class="pre">upper</span></code>. Interval matching raises the X count of <code class="docutils literal notranslate"><span class="pre">base</span></code> from 2 to 4 on that interface.</p>
 </section>
-<section id="polycube-generation">
-<h2>PolyCube Generation<a class="headerlink" href="#polycube-generation" title="Link to this heading">#</a></h2>
+<section id="explicit-cuboid-union">
+<h3>Explicit cuboid union<a class="headerlink" href="#explicit-cuboid-union" title="Link to this heading">#</a></h3>
+<p>Use this mode when regional cuboids overlap or meet along part of a face. Give each block <code class="docutils literal notranslate"><span class="pre">bounds</span></code> as <code class="docutils literal notranslate"><span class="pre">[[xmin,xmax],[ymin,ymax],[zmin,zmax]]</span></code> and, optionally, a unique <code class="docutils literal notranslate"><span class="pre">id</span></code>. Set a common <code class="docutils literal notranslate"><span class="pre">cell_size</span></code> and align <code class="docutils literal notranslate"><span class="pre">grid_origin</span></code> and the spacing so narrow regions survive snapping. The crank-handle explicit-block example fits this seed to the polycube exterior before pulling it back to the original shape.</p>
+</section>
+<section id="artgui-panel">
+<h3>ArtGUI panel<a class="headerlink" href="#artgui-panel" title="Link to this heading">#</a></h3>
+<p>ArtGUI provides a dedicated <strong>Multi-block hex mesh</strong> panel for this keyword.
+For input modes, interactive block editing, shared-face resizing, Undo and
+Preview/Apply, see <a class="reference internal" href="ArtGUI/multiblock.html"><span class="doc">Multi-block hex mesh panel</span></a>. The panel edits these same workflow
+parameters; coloured block guides are not a computed mesh.</p>
+</section>
+</section>
+<section id="polycube-based-hex-meshing">
+<span id="new-options-for-the-polycube-workflow"></span><span id="polycube-workflow-additions"></span><h2>Polycube-based hex meshing<a class="headerlink" href="#polycube-based-hex-meshing" title="Link to this heading">#</a></h2>
+<p>Use the polycube route when an axis-aligned intermediate shape makes the part easier to mesh. Import a suitable Tet mesh or create one with <code class="docutils literal notranslate"><span class="pre">Gen_TetMesh_Adaptive</span></code>. Its <code class="docutils literal notranslate"><span class="pre">sampling_size</span></code> sets the initial sampling, <code class="docutils literal notranslate"><span class="pre">hsiz</span></code> sets the target size, and <code class="docutils literal notranslate"><span class="pre">adaptive</span></code> enables local controls such as <code class="docutils literal notranslate"><span class="pre">surface_size</span></code> and <code class="docutils literal notranslate"><span class="pre">feature_size</span></code>. Keep both Tet configurations for pullback. Choose one of the three hex meshing options below after deformation.</p>
+<section id="deform-the-tet-mesh-into-a-polycube">
+<span id="polycube-generation"></span><h3>Deform the Tet mesh into a polycube<a class="headerlink" href="#deform-the-tet-mesh-into-a-polycube" title="Link to this heading">#</a></h3>
 <p>This is the first step in the process. Polycube generation transforms the given tetrahedral mesh into a near-polycube shape. At a later stage, users can utilize other meshing tools available in Artisan, such as Cartesian meshers, to create a more fitted mesh for this transformed shape. Here uses the crank handle model as example to create the polycube shape. The example file is <code class="code docutils literal notranslate"><span class="pre">HexConformal_Step01_Polycube.json</span></code>.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w">   </span><span class="p">{</span><span class="nt">&quot;Setup&quot;</span><span class="p">:{</span><span class="w">  </span><span class="nt">&quot;Type&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Geometry&quot;</span><span class="p">,</span>
 <span class="w">               </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//crank_handle.stl&quot;</span><span class="p">,</span>
@@ -558,7 +682,7 @@ determinant floor; start with the balanced weights shown above.</p>
 <img alt="_images/PolyCube.png" src="_images/PolyCube.png" />
 </section>
 <section id="polycube-hex-meshing-cartesianfit">
-<h2>Polycube Hex Meshing: CartesianFit<a class="headerlink" href="#polycube-hex-meshing-cartesianfit" title="Link to this heading">#</a></h2>
+<h3>Polycube Hex Meshing: CartesianFit<a class="headerlink" href="#polycube-hex-meshing-cartesianfit" title="Link to this heading">#</a></h3>
 <p>The keyword <code class="code docutils literal notranslate"><span class="pre">Gen_PolyCubeHexMesh</span></code> generates Hex elements from a valid
 <strong>deformed polycube Tet mesh</strong>. Version 2 uses the same grid generator and
 cell-selection code as <code class="code docutils literal notranslate"><span class="pre">Gen_BasicCartesianHexMesh</span></code>, with its direct
@@ -567,11 +691,11 @@ shape and spacing. The legacy keyword itself is unchanged.</p>
 <p>Bounds and the exterior surface come from the input Tet mesh. An intermediate
 STL is optional. The combined example is
 <code class="code docutils literal notranslate"><span class="pre">.//Test_json//ConformalLattice//HexConformal//HexConformal_AdaptiveTet_CartesianFit_AllSteps.json</span></code>.
-Relative paths are resolved from <code class="code docutils literal notranslate"><span class="pre">Src</span></code>. The example is schema-validated;
-its complete crank-handle pipeline has not been executed in these regressions.
+Relative paths are resolved from <code class="code docutils literal notranslate"><span class="pre">Src</span></code>.
 The original and deformed Tet meshes used in the later mapping step must have
 matching connectivity. Folded background tetrahedra must be repaired upstream.</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;Gen_PolyCubeHexMesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Gen_PolyCubeHexMesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;inp_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube.inp&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;out_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_mesh.med&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;cell_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">],</span>
@@ -584,11 +708,12 @@ matching connectivity. Folded background tetrahedra must be repaired upstream.</
 <span class="w">    </span><span class="nt">&quot;min_scaled_jacobian&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;surface_tolerance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;quality_report&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_hex_quality.json&quot;</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id2">
-<caption><span class="caption-text">CartesianFit parameters</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">CartesianFit parameters</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 28.0%" />
 <col style="width: 72.0%" />
@@ -708,129 +833,9 @@ The whole-cell determinant test follows the Bernstein-bound principle in
 Johnen, Weill and Remacle (2017), <em>Robust and efficient validation of the linear
 hexahedral element</em>, <a class="reference external" href="https://doi.org/10.1016/j.proeng.2017.09.809">https://doi.org/10.1016/j.proeng.2017.09.809</a>.</p>
 </section>
-<section id="cartesian-meshing">
-<h2>Cartesian Meshing<a class="headerlink" href="#cartesian-meshing" title="Link to this heading">#</a></h2>
-<p>The example file <code class="code docutils literal notranslate"><span class="pre">HexConformal_Step02_CartesianMesh.json</span></code> demonstrates the use of an existing Artisan keyword to generate a Cartesian mesh. Users can opt for other Cartesian mesher in Artisan to better suit their specific requirements, such as achieving locally varying mesh sizes or different element densities.</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;Setup&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;Type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Geometry&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//crank_handle.stl&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;Rot&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;res&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;Padding&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;onGPU&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;memorylimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">16106127360</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;WorkFlow&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;1&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;Gen_BasicCartesianHexMesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;num_elem&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;x_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">24.0</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;y_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">78.0</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;z_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">80.0</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;ori&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-12.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-12.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-80.0</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;Normal&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;z_angle&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;Meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_mesh.med&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_exterior.stl&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;numPrjLayers&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;LayerDepth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;numCoverNodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;PostProcess&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;CombineMeshes&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;RemovePartitionMeshFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;RemoveIsolatedParts&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ExportLazPts&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<img alt="_images/PolyCubeMesh.png" src="_images/PolyCubeMesh.png" />
-</section>
-<section id="pull-back-transformation">
-<h2>Pull back Transformation<a class="headerlink" href="#pull-back-transformation" title="Link to this heading">#</a></h2>
-<p>The last stage is transforming the Cartesian mesh to the original shape of the crank handle model. The example file <code class="code docutils literal notranslate"><span class="pre">HexConformal_Step03_Mapping.json</span></code> shows the usage of keyword <code class="code docutils literal notranslate"><span class="pre">Proc_Mesh_MappingHexElem</span></code> to pull back the Cartesian mesh to map on the original shape of crank handle, and use the new mesh to perform the conformal lattice infill.</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;Setup&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;Type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Geometry&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//crank_handle.stl&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;Rot&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;res&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;Padding&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;onGPU&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;memorylimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">16106127360</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;WorkFlow&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;1&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;Proc_Mesh_MappingHexElem&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;inp_original_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube.inp&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;inp_deformed_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//crank_handle.inp&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;inp_Hex_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_mesh.med&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;out_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_hex_mesh.med&quot;</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;2&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Add_Lattice&quot;</span><span class="p">:{</span>
-<span class="w">              </span><span class="nt">&quot;la_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_json//ConformalLattice//HexConformal//crank_handle_conformal.mld&quot;</span><span class="p">,</span>
-<span class="w">                          </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;thk&quot;</span><span class="p">:</span><span class="mf">0.15</span><span class="p">,</span>
-<span class="w">                          </span><span class="nt">&quot;Rot&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;Trans&quot;</span><span class="p">:[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
-<span class="w">                          </span><span class="nt">&quot;Inv&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Fill&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">              </span><span class="nt">&quot;Cube_Request&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
-<span class="w">              </span><span class="p">}},</span>
-<span class="w">    </span><span class="nt">&quot;3&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Export&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;outfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_conformal_HexInfill.stl&quot;</span><span class="p">}}</span>
-
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;PostProcess&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;CombineMeshes&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;RemovePartitionMeshFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;RemoveIsolatedParts&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ExportLazPts&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>The table below explains the parameter details.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 30.0%" />
-<col style="width: 70.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Details</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">inp_original_meshfile</span></code></p></td>
-<td><p>the reference tetrahedral mesh file path and file name. In this case, it is the transformed tetrahedral mesh of the polycube shape.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">inp_deformed_meshfile</span></code></p></td>
-<td><p>The target tetrahedral mesh file path and file name. In this case, it is the original tetrahedral mesh before transforming to the polycube shape.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">inp_Hex_meshfile</span></code></p></td>
-<td><p>The hexahedral mesh to be transformed. In this case, the Cartesian mesh of the polycube shape.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">out_meshfile</span></code></p></td>
-<td><p>The resulting hexahedral mesh that transformed from reference state to the target state.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Below shows the conformal lattice infill using <code class="code docutils literal notranslate"><span class="pre">cubic</span></code> lattice and :code:`` lattice.</p>
-<img alt="_images/Conformal_02_crank_handle_cubic.png" src="_images/Conformal_02_crank_handle_cubic.png" />
-<img alt="_images/Conformal_02_crank_handle_TPMS.png" src="_images/Conformal_02_crank_handle_TPMS.png" />
-<p>As mentioned, the algorithm may produce some imperfections of the element layout, as below demonstrated. User may requires careful check up on the mesh, and adjust the parameters to regenerate the mesh for meeting the requirements.</p>
-<img alt="_images/Conformal_02_crank_handle_imperfection.png" src="_images/Conformal_02_crank_handle_imperfection.png" />
-</section>
 <section id="automatic-cuboid-decomposition-hex-meshing">
-<h2>Automatic cuboid decomposition hex meshing<a class="headerlink" href="#automatic-cuboid-decomposition-hex-meshing" title="Link to this heading">#</a></h2>
-<p><code class="code docutils literal notranslate"><span class="pre">Gen_MultiBlockHexMesh</span></code> now reads the tetrahedral mesh produced by
-<code class="code docutils literal notranslate"><span class="pre">Proc_Mesh_PolyCube</span></code> and automatically constructs an all-hex mesh. No
-surface quad mesh or manually supplied block layout is required. Use the
-default <code class="code docutils literal notranslate"><span class="pre">method:</span> <span class="pre">&quot;CuboidUnion&quot;</span></code> with <code class="code docutils literal notranslate"><span class="pre">inp_meshfile</span></code> and a positive
-<code class="code docutils literal notranslate"><span class="pre">cell_size</span></code>. Existing surface quads are not preserved.</p>
+<h3>Automatic cuboid decomposition hex meshing<a class="headerlink" href="#automatic-cuboid-decomposition-hex-meshing" title="Link to this heading">#</a></h3>
+<p>Give <code class="code docutils literal notranslate"><span class="pre">Gen_MultiBlockHexMesh</span></code> a near-polycube Tet mesh via <code class="code docutils literal notranslate"><span class="pre">inp_meshfile</span></code> and set a positive <code class="code docutils literal notranslate"><span class="pre">cell_size</span></code>. The default <code class="code docutils literal notranslate"><span class="pre">CuboidUnion</span></code> discovers and fits the cuboids, then fits the generated hex boundary to the Tet exterior.</p>
 <p>The implementation adapts the cuboid placement, fitting and discretization in
 Li et al., <a class="reference external" href="https://doi.org/10.1145/3478513.3480568">Interactive all-hex meshing via cuboid decomposition (2021)</a>. The paper describes an interactive
 system. Artisan runs these stages automatically:</p>
@@ -877,8 +882,8 @@ validity after <code class="code docutils literal notranslate"><span class="pre"
 the validity of the near-polycube mesh does not guarantee a valid pulled-back
 mesh. A previously packaged executable must be rebuilt with both the changed
 Python modules and the updated native library.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id3">
-<caption><span class="caption-text">CuboidUnion controls</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">CuboidUnion controls</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 75.0%" />
@@ -973,7 +978,7 @@ surface-distance measures are sampled.</p>
 <code class="code docutils literal notranslate"><span class="pre">LShape_Cuboid_input.inp</span></code> (18 tets), discovers two cuboids and exports
 416 hexes and 551 nodes, including 224 padding cells. It needs no external
 geometry and runs beside its JSON with <code class="code docutils literal notranslate"><span class="pre">JsonWorkDir:</span> <span class="pre">true</span></code>.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">HexConformal_AdaptiveTet_Cuboid_AllSteps.json</span></code> is the complete
+<li><p><code class="code docutils literal notranslate"><span class="pre">HexConformal_AdaptiveTet_MultiBlock_AllSteps.json</span></code> is the complete
 crank-handle workflow with step 4 changed to automatic cuboid meshing. It
 retains <code class="code docutils literal notranslate"><span class="pre">JsonWorkDir:</span> <span class="pre">false</span></code>; run from the Artisan data directory
 containing <code class="code docutils literal notranslate"><span class="pre">sample-obj</span></code>, <code class="code docutils literal notranslate"><span class="pre">Test_json</span></code> and <code class="code docutils literal notranslate"><span class="pre">Test_results</span></code>.</p></li>
@@ -988,28 +993,202 @@ containing <code class="code docutils literal notranslate"><span class="pre">sam
 </div>
 <p><code class="code docutils literal notranslate"><span class="pre">WorkFlow.Gen_MultiBlockHexMesh</span></code> returns nodes and connectivity and stores
 its report in <code class="code docutils literal notranslate"><span class="pre">LastMultiBlockHexMeshReport</span></code>.</p>
-<section id="legacy-explicit-mapped-blocks">
-<h3>Legacy explicit mapped blocks<a class="headerlink" href="#legacy-explicit-mapped-blocks" title="Link to this heading">#</a></h3>
-<p>Select <code class="code docutils literal notranslate"><span class="pre">method:</span> <span class="pre">&quot;Mapped&quot;</span></code> to retain the original structured-block
-algorithm and per-block <code class="code docutils literal notranslate"><span class="pre">num_elem:</span> <span class="pre">[nx,ny,nz]</span></code>. Blocks must be axis
-aligned, non-overlapping and meet along complete matching faces/edges.
-With <code class="code docutils literal notranslate"><span class="pre">match_intervals:</span> <span class="pre">true</span></code> (default), shared tangential counts increase
-to the maximum in each equality group; false rejects mismatched counts.
-Blocks without counts use <code class="code docutils literal notranslate"><span class="pre">ceil(length</span> <span class="pre">/</span> <span class="pre">cell_size)</span></code> per axis. No cuboid
-discovery, common-grid snapping, padding or surface fitting runs in this mode.</p>
-<p><code class="code docutils literal notranslate"><span class="pre">HexConformal_MultiBlock_LShape.json</span></code> explicitly selects <code class="code docutils literal notranslate"><span class="pre">Mapped</span></code>
-and retains its 52-hex, 117-node result. Existing explicit-block workflows that
-use <code class="code docutils literal notranslate"><span class="pre">num_elem</span></code> should add this method field when upgrading.</p>
+</section>
+<section id="cartesian-meshing">
+<h3>Cartesian Meshing<a class="headerlink" href="#cartesian-meshing" title="Link to this heading">#</a></h3>
+<p>The example file <code class="code docutils literal notranslate"><span class="pre">HexConformal_Step02_CartesianMesh.json</span></code> demonstrates the use of an existing Artisan keyword to generate a Cartesian mesh. Users can opt for other Cartesian mesher in Artisan to better suit their specific requirements, such as achieving locally varying mesh sizes or different element densities.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Setup&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;Type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Geometry&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//crank_handle.stl&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Rot&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;res&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;Padding&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;onGPU&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;memorylimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">16106127360</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;WorkFlow&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;1&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;Gen_BasicCartesianHexMesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;num_elem&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;x_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">24.0</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;y_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">78.0</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;z_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">80.0</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;ori&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-12.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-12.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-80.0</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;Normal&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;z_angle&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;Meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_mesh.med&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube_exterior.stl&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;numPrjLayers&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;LayerDepth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;numCoverNodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;PostProcess&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;CombineMeshes&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;RemovePartitionMeshFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;RemoveIsolatedParts&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;ExportLazPts&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<img alt="_images/PolyCubeMesh.png" src="_images/PolyCubeMesh.png" />
 </section>
 </section>
-<section id="recommendation">
-<h2>Recommendation<a class="headerlink" href="#recommendation" title="Link to this heading">#</a></h2>
-<p>User may think about following tips when applying above procedure for generating complete conformal mesh.</p>
+<section id="fit-and-map-hex-meshes">
+<h2>Fit and map hex meshes<a class="headerlink" href="#fit-and-map-hex-meshes" title="Link to this heading">#</a></h2>
+<section id="fit-an-existing-hex-mesh-to-a-surface">
+<h3>Fit an existing hex mesh to a surface<a class="headerlink" href="#fit-an-existing-hex-mesh-to-a-surface" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Proc_Mesh_FitHexToSurface</span></code> moves boundary nodes toward a closed triangle surface and propagates their displacement to the interior with radial basis function (RBF) interpolation. The Hex8 connectivity stays fixed. The starting boundary and target must have compatible topology, including matching connected-component and Euler signatures. Start with a valid seed close to the target. For direct fitting, use the design surface. For a polycube pullback workflow, fit to the polycube exterior before mapping to the original shape.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 43.0%" />
+<col style="width: 57.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inp_source_meshfile</span></code></p></td>
+<td><p>Source Hex8 volume mesh path or mesh ID.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inp_target_meshfile</span></code></p></td>
+<td><p>Target triangle surface path or mesh ID. Defaults to <code class="docutils literal notranslate"><span class="pre">Setup.Geomfile</span></code> when omitted.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">out_meshfile</span></code></p></td>
+<td><p>Destination volume mesh path or mesh ID.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">surface_tolerance</span></code></p></td>
+<td><p>Allowed sampled surface error in model units, checked in both directions. Default is one quarter of the median seed edge length.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_scaled_jacobian</span></code>, <code class="docutils literal notranslate"><span class="pre">max_iteration</span></code></p></td>
+<td><p>Scaled Jacobian floor (default 0.10) and iteration limit (default 50).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quality_report</span></code></p></td>
+<td><p>Optional JSON report path. Its parent directory must exist.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This step in <code class="docutils literal notranslate"><span class="pre">HexFitToCylinder.json</span></code> reads the <code class="docutils literal notranslate"><span class="pre">HexSeed</span></code> mesh ID from <code class="docutils literal notranslate"><span class="pre">Gen_BoxMesh</span></code> and fits it directly to the cylinder:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Proc_Mesh_FitHexToSurface&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;inp_source_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HexSeed&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;inp_target_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./sample-obj/Cylinder.STL&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;out_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Test_results/HexFitToCylinder.vtu&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;surface_tolerance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.035</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;min_scaled_jacobian&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;quality_report&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Test_results/HexFitToCylinder.json&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>For geometry-distance-field projection and interior size adjustment on an existing hex mesh, see <code class="docutils literal notranslate"><span class="pre">Gen_ExtHexMesh_Geomfield</span></code> in <a class="reference internal" href="Mesher_99.html"><span class="doc">Field Driven Meshing</span></a>.</p>
+</section>
+<section id="pull-back-transformation">
+<h3>Pull back Transformation<a class="headerlink" href="#pull-back-transformation" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Proc_Mesh_MappingHexElem</span></code> transfers an existing hex mesh between corresponding tetrahedral configurations. The two Tet meshes must have the same node numbering and element connectivity. For a pullback, <code class="docutils literal notranslate"><span class="pre">inp_original_meshfile</span></code> is the source Tet mesh in polycube coordinates, and <code class="docutils literal notranslate"><span class="pre">inp_deformed_meshfile</span></code> is the destination Tet mesh in design coordinates. <code class="docutils literal notranslate"><span class="pre">inp_Hex_meshfile</span></code> is the hex mesh in the source coordinate system. <code class="docutils literal notranslate"><span class="pre">out_meshfile</span></code> receives the mapped hex mesh.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Barycentric</span></code> is the default mapping. <code class="docutils literal notranslate"><span class="pre">OptimizedPullback</span></code> uses the Tet correspondence and optimizes the mapped result against the target surface. Its <code class="docutils literal notranslate"><span class="pre">inp_target_meshfile</span></code> can point to the original design STL to fit that surface directly. If omitted, it uses the destination Tet exterior. The optimized route supports <code class="docutils literal notranslate"><span class="pre">surface_tolerance</span></code>, <code class="docutils literal notranslate"><span class="pre">min_scaled_jacobian</span></code> (default 0.10), <code class="docutils literal notranslate"><span class="pre">max_iteration</span></code> (default 80), and <code class="docutils literal notranslate"><span class="pre">quality_report</span></code>.</p>
+<p>The TPMS figure uses the STL exported by the explicit-block workflow. The cubic figure and hub close-up use the same final hex mesh. To repeat the mapping and TPMS infill after generating the adaptive Tet pair and fitted hex seed, run <a class="reference download internal" download="" href="_downloads/4e65cb3fbfac85d33e7ef712d4456f8c/HexConformal_Step03_Mapping.json"><code class="xref download docutils literal notranslate"><span class="pre">HexConformal_Step03_Mapping.json</span></code></a>. To generate those inputs too, use the <a class="reference download internal" download="" href="_downloads/7743359beaedab97a08e6bbb0257bd3e/HexConformal_AdaptiveTet_ExplicitBlocks_AllSteps.json"><code class="xref download docutils literal notranslate"><span class="pre">complete</span> <span class="pre">explicit-block</span> <span class="pre">example</span></code></a>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Proc_Mesh_MappingHexElem&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;inp_original_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_polycube.inp&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;inp_deformed_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_adaptive_tet.inp&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;inp_Hex_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_explicit_polycube_fitted.med&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;out_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_hex_mesh.med&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OptimizedPullback&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;surface_tolerance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;min_scaled_jacobian&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;quality_report&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Test_results/hex_mapping_quality.json&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="generate-the-conformal-lattice">
+<h2>Generate the conformal lattice<a class="headerlink" href="#generate-the-conformal-lattice" title="Link to this heading">#</a></h2>
+<p>Point a <code class="docutils literal notranslate"><span class="pre">ConformalLattice</span></code> definition to the final Hex8 mesh. The crank-handle example uses <code class="docutils literal notranslate"><span class="pre">crank_handle_conformal.mld</span></code> to map a Schwarz Primitive lattice into the hex domains. Use <code class="docutils literal notranslate"><span class="pre">Add_Lattice</span></code> with that definition and set the desired thickness. Use <code class="docutils literal notranslate"><span class="pre">Export</span></code> to write the lattice geometry. See <a class="reference internal" href="Conformal.html"><span class="doc">Conformal Lattice 01</span></a> for lattice unit and mesh options. The images use the same camera and mapped mesh. To reproduce the cubic variant, set the inner <code class="docutils literal notranslate"><span class="pre">la_name</span></code> in <code class="docutils literal notranslate"><span class="pre">crank_handle_conformal.mld</span></code> to <code class="docutils literal notranslate"><span class="pre">Cubic</span></code> and use a different export filename.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ConformalLattice&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;definition&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//crank_handle_hex_mesh.med&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;la_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SchwarzPrimitive&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;ExportFEAMeshFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;k&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id3">
+<img alt="Cubic strut lattice in the optimized crank-handle hex mesh." src="_images/Conformal_02_crank_handle_explicit_blocks_cubic.png" />
+<figcaption>
+<p><span class="caption-text">Cubic strut infill after optimized pullback.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<img alt="Schwarz Primitive TPMS lattice in the optimized crank-handle hex mesh." src="_images/Conformal_02_crank_handle_explicit_blocks_TPMS.png" />
+<figcaption>
+<p><span class="caption-text">Schwarz Primitive TPMS infill from the same view.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="worked-examples-and-quality-checks">
+<h2>Worked examples and quality checks<a class="headerlink" href="#worked-examples-and-quality-checks" title="Link to this heading">#</a></h2>
+<p>The following files are in <code class="docutils literal notranslate"><span class="pre">Test_json/ConformalLattice/HexConformal</span></code>. Check <code class="docutils literal notranslate"><span class="pre">JsonWorkDir</span></code> to see whether relative paths resolve from the JSON directory or the Artisan data directory used to start the workflow.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 43.0%" />
+<col style="width: 57.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Example file</p></th>
+<th class="head"><p>What it demonstrates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HexFitToCylinder.json</span></code></p></td>
+<td><p>Primitive hex seed fitted directly to the original surface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HexConformal_MultiBlock_LShape.json</span></code></p></td>
+<td><p>Explicit mapped blocks with shared interval counts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HexConformal_Cuboid_Automatic_LShape.json</span></code></p></td>
+<td><p>Automatic cuboid decomposition from a small Tet mesh.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HexConformal_AdaptiveTet_CartesianFit_AllSteps.json</span></code></p></td>
+<td><p>Crank handle with Cartesian fitting in polycube space, pullback and infill.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HexConformal_AdaptiveTet_MultiBlock_AllSteps.json</span></code></p></td>
+<td><p>Crank handle with automatic cuboid union and pullback.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HexConformal_AdaptiveTet_ExplicitBlocks_AllSteps.json</span></code></p></td>
+<td><p>Crank handle with explicit cuboids, separate surface fitting, pullback and infill.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JointImplant_SixBlock_STLTarget.json</span></code></p></td>
+<td><p>Six explicit cuboids and optimized pullback targeting the original design STL.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="inspect-the-mesh-before-infill">
+<span id="recommendation"></span><h3>Inspect the mesh before infill<a class="headerlink" href="#inspect-the-mesh-before-infill" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
-<li><p>Laying the geometry’s major axis along with the global coordinate system axes can improve the cubeness of the polycube.</p></li>
-<li><p>Increasing the number of element in the input tetrahedral mesh can make a better shape of polycube.</p></li>
-<li><p>Smaller lattice size, or more number of the Cartesian mesh elements can give a better polycube shape, and after transformation fitting.</p></li>
+<li><p>After meshing, inspect interfaces, narrow passages, and openings in the hex seed. If the fitting step reports a component or Euler signature mismatch, check for missing holes, unintended bridges, or disconnected regions in the mesh and target.</p></li>
+<li><p>After fitting, inspect the surface error and the minimum scaled Jacobian together. If cells distort near a curve, review the seed layout, local resolution, and surface tolerance. For polycube deformation, <code class="docutils literal notranslate"><span class="pre">minimum_jacobian</span></code> governs the Tet signed volume ratio. For hex fitting, <code class="docutils literal notranslate"><span class="pre">min_scaled_jacobian</span></code> measures Hex8 shape quality.</p></li>
+<li><p>After pullback, check the mapped mesh again, especially at bends and narrow features. A seed that passes the polycube checks can still produce distorted cells after mapping.</p></li>
 </ol>
+<figure class="align-default" id="id5">
+<img alt="Close-up of the crank-handle hub, coloured by the minimum sampled scaled Jacobian per hex." src="_images/Conformal_02_crank_handle_explicit_blocks_hub_quality.png" />
+<figcaption>
+<p><span class="caption-text">The same viewing direction at the hub. The minimum sampled scaled Jacobian over the full mesh increased from 0.081 to 0.310, and the maximum bidirectional sampled surface error fell from 1.973 to 1.500 model units against the destination tetrahedral mesh exterior.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
 </section>
 </section>
 
@@ -1058,16 +1237,31 @@ use <code class="code docutils literal notranslate"><span class="pre">num_elem</
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-options-for-the-polycube-workflow">New Options for the Polycube Workflow</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polycube-generation">PolyCube Generation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polycube-hex-meshing-cartesianfit">Polycube Hex Meshing: CartesianFit</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cartesian-meshing">Cartesian Meshing</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pull-back-transformation">Pull back Transformation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#automatic-cuboid-decomposition-hex-meshing">Automatic cuboid decomposition hex meshing</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-explicit-mapped-blocks">Legacy explicit mapped blocks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-hex-meshing-workflow">Choose a hex meshing workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-hex-mesh-generation">Direct hex mesh generation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regional-multi-block-meshing">Regional multi-block meshing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-mapped-blocks">Explicit mapped blocks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-cuboid-union">Explicit cuboid union</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#artgui-panel">ArtGUI panel</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommendation">Recommendation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polycube-based-hex-meshing">Polycube-based hex meshing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deform-the-tet-mesh-into-a-polycube">Deform the Tet mesh into a polycube</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polycube-hex-meshing-cartesianfit">Polycube Hex Meshing: CartesianFit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#automatic-cuboid-decomposition-hex-meshing">Automatic cuboid decomposition hex meshing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cartesian-meshing">Cartesian Meshing</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-and-map-hex-meshes">Fit and map hex meshes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-an-existing-hex-mesh-to-a-surface">Fit an existing hex mesh to a surface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pull-back-transformation">Pull back Transformation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generate-the-conformal-lattice">Generate the conformal lattice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples-and-quality-checks">Worked examples and quality checks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-mesh-before-infill">Inspect the mesh before infill</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

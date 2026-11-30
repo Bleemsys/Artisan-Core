@@ -102,108 +102,69 @@ and the triangle surface mesh (example: :code:`ExtractMeshSurf_EngineBracket.jso
 
 
 ===========
-Octree Mesh 
+Octree Mesh
 ===========
 
-Octree mesh generation is possible. User only need provide an input mesh to the keyword :code:`Proc_Mesh_Octree` and geometric field to generate the octree mesh. Below is a simple example that generates an octree mesh using the input mesh and spherical geometry. Please note that this experimental feature may subject to change in future. 
+:code:`Proc_Mesh_Octree` refines an existing eight-node hexahedral mesh. Use
+:code:`Geom` to refine near a surface, or :code:`Field` to refine by target edge
+length while retaining the input volume.
 
-.. code-block:: json 
-
-    {
-        "Setup": {
-            "Type": "Geometry",
-            "Sample": {
-                "Domain": [[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]],
-                "Shape": "Box"
-            },
-            "Geomfile": ".//sample-obj//Ball_Mesh.STL",
-            "Rot": [0.0, 0.0, 0.0],
-            "res": [5.0, 5.0, 5.0],
-            "Padding": 4,
-            "onGPU": false,
-            "memorylimit": 1073741824000
-        },
-        "WorkFlow": {
-            "1": {
-                "Gen_BoxMesh": {
-                    "num_elem": [5, 5, 5],
-                    "x_range": [0.0, 1200.0],
-                    "y_range": [0.0, 1200.0],
-                    "z_range": [0.0, 1200.0],
-                    "ori": [-600.0, -600.0, -600.0],
-                    "Normal": [0.0, 0.0, 1.0],
-                    "z_angle": 0.0,
-                    "Mesh_file": ".//Test_json//MeshLattice//OctTree//BoxMesh.med"
-                }
-            },
-            "2": {
-                "Proc_Mesh_Octree": {
-                    "Type":"Geom",
-                    "inp_meshfile": ".//Test_json//MeshLattice//OctTree//BoxMesh.med",
-                    "out_meshfile": ".//Test_json//MeshLattice//OctTree//BoxMeshOut.inp",
-                    "Fieldfile": ".//sample-obj/Ball_Mesh.STL",
-                    "numCoverNodes": 4,
-                    "refine_stepsize": 150,
-                    "num_refinements": 3
-                }
-            },
-            "3": {
-                "Add_Lattice": {
-                    "la_name": ".//Test_json//MeshLattice//OctTree//OctTreeConformal.mld",
-                    "Rot": [0.0, 0.0, 0.0],
-                    "Trans": [0.0, 0.0, 0.0],
-                    "Inv": false,
-                    "Fill": false,
-                    "Cube_Request": {},
-                    "thk": 15.0,
-                    "size": [20.0, 20.0, 20.0]
-                }
-            },
-            "10000": {
-                "Export": {
-                    "outfile": ".//Test_results//OctTreeMesh.stl"
-                }
-            }
-        },
-        "PostProcess": {
-            "CombineMeshes": true,
-            "RemovePartitionMeshFile": false,
-            "RemoveIsolatedParts": true,
-            "ExportLazPts": false
-        }
-    }
-
-The keyword :code:`Proc_Mesh_Octree` processes the given input mesh and generates the octree mesh. This function used the input field (here the geometric signed distance field) as design parameter. It will gradually expand the checking range (from low value to high value) to check whether the element is inside of the current range, if yes, then conduct the refinement. Those which have been inside checking multiple times, shall be refined multiple times. The details of the parameters are listed below. 
-
-.. list-table:: 
-   :widths: 30 70
+.. list-table::
+   :widths: 29 71
    :header-rows: 1
 
    * - Parameter
-     - Details
+     - Description
    * - :code:`Type`
-     - supports :code:`Geom` and :code:`Field`. In current version, only :code:`Geom` works. :code:`"Geom"` takes the geometric mesh file as input and computes the signed distance field as parameter to refine the given mesh.
-   * - :code:`inp_meshfile` 
-     - file path to the input mesh file, currently supports Abaqus inp file and salome med file. 
+     - :code:`Geom` selects cells by their centre's distance from the surface.
+       :code:`Field` splits a cell when its longest edge exceeds the minimum
+       target size sampled over its bounding box.
+   * - :code:`inp_meshfile`
+     - Input HEX8 mesh file (for example, :code:`.inp` or :code:`.med`) or an
+       existing mesh ID such as :code:`BackgroundHex`.
    * - :code:`out_meshfile`
-     - file path for the export mesh file, currently supports Abaqus inp file and salome med file.
+     - Refined mesh file path (for example, :code:`Refined.inp`) or an
+       extensionless ID for use in later workflow steps.
    * - :code:`Fieldfile`
-     - In :code:`"Geom"` type, this string has to be a path to :code:`stl`, :code:`ply` or :code:`obj` file. In future, it shall support the field data file. 
-   * - :code:`numCoverNodes`
-     - can be range from -1 to 8. If not :code:`0`, the function will eliminate the after refinement mesh elements, any element with the number of inside nodes less then this value shall be removed. if it is :code:`-1`, the function will check whether the mid-point of a element is inside of the geometry. If the value is above 8, the algorithm will not remove the mesh outside of geometry, and it will only performs the element sub-divisions. 
-   * - :code:`refine_stepsize`
-     - The function will gradually expand its checking range by using this step size value. 
+     - For :code:`Geom`, a closed surface mesh file (for example, STL). An empty
+       string uses :code:`Setup.Geomfile`. For :code:`Field`, the ID of a scalar
+       grid field defined or loaded earlier in the workflow. The field must cover
+       the full input mesh and contain positive edge lengths in model units.
    * - :code:`num_refinements`
-     - The function will gradually expand its checking range by using this step size number. 
+     - Maximum subdivision depth in :code:`Field` mode, or number of distance-band
+       passes in :code:`Geom` mode. Each split creates eight children.
+       :code:`0` performs no subdivision.
+   * - :code:`refine_stepsize`
+     - Required for :code:`Geom`. The surface-distance band grows by this amount
+       per pass, starting at one step.
+   * - :code:`numCoverNodes`
+     - Required for :code:`Geom`. Sets the retention test after refinement.
+       :code:`0` keeps all cells, :code:`-1` tests the cell centre, and
+       :code:`1` to :code:`8` specify the minimum number of nodes inside or on the surface.
+   * - :code:`transition_method`
+     - :code:`Simple` (default, also accepts :code:`Legacy`) splits selected
+       cells directly and can leave hanging nodes. :code:`Dual` builds a
+       conforming all-hex mesh across the grid. :code:`LocalDual` builds
+       conforming transitions while retaining the original coarse cells where
+       possible. Both dual methods require a complete, uniformly spaced,
+       axis-aligned Cartesian hex grid.
 
+The :download:`Octree_SizeField_Example.json <examples/Octree_SizeField_Example.json>`
+workflow creates a :code:`6 × 6 × 6` mesh with unit-length edges.
+:code:`Define_ScalarField_CombineGeometry` sets a target edge length of
+:code:`0.5` inside a central box of width :code:`1.4` and :code:`10.0` elsewhere.
+All three runs use one refinement level and export a separate :code:`.inp` for each transition method.
 
-Above JSON produce the following refined mesh,
+.. figure:: ./pictures/Octreemesh_01.png
+   :alt: Three octree mesh cross-sections comparing Simple, Dual and LocalDual with the same central fine region.
 
-.. image:: ./pictures/Octreemesh_01.png
+   Cross-sections at z = 3.125. The dashed box marks the fine size-field region.
+   For this example, LocalDual preserves 152 of the original coarse cells.
 
-and its cross-sectional view as below. 
+.. figure:: ./pictures/Octreemesh_02.png
+   :alt: Cutaway of the Schwarz Primitive lattice generated from the LocalDual mesh, showing fine cells in the centre.
 
-.. image:: ./pictures/Octreemesh_02.png
+   A central slab of the Schwarz Primitive lattice exported from the LocalDual mesh.
 
 =================
 Skin Regeneration

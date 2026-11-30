@@ -31,8 +31,8 @@
     ],
     "Padding": 1,
     "onGPU": false,
-    "memorylimit": 1073741824,
-    "JsonWorkDir": true
+    "JsonWorkDir": true,
+    "memorylimit": 1073741824
   },
   "WorkFlow": {
     "1": {
@@ -56,7 +56,8 @@
                 1
               ]
             },
-            "value": 4.0
+            "value": 4.0,
+            "transition_width": 0.0
           },
           {
             "name": "CubeB",
@@ -73,7 +74,8 @@
                 1
               ]
             },
-            "value": 8.0
+            "value": 8.0,
+            "transition_width": 0.0
           },
           {
             "name": "CubeC",
@@ -90,7 +92,8 @@
                 1
               ]
             },
-            "value": 12.0
+            "value": 12.0,
+            "transition_width": 0.0
           }
         ],
         "distance_power": 2.0
@@ -107,6 +110,7 @@
   },
   "PostProcess": {
     "CombineMeshes": true,
+    "CleanExportedMesh": false,
     "RemovePartitionMeshFile": true,
     "RemoveIsolatedParts": false,
     "ExportLazPts": false

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Grid Field Container &#8212; Artisan 0.2.19 documentation</title>
+    <title>Grid Field Container &#8212; Artisan 0.2.20 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=377e7130"></script>
+    <script src="_static/documentation_options.js?v=0423034f"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -132,7 +132,7 @@
   
   
   
-    <p class="title logo__title">Artisan 0.2.19 documentation</p>
+    <p class="title logo__title">Artisan 0.2.20 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -154,7 +154,7 @@
 <li class="toctree-l1"><a class="reference internal" href="OtherTools.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="QStart/QStart.html">Basics 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GeomOPT/GeomOPT.html">Basics 02</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Lattices and Custom Lattice Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesh.html">Mesh Lattice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_01.html">Meshing 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_02.html">Meshing 02</a></li>
@@ -181,10 +181,12 @@
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workspace.html">Find your way around</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/lattices.html">Define and reuse lattices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/generation.html">Generate models and read the log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/help.html">Help and the offline user manual</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="Supports.html">Supports</a></li>
@@ -313,7 +315,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -329,6 +333,33 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-check-and-combine-named-fields">Copy, check and combine named fields</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-field">Selecting a field</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-gridfield">Copy_GridField</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-gridfield">Check_GridField</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#op-boolean-gridfield">OP_Boolean_GridField</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-a-named-field-with-geometry">Edit a named field with geometry</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offset-a-named-field">Offset a named field</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-gridfield">Remove_GridField</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runnable-field-workflows">Runnable field workflows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-and-reuse-a-scalar-field">Fit and reuse a scalar field</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resample-a-field-onto-another-grid">Resample a field onto another grid</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-resample-field-in-artgui">Using Resample field in ArtGUI</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#json-examples">JSON examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#directional-scalar-ramps">Directional scalar ramps</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -341,6 +372,274 @@ document.write(`
   <section id="grid-field-container">
 <span id="gridfieldcontainer"></span><h1>Grid Field Container<a class="headerlink" href="#grid-field-container" title="Link to this heading">#</a></h1>
 <p>Artisan provides an infrastructure for managing multiple grid fields within a unified container. Users can perform operations directly on these fields, which can then be reused for lattice construction or various geometric operations. Grid field shares the exactly same data structure with the lattice field. Data points with associated field values can be fitted into a field and stored in the container. These stored fields can then be referenced as variables within field-related expressions.</p>
+<section id="copy-check-and-combine-named-fields">
+<span id="named-field-operations"></span><h2>Copy, check and combine named fields<a class="headerlink" href="#copy-check-and-combine-named-fields" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">Copy_GridField</span></code> to save a snapshot, <code class="docutils literal notranslate"><span class="pre">Check_GridField</span></code> to inspect a
+field, and <code class="docutils literal notranslate"><span class="pre">OP_Boolean_GridField</span></code> to combine two geometric fields. In ArtGUI,
+open <strong>Add step</strong> and look in <strong>Fields</strong> for <strong>Copy field</strong>, <strong>Check field</strong> and
+<strong>Field Boolean</strong>. Select the step in the workflow to edit its settings.</p>
+<section id="selecting-a-field">
+<h3>Selecting a field<a class="headerlink" href="#selecting-a-field" title="Link to this heading">#</a></h3>
+<p>Use a field created or loaded before the current step. Field names are case
+sensitive. The working fields refer to their values at that step in the workflow.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">Field references</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 44.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>JSON reference</p></th>
+<th class="head"><p>Field selected</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;Body&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">{&quot;Type&quot;:</span> <span class="pre">&quot;Field&quot;,</span> <span class="pre">&quot;ID&quot;:</span> <span class="pre">&quot;Body&quot;}</span></code></p></td>
+<td><p>The named field <code class="docutils literal notranslate"><span class="pre">Body</span></code> in the field container.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{&quot;Type&quot;:</span> <span class="pre">&quot;Geometry&quot;}</span></code></p></td>
+<td><p>The working geometry field. Select <strong>Working geometry</strong> in ArtGUI.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;lattice&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">{&quot;Type&quot;:</span> <span class="pre">&quot;Lattice&quot;}</span></code></p></td>
+<td><p>The working lattice field. Select <strong>Working lattice</strong> in ArtGUI.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use these commands in a workflow that fits in one calculation domain. If Artisan
+reports that the model is split into multiple domains, increase <code class="docutils literal notranslate"><span class="pre">Setup.memorylimit</span></code>
+within the available memory or use a coarser sampling resolution where suitable.</p>
+</section>
+<section id="copy-gridfield">
+<span id="index-0"></span><h3>Copy_GridField<a class="headerlink" href="#copy-gridfield" title="Link to this heading">#</a></h3>
+<p>Create an independent snapshot of a field. For example, copy the working
+geometry into <code class="docutils literal notranslate"><span class="pre">OriginalBody</span></code> before modifying the working field. The snapshot
+retains the sampled values, grid coordinates and available field information.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;Copy_GridField&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;input_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Geometry&quot;</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;output_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OriginalBody&quot;</span>
+<span class="p">}}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Copy settings</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it controls</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_field</span></code></p></td>
+<td><p>Required. Field to copy.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_field</span></code></p></td>
+<td><p>Required. Destination field reference. Use a new name to keep a snapshot
+in the field container. Choose a different destination from the input.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overwrite</span></code></p></td>
+<td><p>Optional. Default <code class="docutils literal notranslate"><span class="pre">false</span></code>. Set to <code class="docutils literal notranslate"><span class="pre">true</span></code> to replace an existing field,
+including a working field. In ArtGUI, select <strong>Replace existing field</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A named snapshot can store geometric or other scalar data, including diagnostic
+values such as NaN. Copying into a working field requires finite geometric values
+on the active sampling grid. The copy keeps the input’s sampling coordinates.</p>
+</section>
+<section id="check-gridfield">
+<span id="index-1"></span><h3>Check_GridField<a class="headerlink" href="#check-gridfield" title="Link to this heading">#</a></h3>
+<p>Inspect a field’s sample count, coordinate bounds, finite value range and
+available field information. Use a compatibility check before a Boolean or
+check whether a geometric field has a surface that can be extracted.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;Check_GridField&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;input_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Body&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;with_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Drill&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;report_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./boolean-check.json&quot;</span>
+<span class="p">}}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="id3">
+<caption><span class="caption-text">Check settings</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it controls</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_field</span></code></p></td>
+<td><p>Required. Field to inspect or validate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">purpose</span></code></p></td>
+<td><p>Optional. <code class="docutils literal notranslate"><span class="pre">&quot;inspect&quot;</span></code> (default) summarises samples and flags NaN and
+infinity. <code class="docutils literal notranslate"><span class="pre">&quot;boolean&quot;</span></code> checks geometric field values and alignment with
+the active sampling grid. <code class="docutils literal notranslate"><span class="pre">&quot;surface_export&quot;</span></code> checks whether a
+zero-level surface can be extracted.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">with_field</span></code></p></td>
+<td><p>Optional, for <code class="docutils literal notranslate"><span class="pre">&quot;boolean&quot;</span></code> only. Select a second operand to check both
+fields together, including unit compatibility where units are known.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">report_file</span></code></p></td>
+<td><p>Optional. Path for a JSON report. The destination folder must exist.
+If supplied, the report is saved even when a field fails the check.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fail_on_error</span></code></p></td>
+<td><p>Optional. Default <code class="docutils literal notranslate"><span class="pre">true</span></code>. A failed check stops the workflow. Use
+<code class="docutils literal notranslate"><span class="pre">false</span></code> to record the failure and continue with the next step.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The report status is <code class="docutils literal notranslate"><span class="pre">pass</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code> or <code class="docutils literal notranslate"><span class="pre">fail</span></code>. For example, two fields
+can have matching sampling coordinates and still produce a warning when units
+are unspecified. A shifted grid or non-finite geometric samples fail a Boolean
+check. Use <strong>Inspect values</strong> to review a general scalar field.</p>
+</section>
+<section id="op-boolean-gridfield">
+<span id="index-2"></span><h3>OP_Boolean_GridField<a class="headerlink" href="#op-boolean-gridfield" title="Link to this heading">#</a></h3>
+<p>Combine two geometric fields into a selected output. The difference example
+removes the material inside <code class="docutils literal notranslate"><span class="pre">Drill</span></code> from <code class="docutils literal notranslate"><span class="pre">Body</span></code> and saves <code class="docutils literal notranslate"><span class="pre">DrilledBody</span></code>.
+Choose a new output name to keep both operands available for later steps.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;OP_Boolean_GridField&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;operation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Difference&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;input_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Body&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tool_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Drill&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;output_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DrilledBody&quot;</span>
+<span class="p">}}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="id4">
+<caption><span class="caption-text">Boolean settings</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it controls</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">operation</span></code></p></td>
+<td><p>Required. <code class="docutils literal notranslate"><span class="pre">&quot;Union&quot;</span></code> keeps material inside either field.
+<code class="docutils literal notranslate"><span class="pre">&quot;Difference&quot;</span></code> removes the tool field from the input field.
+<code class="docutils literal notranslate"><span class="pre">&quot;Intersection&quot;</span></code> keeps only the shared material.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">input_field</span></code></p></td>
+<td><p>Required. First operand, shown as <strong>Base field</strong> in ArtGUI.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tool_field</span></code></p></td>
+<td><p>Required. Second operand. For a difference, this is the material to remove.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_field</span></code></p></td>
+<td><p>Required. Field reference for the result.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">k_factor</span></code></p></td>
+<td><p>Optional. Nonnegative smoothing factor. Default <code class="docutils literal notranslate"><span class="pre">0.0</span></code> produces a sharp
+Boolean. Increase it for a smoother transition where the fields meet.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overwrite</span></code></p></td>
+<td><p>Optional. Default <code class="docutils literal notranslate"><span class="pre">false</span></code>. Set to <code class="docutils literal notranslate"><span class="pre">true</span></code> to replace the selected
+destination if it already exists.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both operands must contain finite geometric values on the same regular sampling
+grid in model coordinates. Artisan uses negative values inside and zero on the
+surface. Use geometric fields for the operands. Masks and scalar controls such
+as cell size represent different quantities. The result describes a geometric
+boundary. Its values may no longer represent physical distance from the surface.</p>
+</section>
+<section id="edit-a-named-field-with-geometry">
+<h3>Edit a named field with geometry<a class="headerlink" href="#edit-a-named-field-with-geometry" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Add_Geometry</span></code>, <code class="docutils literal notranslate"><span class="pre">Subtract_Geometry</span></code> and <code class="docutils literal notranslate"><span class="pre">Intersect_Geometry</span></code> accept
+an optional <code class="docutils literal notranslate"><span class="pre">target_field</span></code>. Set it to the ID of an existing named geometric
+field on the active sampling grid. The command uses that field as the first
+operand and saves the result back to it after the operation succeeds.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;Subtract_Geometry&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;target_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Housing&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sphere&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Paras&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;ori&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;r&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;k_factor&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="p">}}</span>
+</pre></div>
+</div>
+<p>This step subtracts a sphere from <code class="docutils literal notranslate"><span class="pre">Housing</span></code>. It accepts the usual geometry
+source and smoothing settings. Use <code class="docutils literal notranslate"><span class="pre">target_field</span></code> by itself to select a named
+destination, or use <code class="docutils literal notranslate"><span class="pre">push2GeomField</span></code> to select a working field. In ArtGUI,
+select the named field under <strong>Choose operation → Apply to</strong>. To keep the
+original field, first create a copy with <code class="docutils literal notranslate"><span class="pre">Copy_GridField</span></code> and edit the copy.</p>
+</section>
+<section id="offset-a-named-field">
+<h3>Offset a named field<a class="headerlink" href="#offset-a-named-field" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">OP_OffsetField</span></code> and <code class="docutils literal notranslate"><span class="pre">OP_Expr_OffsetField</span></code> apply to the working lattice
+field by default. To edit a different field, set the optional <code class="docutils literal notranslate"><span class="pre">target_field</span></code>
+to the ID of an existing geometric field on the active sampling grid. In
+ArtGUI, use <strong>Apply offset to</strong>. The command saves back to the named field
+after the offset succeeds.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;OP_OffsetField&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;target_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Housing&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;FieldFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Stress&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Min_Offset&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Max_Offset&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Fill&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FieldFile</span></code> supplies the control values as a CSV file or a named grid field.
+<code class="docutils literal notranslate"><span class="pre">OP_OffsetField</span></code> maps them to the offset range and subtracts the mapped
+values from the target. <code class="docutils literal notranslate"><span class="pre">OP_Expr_OffsetField</span></code> instead adds the values of
+<code class="docutils literal notranslate"><span class="pre">expr</span></code> to the target. For either command, <code class="docutils literal notranslate"><span class="pre">Fill:</span> <span class="pre">true</span></code> clips the result
+against the working geometry field. A named offset requires one calculation
+domain. Physical offset distances are meaningful where the target values
+represent signed distance.</p>
+</section>
+<section id="remove-gridfield">
+<span id="index-3"></span><h3>Remove_GridField<a class="headerlink" href="#remove-gridfield" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">Remove_GridField</span></code> after the last step that needs a named grid field.
+<code class="docutils literal notranslate"><span class="pre">FieldID</span></code> is required and must identify a field that exists at that step.
+In ArtGUI, choose <strong>Add step → Fields → Remove field</strong>, then select the field.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;Remove_GridField&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;FieldID&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TemporaryField&quot;</span><span class="p">}}</span>
+</pre></div>
+</div>
+<p>After this step, the name is available for a new field. If a later step still
+needs the original field, move the removal after that step. Export the field
+to HDF5 before removal if you want to keep a copy on disk. The command only
+removes a named field from the container. It does not delete files or change
+the working geometry or working lattice.</p>
+<p>The <a class="reference download internal" download="" href="_downloads/c09c74e61e92c10629ee543cdbbf1240/RemoveAndReuse.json"><code class="xref download docutils literal notranslate"><span class="pre">RemoveAndReuse.json</span></code></a> example keeps a copy, removes the original field, and reuses its name.</p>
+</section>
+<section id="runnable-field-workflows">
+<h3>Runnable field workflows<a class="headerlink" href="#runnable-field-workflows" title="Link to this heading">#</a></h3>
+<p>Find the complete workflows in <code class="docutils literal notranslate"><span class="pre">Test_json/FieldContainer/FieldRouting/</span></code>.
+They use built-in shapes and write to <code class="docutils literal notranslate"><span class="pre">Test_results</span></code>. If downloading a
+workflow, place it in that example folder so its relative output paths resolve.</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="_downloads/9456ec0a0d50fa0204a366e52356211a/CopyAndCheck.json"><code class="xref download docutils literal notranslate"><span class="pre">CopyAndCheck.json</span></code></a>
+copies the working box and writes a field report and HDF5 snapshot.</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/be33894e2bd0891f229fe146cd7d4b70/BooleanDifference.json"><code class="xref download docutils literal notranslate"><span class="pre">BooleanDifference.json</span></code></a>
+checks a box and a cylindrical drill field, cuts a through-hole, and saves
+the result as STL and HDF5. The workflow loads the result into the working
+lattice before writing the STL.</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/09720af0c93d0aa9cda2704f324059f5/BooleanUnionIntersection.json"><code class="xref download docutils literal notranslate"><span class="pre">BooleanUnionIntersection.json</span></code></a>
+combines two overlapping spheres and saves the union and intersection as
+separate named fields in one HDF5 file.</p></li>
+</ul>
+</section>
+</section>
+<section id="fit-and-reuse-a-scalar-field">
+<h2>Fit and reuse a scalar field<a class="headerlink" href="#fit-and-reuse-a-scalar-field" title="Link to this heading">#</a></h2>
 <p>The example <code class="code docutils literal notranslate"><span class="pre">.\Test_json\FieldContainer\FitField\FitField.json</span></code> demonstrates how to fit a field into the contain variable, perform the mathematical operation, export the field, and re-import the field.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;Setup&quot;</span><span class="p">:{</span><span class="w">  </span><span class="nt">&quot;Type&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sample&quot;</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">&quot;Sample&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Domain&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">10.0</span><span class="p">],[</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">10.0</span><span class="p">],[</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">10.0</span><span class="p">]],</span><span class="w"> </span><span class="nt">&quot;Shape&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Box&quot;</span><span class="p">},</span>
@@ -466,6 +765,252 @@ document.write(`
 <p>For HDF5 export, file layout and readback, see
 <a class="reference internal" href="Export.html#hdf5-field-snapshots"><span class="std std-ref">HDF5 field snapshots</span></a> in the <a class="reference internal" href="Export.html#export-guide"><span class="std std-ref">Export</span></a> chapter.</p>
 <p>For implicit-field morphing and geometry-region scalar fields, see <a class="reference internal" href="OPField_02.html"><span class="doc">Field Operation 02</span></a>.</p>
+<section id="resample-a-field-onto-another-grid">
+<span id="index-4"></span><span id="resample-grid-field"></span><h3>Resample a field onto another grid<a class="headerlink" href="#resample-a-field-onto-another-grid" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Resample_GridField</span></code> evaluates an existing scalar field at the coordinates of
+the current calculation grid or another named field. The input stays in model
+coordinates; this operation changes sampling locations, not the physical size
+or position of the field. The numerical routine runs in C++17 with OpenMP.</p>
+<p><code class="docutils literal notranslate"><span class="pre">input_field</span></code> accepts the same references as <code class="docutils literal notranslate"><span class="pre">Copy_GridField</span></code>: a named field
+ID, <code class="docutils literal notranslate"><span class="pre">lattice</span></code>, or a typed <code class="docutils literal notranslate"><span class="pre">Field</span></code>, <code class="docutils literal notranslate"><span class="pre">Geometry</span></code> or <code class="docutils literal notranslate"><span class="pre">Lattice</span></code> reference.
+<code class="docutils literal notranslate"><span class="pre">output_field</span></code> must select an ordinary named field. It preserves the input
+unless an existing destination is explicitly replaced with <code class="docutils literal notranslate"><span class="pre">overwrite:</span> <span class="pre">true</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id5">
+<caption><span class="caption-text">Resample_GridField parameters</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_field</span></code> / <code class="docutils literal notranslate"><span class="pre">output_field</span></code></p></td>
+<td><p>Required source reference and named destination.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">target_grid</span></code></p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;current&quot;}</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;field&quot;,</span> <span class="pre">&quot;field_id&quot;:</span> <span class="pre">&quot;Template&quot;}</span></code>. A current target uses
+the actual calculation coordinates, including existing padding.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linear</span></code> (default, trilinear) or <code class="docutils literal notranslate"><span class="pre">nearest</span></code>. Nearest selects the lower
+coordinate on exact midpoint ties and is suitable for binary masks.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outside</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">error</span></code> (default) rejects uncovered target points. <code class="docutils literal notranslate"><span class="pre">constant</span></code> requires
+an explicit finite <code class="docutils literal notranslate"><span class="pre">fill_value</span></code> representable in the source dtype.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_value</span></code></p></td>
+<td><p>Required with <code class="docutils literal notranslate"><span class="pre">outside:</span> <span class="pre">constant</span></code>; a finite numeric value for uncovered
+target points. Omit it when using <code class="docutils literal notranslate"><span class="pre">outside:</span> <span class="pre">error</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overwrite</span></code></p></td>
+<td><p>Default false. Existing destinations require true, including in-place use.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_grid_points</span></code></p></td>
+<td><p>Output sample limit, default 10000000, minimum 8. It is not a total
+process-memory limit; input, output and coordinate storage coexist.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">batch_points</span></code></p></td>
+<td><p>Positive output batch size, default 262144. No full XYZ query array is
+constructed. The final output is still stored as a complete array.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quality_report</span></code></p></td>
+<td><p>Optional JSON report filename; its parent directory must already exist.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both grids must have finite, strictly increasing rectilinear axes in model
+coordinates with at least two samples per axis. Uniform and nonuniform spacing
+are supported. Source values must be finite float32 or float64 and retain their
+dtype. Known conflicting coordinate units are rejected; units are not converted.
+Targets extending beyond the source bounds require an explicit coverage policy.
+Geometric constant filling requires a declared inside sign and an outside value
+on the opposite side of zero. This does not reconstruct missing geometry.</p>
+<p>The first release requires one calculation partition and a fully loaded source
+grid. A selected HDF5 block supplies only its saved extent; blocks are not joined
+automatically. Structured/deformed coordinates require a later dedicated method.</p>
+<p>Interpolation does not restore exact signed distances. Changed geometric grids
+are marked <code class="docutils literal notranslate"><span class="pre">implicit_geometry</span></code> with <code class="docutils literal notranslate"><span class="pre">is_signed_distance:</span> <span class="pre">false</span></code>. Identical
+grids use a value-preserving copy and retain known distance status. Coarsening
+can remove thin features; finer sampling cannot recover missing input detail.
+Linear interpolation is not a conservative transfer of integrated quantities.</p>
+<p>The result is registered only after calculation, validation and any requested
+report write succeed. Failure preserves the previous destination and successful
+report. The SDK report is available as
+<code class="docutils literal notranslate"><span class="pre">task.GenContainer[&quot;ResampleGridFieldReport&quot;]</span></code> and on the output entry as
+<code class="docutils literal notranslate"><span class="pre">field_resample_report</span></code>. It records shape, bounds, outside count, output bytes,
+value range, threading, batching and axes whose maximum interval increased.
+It does not certify a surface error or final wall thickness.</p>
+<p>See <code class="docutils literal notranslate"><span class="pre">Test_json/FieldContainer/Resample/CreateCoarse.json</span></code> followed by
+<code class="docutils literal notranslate"><span class="pre">Test_json/FieldContainer/Resample/ResampleToCurrent.json</span></code> for complete examples.</p>
+<section id="using-resample-field-in-artgui">
+<h4>Using Resample field in ArtGUI<a class="headerlink" href="#using-resample-field-in-artgui" title="Link to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p>Open <strong>Add step</strong>, choose <strong>Fields → Resample field</strong>, and place it after
+the steps that create or load its source and reference fields.</p></li>
+<li><p>Set <strong>Source field</strong> to the working geometry, working lattice or an earlier
+named field. Enter the named <strong>Output field</strong> to receive the result.</p></li>
+<li><p>Set <strong>Target grid</strong> to <strong>Current calculation grid</strong>, or choose <strong>Another
+field</strong> and select its <strong>Reference field</strong>. The reference supplies sampling
+coordinates; its values are not copied to the result.</p></li>
+<li><p>Choose <strong>Linear</strong> for continuous values or <strong>Nearest</strong> for binary masks and
+discrete values. Keep <strong>Outside source</strong> at <strong>Stop with error</strong> unless an
+explicit constant fill is appropriate. <strong>Fill with a constant</strong> reveals the
+required <strong>Fill value</strong>.</p></li>
+<li><p>Expand <strong>Advanced settings</strong> when needed. <strong>Replace existing field</strong> enables
+overwriting a named destination. <strong>Output sample limit</strong> defaults to
+10000000 and <strong>Batch size</strong> to 262144. The optional <strong>Report file</strong> must end
+in <code class="docutils literal notranslate"><span class="pre">.json</span></code> and have an existing parent folder.</p></li>
+<li><p>Click <strong>Compute preview</strong>. After a successful calculation, use <strong>Source</strong>
+and <strong>Result</strong> to compare fields in ArtGUI’s existing <strong>3D Workspace</strong>.
+The source model remains available as context. Switching fields retains
+the camera, colour range and section position, clamping the section to the
+selected field’s bounds where necessary.</p></li>
+</ol>
+<p>The preview controls use the shared field viewer for slices, isosurfaces,
+point probes and field visibility. Use <strong>Show source mesh</strong> when a source model
+is loaded. <strong>Show displayed grid</strong> draws the grid of the displayed
+slice; large fields may be sampled for display. It is not a display of every
+stored grid point.</p>
+<p>The preview runs through the selected resampling step and skips later steps.
+It keeps a source snapshot, including when the destination replaces the source,
+and saves the comparison fields in a temporary HDF5 file. Preview calculation
+suppresses the optional report-file write; normal generation uses that setting.
+Changes to the source, upstream steps or resampling settings mark the preview
+as stale. Recompute it before judging the changed result.</p>
+</section>
+<section id="json-examples">
+<h4>JSON examples<a class="headerlink" href="#json-examples" title="Link to this heading">#</a></h4>
+<p>The following workflow step aligns an already loaded <code class="docutils literal notranslate"><span class="pre">Coarse</span></code> field to the
+current calculation grid, including its padding. Insert it after the source
+field is available in <code class="docutils literal notranslate"><span class="pre">WorkFlow</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Resample_GridField&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;input_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Coarse&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;output_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aligned&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;target_grid&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;current&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;linear&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;outside&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;error&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>To use an earlier named field’s coordinates, replace <code class="docutils literal notranslate"><span class="pre">target_grid</span></code> with
+<code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;field&quot;,</span> <span class="pre">&quot;field_id&quot;:</span> <span class="pre">&quot;Template&quot;}</span></code>. The field <code class="docutils literal notranslate"><span class="pre">Template</span></code> must
+already exist. To fill target points beyond the source extent, set
+<code class="docutils literal notranslate"><span class="pre">&quot;outside&quot;:</span> <span class="pre">&quot;constant&quot;</span></code> and supply <code class="docutils literal notranslate"><span class="pre">&quot;fill_value&quot;</span></code>. For a binary mask,
+<code class="docutils literal notranslate"><span class="pre">0.0</span></code> can represent the background; geometric fields instead require a
+nonzero value with the declared outside sign.</p>
+<p>Run <a class="reference download internal" download="" href="_downloads/cd9e10da13107e8b62699c813e1c4c32/CreateCoarse.json"><code class="xref download docutils literal notranslate"><span class="pre">CreateCoarse.json</span></code></a>
+first, then <a class="reference download internal" download="" href="_downloads/c4e6a8ec51829c9aee3b3982c4daa66d/ResampleToCurrent.json"><code class="xref download docutils literal notranslate"><span class="pre">ResampleToCurrent.json</span></code></a>
+from <code class="docutils literal notranslate"><span class="pre">Test_json/FieldContainer/Resample/</span></code>. The second workflow reads
+<code class="docutils literal notranslate"><span class="pre">coarse.h5</span></code>, creates <code class="docutils literal notranslate"><span class="pre">Aligned</span></code> and exports <code class="docutils literal notranslate"><span class="pre">aligned.h5</span></code> containing both
+named fields, plus <code class="docutils literal notranslate"><span class="pre">resample-quality.json</span></code>. Keep the workflows together in
+that folder so their relative paths resolve.</p>
+</section>
+</section>
+</section>
+<section id="directional-scalar-ramps">
+<span id="scalar-field-ramp"></span><h2>Directional scalar ramps<a class="headerlink" href="#directional-scalar-ramps" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Define_ScalarField_Ramp</span></code> creates an independent named scalar field on the
+current calculation grid. Use it for quantities such as sweep distance, twist
+angle or a blending weight. It generates values only: applying displacement,
+rotation or fixed/moving-region masks belongs to a subsequent operation.
+The implementation is in <code class="docutils literal notranslate"><span class="pre">Artisan/Field/scalar_field_ramp.py</span></code>.</p>
+<p>At each model-space coordinate <code class="docutils literal notranslate"><span class="pre">p</span></code>, the keyword evaluates:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="n">direction</span> <span class="o">/</span> <span class="n">length</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">origin</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="n">input_range</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">input_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">input_range</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">g</span><span class="p">(</span><span class="n">u</span><span class="p">))</span> <span class="o">*</span> <span class="n">output_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">g</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="n">output_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>With the default <code class="docutils literal notranslate"><span class="pre">outside_range:</span> <span class="pre">&quot;Clamp&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">u</span></code> is limited to <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.
+The three distributions are <code class="docutils literal notranslate"><span class="pre">Linear</span></code>: <code class="docutils literal notranslate"><span class="pre">g(u)</span> <span class="pre">=</span> <span class="pre">u</span></code>, <code class="docutils literal notranslate"><span class="pre">Quadratic</span></code>:
+<code class="docutils literal notranslate"><span class="pre">g(u)</span> <span class="pre">=</span> <span class="pre">u*u</span></code>, and <code class="docutils literal notranslate"><span class="pre">Smoothstep</span></code>: <code class="docutils literal notranslate"><span class="pre">g(u)</span> <span class="pre">=</span> <span class="pre">u*u*(3</span> <span class="pre">-</span> <span class="pre">2*u)</span></code>.
+Smoothstep has zero slope at both ends of the clamped transition.
+<code class="docutils literal notranslate"><span class="pre">outside_range:</span> <span class="pre">&quot;Extrapolate&quot;</span></code> continues the selected polynomial beyond
+the interval; quadratic and smoothstep continuation need not be monotone or
+remain within the output range. Nonfinite results fail without replacing the
+previous output field.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id6">
+<caption><span class="caption-text">Ramp parameters</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field_id</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Named output field; an existing name is replaced after success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code></p></td>
+<td><p>Model-space point from which projected distance is measured.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">direction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">1]</span></code></p></td>
+<td><p>Nonzero vector, normalized internally.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">input_range</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Two increasing projected distances, in model coordinate units.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_range</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Two finite scalar endpoint values; descending and constant ranges are allowed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">distribution</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Linear&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Quadratic&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;Smoothstep&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outside_range</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Clamp&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Clamp&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;Extrapolate&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">value_units</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Descriptive metadata, for example <code class="docutils literal notranslate"><span class="pre">&quot;mm&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;deg&quot;</span></code>; no unit conversion.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">field_id</span></code> must be an ordinary name, not <code class="docutils literal notranslate"><span class="pre">lattice</span></code> or a file path.
+The output retains the current grid’s coordinates, including padding, and is
+marked <code class="docutils literal notranslate"><span class="pre">field_meaning:</span> <span class="pre">&quot;scalar&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">is_signed_distance:</span> <span class="pre">false</span></code>.
+Working geometry and lattice values are unchanged. Each calculation partition
+uses the same model-space origin and direction. The result can be referenced by
+name in <code class="docutils literal notranslate"><span class="pre">OP_ExprOperation_GridField</span></code> or exported with <code class="docutils literal notranslate"><span class="pre">Export.GridFieldIDs</span></code>.</p>
+<p>For a blade span aligned with model Z, this step generates a quadratic sweep
+distance increasing from 0 to 20 over a span of 100:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">&quot;Define_ScalarField_Ramp&quot;</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">&quot;field_id&quot;</span><span class="p">:</span> <span class="s2">&quot;SweepDistance&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;input_range&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+    <span class="s2">&quot;output_range&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span>
+    <span class="s2">&quot;distribution&quot;</span><span class="p">:</span> <span class="s2">&quot;Quadratic&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;value_units&quot;</span><span class="p">:</span> <span class="s2">&quot;mm&quot;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Run <a class="reference download internal" download="" href="_downloads/a7b72a883c263b0432ba03f27eee5ceb/SweepTwist_Ramp.json"><code class="xref download docutils literal notranslate"><span class="pre">SweepTwist_Ramp.json</span></code></a>
+for a complete workflow that exports <code class="docutils literal notranslate"><span class="pre">SweepDistance</span></code> and <code class="docutils literal notranslate"><span class="pre">TwistAngle</span></code> to
+<code class="docutils literal notranslate"><span class="pre">SweepTwist_Ramp.h5</span></code>. Interpreting the model coordinates as millimetres, at
+midspan (Z = 50) the fields give 5 mm sweep and 30 degrees twist. These are
+control fields; the example does not deform a blade.</p>
+</section>
 </section>
 
 
@@ -503,6 +1048,40 @@ document.write(`
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-check-and-combine-named-fields">Copy, check and combine named fields</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-field">Selecting a field</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-gridfield">Copy_GridField</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-gridfield">Check_GridField</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#op-boolean-gridfield">OP_Boolean_GridField</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-a-named-field-with-geometry">Edit a named field with geometry</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offset-a-named-field">Offset a named field</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-gridfield">Remove_GridField</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runnable-field-workflows">Runnable field workflows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-and-reuse-a-scalar-field">Fit and reuse a scalar field</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resample-a-field-onto-another-grid">Resample a field onto another grid</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-resample-field-in-artgui">Using Resample field in ArtGUI</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#json-examples">JSON examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#directional-scalar-ramps">Directional scalar ramps</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

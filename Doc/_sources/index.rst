@@ -22,7 +22,7 @@ This is a general guide of Artisan usage. This document is regularly updated to 
    Tools<OtherTools.rst>
    Basics 01 <QStart/QStart.rst>
    Basics 02 <GeomOPT/GeomOPT.rst>
-   Customization <Customization/Customization.rst>
+   Lattices and Custom Lattice Design <Customization/Customization.rst>
    Mesh Lattice <Mesh.rst>
    Meshing 01 <Mesher_01.rst>
    Meshing 02 <Mesher_02.rst>

@@ -1,0 +1,92 @@
+{
+  "Setup": {
+    "Type": "Geometry",
+    "Sample": {"Domain": [[0, 0], [0, 0], [0, 0]], "Shape": "Box"},
+    "Geomfile": "C:\\Users\\wangy\\Documents\\App\\ArtGUI\\Artisan Workbench\\artisan\\sample-obj\\Shore\\Shoes_02.stl",
+    "Rot": [0, 0, 0],
+    "res": [0.5, 0.5, 0.5],
+    "Padding": 5,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 21474836480
+  },
+  "WorkFlow": {
+    "1": {
+      "Gen_MultiBlockHexMesh": {
+        "method": "CuboidUnion",
+        "grid_origin": [-196, -184, -64],
+        "cell_size": [8, 8, 4],
+        "padding_fraction": 0.0,
+        "blocks": [
+          {"id": "heel_end",       "bounds": [[-156, -116], [-184, -176], [-64, -52]]},
+          {"id": "heel_cup",       "bounds": [[-164, -108], [-176, -168], [-64, -40]]},
+          {"id": "heel_base",      "bounds": [[-172, -92],  [-176, -168], [-64, -60]]},
+          {"id": "heel_bevel",     "bounds": [[-172, -100], [-176, -168], [-60, -52]]},
+          {"id": "heel",           "bounds": [[-172, -92],  [-168, -112], [-64, -44]]},
+          {"id": "heel_rim_left",  "bounds": [[-172, -164], [-160, -120], [-44, -36]]},
+          {"id": "heel_rim_right", "bounds": [[-108, -100], [-160, -112], [-44, -36]]},
+          {"id": "heel_to_arch",   "bounds": [[-164, -100], [-112, -96],  [-64, -36]]},
+          {"id": "arch",           "bounds": [[-156, -100], [-96, -56],   [-64, -40]]},
+          {"id": "arch_to_ball",   "bounds": [[-164, -100], [-56, -40],   [-64, -44]]},
+          {"id": "ball_rear",      "bounds": [[-172, -92],  [-40, -24],   [-64, -44]]},
+          {"id": "ball",           "bounds": [[-188, -92],  [-24, 8],     [-64, -48]]},
+          {"id": "ball_inner",     "bounds": [[-92, -84],   [-24, 8],     [-64, -56]]},
+          {"id": "ball_outer",     "bounds": [[-196, -188], [-8, 8],      [-64, -56]]},
+          {"id": "forefoot",       "bounds": [[-196, -92],  [8, 32],      [-60, -44]]},
+          {"id": "toe_rise",       "bounds": [[-188, -100], [32, 48],     [-56, -40]]},
+          {"id": "toe",            "bounds": [[-188, -108], [48, 56],     [-52, -40]]},
+          {"id": "toe_forward",    "bounds": [[-180, -116], [56, 64],     [-48, -40]]},
+          {"id": "toe_tip_base",   "bounds": [[-172, -124], [64, 72],     [-48, -40]]},
+          {"id": "toe_end",        "bounds": [[-172, -124], [64, 80],     [-44, -36]]}
+        ],
+        "out_meshfile": "../../Test_results/Shoes_02_MultiBlock_seed.inp",
+        "quality_report": "../../Test_results/Shoes_02_MultiBlock_seed_quality.json"
+      }
+    },
+    "2": {
+      "Proc_Mesh_FitHexToSurface": {
+        "inp_source_meshfile": "../../Test_results/Shoes_02_MultiBlock_seed.inp",
+        "inp_target_meshfile": "",
+        "out_meshfile": "../../Test_results/Shoes_02_MultiBlock_fitted.inp",
+        "surface_tolerance": 6.2,
+        "min_scaled_jacobian": 0.1,
+        "quality_report": "../../Test_results/Shoes_02_MultiBlock_fit_quality.json"
+      }
+    },
+    "3": {
+      "Define_Lattice": {
+        "la_name": "FittedHexEdges",
+        "definition": {"type": "MeshLattice", "definition": {
+          "meshfile": "../../Test_results/Shoes_02_MultiBlock_fitted.inp", "field_mode": "full"
+        }}
+      }
+    },
+    "4": {
+      "Define_Lattice": {
+        "la_name": "MyLattice",
+        "definition": {"type": "ConformalLattice", "definition": {
+          "meshfile": "../../Test_results/Shoes_02_MultiBlock_fitted.inp", "la_name": "SchwarzPrimitive", "k": 0.0
+        }}
+      }
+    },
+    "5": {
+      "Add_Lattice": {
+        "la_name": "MyLattice", "size": [1.0, 1.0, 1.0], "thk": 0.5,
+        "Rot": [0.0, 0.0, 0.0], "Trans": [0.06772037769230632, 0.0, 0.0],
+        "Inv": false, "Fill": false, "Cube_Request": {}
+      }
+    },
+    "6": {
+      "Export": {"outfile": "../../Test_results/Shoes_02_MultiBlock_SchwarzPrimitive.stl"}
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": true, "CleanExportedMesh": false, "RemovePartitionMeshFile": false,
+    "RemoveIsolatedParts": false, "ExportLazPts": false
+  },
+  "ArtGUI": {
+    "version": 1,
+    "geometry": [{"id": "result", "path": "../../Test_results/Shoes_02_MultiBlock_SchwarzPrimitive.stl"}],
+    "supportingFiles": []
+  }
+}

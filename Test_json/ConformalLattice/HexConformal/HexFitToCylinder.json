@@ -1,0 +1,41 @@
+{
+  "Setup": {
+    "Type": "Geometry",
+    "Geomfile": "./sample-obj/Cylinder.STL",
+    "Rot": [0, 0, 0],
+    "res": [0.25, 0.25, 0.25],
+    "Padding": 2,
+    "onGPU": false,
+    "memorylimit": 1073741824
+  },
+  "WorkFlow": {
+    "1": {
+      "Gen_BoxMesh": {
+        "num_elem": [8, 8, 6],
+        "x_range": [0.2, 2.8],
+        "y_range": [0.2, 2.8],
+        "z_range": [0, 3],
+        "ori": [0, 0, 0],
+        "Normal": [0, 0, 1],
+        "z_angle": 0,
+        "Mesh_file": "HexSeed"
+      }
+    },
+    "2": {
+      "Proc_Mesh_FitHexToSurface": {
+        "inp_source_meshfile": "HexSeed",
+        "inp_target_meshfile": "./sample-obj/Cylinder.STL",
+        "out_meshfile": "./Test_results/HexFitToCylinder.vtu",
+        "surface_tolerance": 0.035,
+        "min_scaled_jacobian": 0.25,
+        "quality_report": "./Test_results/HexFitToCylinder.json"
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": false,
+    "RemovePartitionMeshFile": false,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

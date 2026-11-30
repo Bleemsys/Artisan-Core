@@ -1,0 +1,182 @@
+{
+  "Setup": {
+    "Type": "Sample",
+    "Sample": {
+      "Domain": [
+        [
+          -0.25,
+          6.25
+        ],
+        [
+          -0.25,
+          6.25
+        ],
+        [
+          -0.25,
+          6.25
+        ]
+      ],
+      "Shape": "Box"
+    },
+    "Geomfile": "",
+    "Rot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "res": [
+      0.02,
+      0.02,
+      0.02
+    ],
+    "Padding": 1,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 22548578304
+  },
+  "WorkFlow": {
+    "1": {
+      "Gen_BoxMesh": {
+        "num_elem": [
+          6,
+          6,
+          6
+        ],
+        "x_range": [
+          0.0,
+          6.0
+        ],
+        "y_range": [
+          0.0,
+          6.0
+        ],
+        "z_range": [
+          0.0,
+          6.0
+        ],
+        "ori": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "z_angle": 0.0,
+        "Mesh_file": "BackgroundHex"
+      }
+    },
+    "2": {
+      "Define_ScalarField_CombineGeometry": {
+        "field_id": "TargetCellSize",
+        "default_value": 10.0,
+        "overlap": "Minimum",
+        "regions": [
+          {
+            "name": "Fine patch",
+            "geometry": {
+              "type": "Box",
+              "center": [
+                3.0,
+                3.0,
+                3.0
+              ],
+              "size": [
+                1.4,
+                1.4,
+                1.4
+              ]
+            },
+            "value": 0.5,
+            "transition_width": 0.0
+          }
+        ]
+      }
+    },
+    "3": {
+      "Proc_Mesh_Octree": {
+        "Type": "Field",
+        "inp_meshfile": "BackgroundHex",
+        "Fieldfile": "TargetCellSize",
+        "num_refinements": 1,
+        "transition_method": "Dual",
+        "out_meshfile": "Octree_SizeField_Dual.inp"
+      }
+    },
+    "4": {
+      "Proc_Mesh_Octree": {
+        "Type": "Field",
+        "inp_meshfile": "BackgroundHex",
+        "Fieldfile": "TargetCellSize",
+        "num_refinements": 1,
+        "transition_method": "Simple",
+        "out_meshfile": "Octree_SizeField_Simple.inp"
+      }
+    },
+    "5": {
+      "Proc_Mesh_Octree": {
+        "Type": "Field",
+        "inp_meshfile": "BackgroundHex",
+        "Fieldfile": "TargetCellSize",
+        "num_refinements": 1,
+        "transition_method": "LocalDual",
+        "out_meshfile": "Octree_SizeField_LocalDual.inp"
+      }
+    },
+    "6": {
+      "Define_Lattice": {
+        "la_name": "MyLattice",
+        "definition": {
+          "type": "ConformalLattice",
+          "definition": {
+            "meshfile": "Octree_SizeField_LocalDual.inp",
+            "la_name": "SchwarzPrimitive",
+            "k": 0.0
+          }
+        }
+      }
+    },
+    "7": {
+      "Add_Lattice": {
+        "la_name": "MyLattice",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "thk": 0.02,
+        "Rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Trans": [
+          0.1528066006199471,
+          0.0,
+          0.0
+        ],
+        "Inv": false,
+        "Fill": true,
+        "Cube_Request": {}
+      }
+    },
+    "8": {
+      "Export": {
+        "outfile": "Octree_SizeField.stl",
+        "GridFieldIDs": [
+          "TargetCellSize"
+        ],
+        "fieldfile": "Octree_SizeField.h5"
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "CleanExportedMesh": false,
+    "RemovePartitionMeshFile": false,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

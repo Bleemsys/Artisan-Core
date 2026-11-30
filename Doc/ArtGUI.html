@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>ArtGUI user guide &#8212; Artisan 0.2.19 documentation</title>
+    <title>ArtGUI user guide &#8212; Artisan 0.2.20 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=377e7130"></script>
+    <script src="_static/documentation_options.js?v=0423034f"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -132,7 +132,7 @@
   
   
   
-    <p class="title logo__title">Artisan 0.2.19 documentation</p>
+    <p class="title logo__title">Artisan 0.2.20 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -154,7 +154,7 @@
 <li class="toctree-l1"><a class="reference internal" href="OtherTools.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="QStart/QStart.html">Basics 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GeomOPT/GeomOPT.html">Basics 02</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Lattices and Custom Lattice Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesh.html">Mesh Lattice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_01.html">Meshing 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_02.html">Meshing 02</a></li>
@@ -181,10 +181,12 @@
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workspace.html">Find your way around</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/lattices.html">Define and reuse lattices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/generation.html">Generate models and read the log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/help.html">Help and the offline user manual</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="Supports.html">Supports</a></li>
@@ -356,7 +358,7 @@ document.write(`
 and inspecting the resulting meshes. You can open an existing workflow, change
 its parameters, and compare the source geometry with the generated model in
 one window.</p>
-<p>This guide covers <strong>ArtGUI 0.1.2, the Artisan Workbench interface</strong>. It describes
+<p>This guide covers <strong>ArtGUI 0.1.4, the Artisan Workbench interface</strong>. It describes
 the workbench with a Project panel, a central 3D Workspace and Workflow, and a
 Properties panel. The older ribbon-style ArtGUI interface has different controls.</p>
 <p>No JSON editing is needed for the first walkthrough. Start with
@@ -377,7 +379,11 @@ step to edit its properties on the right.</span><a class="headerlink" href="#id1
 <section id="recent-workbench-updates">
 <h2>Recent workbench updates<a class="headerlink" href="#recent-workbench-updates" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Use <strong>Save as</strong> beside Save to create a project variation; see
+<li><p>Design continuous <strong>Spinodoid structures</strong> with topology, solid volume
+fraction and seeded realizations; see <a class="reference internal" href="ArtGUI/lattices.html"><span class="doc">Define and reuse lattices</span></a>.</p></li>
+<li><p>Create automatic or explicit-block hex meshes with the new
+<strong>Multi-block hex mesh</strong> panel; see <a class="reference internal" href="ArtGUI/multiblock.html"><span class="doc">Multi-block hex mesh panel</span></a>.</p></li>
+<li><p>Use <strong>File → Save as…</strong> to create a project variation; see
 <a class="reference internal" href="ArtGUI/projects.html"><span class="doc">Projects, geometry and file paths</span></a>.</p></li>
 <li><p>Select a geometry, field or point cloud to adjust only its own opacity in
 Properties. Geometry display colours and opacity settings are saved with
@@ -407,10 +413,12 @@ an existing result without running the calculation again.</p>
 <li class="toctree-l1"><a class="reference internal" href="ArtGUI/workspace.html">Find your way around</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ArtGUI/projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ArtGUI/workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ArtGUI/multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ArtGUI/lattices.html">Define and reuse lattices</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ArtGUI/generation.html">Generate models and read the log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ArtGUI/viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ArtGUI/troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ArtGUI/help.html">Help and the offline user manual</a></li>
 </ul>
 </div>
 </section>
@@ -419,10 +427,11 @@ an existing result without running the calculation again.</p>
 <p>This guide explains everyday work in ArtGUI. The rest of the Artisan manual
 provides the mathematical definitions and full parameter reference for
 individual operations. Useful next chapters are <a class="reference internal" href="QStart/QStart.html"><span class="doc">Getting Started</span></a>,
-<a class="reference internal" href="Customization/Customization.html"><span class="doc">Customization</span></a>, <a class="reference internal" href="Mesh.html"><span class="doc">Mesh Lattice</span></a>, <a class="reference internal" href="Conformal.html"><span class="doc">Conformal Lattice 01</span></a>, and
+<a class="reference internal" href="Customization/Customization.html"><span class="doc">Lattices and Custom Lattice Design</span></a>, <a class="reference internal" href="Mesh.html"><span class="doc">Mesh Lattice</span></a>, <a class="reference internal" href="Conformal.html"><span class="doc">Conformal Lattice 01</span></a>, and
 <a class="reference internal" href="TransLattice.html"><span class="doc">Lattice Transition</span></a>.</p>
-<p>In the application, choose <strong>Help</strong>, then <strong>Online help manual</strong> to open the
-manual. The Help dialog also shows the ArtGUI version and credits.</p>
+<p>Choose <strong>Help → Open user manual</strong> to read the bundled offline manual in a
+separate window. Use <strong>User manual → View latest online</strong> for the web edition.
+The <strong>About &amp; licences</strong> tab contains the ArtGUI version, credits and notices.</p>
 </section>
 </section>
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Mesh Process &#8212; Artisan 0.2.19 documentation</title>
+    <title>Mesh Process &#8212; Artisan 0.2.20 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=377e7130"></script>
+    <script src="_static/documentation_options.js?v=0423034f"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -132,7 +132,7 @@
   
   
   
-    <p class="title logo__title">Artisan 0.2.19 documentation</p>
+    <p class="title logo__title">Artisan 0.2.20 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -154,7 +154,7 @@
 <li class="toctree-l1"><a class="reference internal" href="OtherTools.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="QStart/QStart.html">Basics 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GeomOPT/GeomOPT.html">Basics 02</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Lattices and Custom Lattice Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesh.html">Mesh Lattice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_01.html">Meshing 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_02.html">Meshing 02</a></li>
@@ -181,10 +181,12 @@
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workspace.html">Find your way around</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/lattices.html">Define and reuse lattices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/generation.html">Generate models and read the log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/help.html">Help and the offline user manual</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="Supports.html">Supports</a></li>
@@ -455,112 +457,82 @@ document.write(`
 </section>
 <section id="octree-mesh">
 <h2>Octree Mesh<a class="headerlink" href="#octree-mesh" title="Link to this heading">#</a></h2>
-<p>Octree mesh generation is possible. User only need provide an input mesh to the keyword <code class="code docutils literal notranslate"><span class="pre">Proc_Mesh_Octree</span></code> and geometric field to generate the octree mesh. Below is a simple example that generates an octree mesh using the input mesh and spherical geometry. Please note that this experimental feature may subject to change in future.</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;Setup&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;Type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Geometry&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;Sample&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;Domain&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">]],</span>
-<span class="w">            </span><span class="nt">&quot;Shape&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Box&quot;</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;Geomfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj//Ball_Mesh.STL&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;Rot&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;res&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;Padding&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;onGPU&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;memorylimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1073741824000</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;WorkFlow&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;1&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;Gen_BoxMesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;num_elem&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;x_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1200.0</span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;y_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1200.0</span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;z_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1200.0</span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;ori&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-600.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-600.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-600.0</span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;Normal&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;z_angle&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;Mesh_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_json//MeshLattice//OctTree//BoxMesh.med&quot;</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;2&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;Proc_Mesh_Octree&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;Type&quot;</span><span class="p">:</span><span class="s2">&quot;Geom&quot;</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;inp_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_json//MeshLattice//OctTree//BoxMesh.med&quot;</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;out_meshfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_json//MeshLattice//OctTree//BoxMeshOut.inp&quot;</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;Fieldfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//sample-obj/Ball_Mesh.STL&quot;</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;numCoverNodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;refine_stepsize&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;num_refinements&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;3&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;Add_Lattice&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;la_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_json//MeshLattice//OctTree//OctTreeConformal.mld&quot;</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;Rot&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;Trans&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;Inv&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;Fill&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;Cube_Request&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<span class="w">                </span><span class="nt">&quot;thk&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">15.0</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">20.0</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">]</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;10000&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;Export&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;outfile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.//Test_results//OctTreeMesh.stl&quot;</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;PostProcess&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;CombineMeshes&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;RemovePartitionMeshFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;RemoveIsolatedParts&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;ExportLazPts&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>The keyword <code class="code docutils literal notranslate"><span class="pre">Proc_Mesh_Octree</span></code> processes the given input mesh and generates the octree mesh. This function used the input field (here the geometric signed distance field) as design parameter. It will gradually expand the checking range (from low value to high value) to check whether the element is inside of the current range, if yes, then conduct the refinement. Those which have been inside checking multiple times, shall be refined multiple times. The details of the parameters are listed below.</p>
+<p><code class="code docutils literal notranslate"><span class="pre">Proc_Mesh_Octree</span></code> refines an existing eight-node hexahedral mesh. Use
+<code class="code docutils literal notranslate"><span class="pre">Geom</span></code> to refine near a surface, or <code class="code docutils literal notranslate"><span class="pre">Field</span></code> to refine by target edge
+length while retaining the input volume.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
-<col style="width: 30.0%" />
-<col style="width: 70.0%" />
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Details</p></th>
+<th class="head"><p>Description</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">Type</span></code></p></td>
-<td><p>supports <code class="code docutils literal notranslate"><span class="pre">Geom</span></code> and <code class="code docutils literal notranslate"><span class="pre">Field</span></code>. In current version, only <code class="code docutils literal notranslate"><span class="pre">Geom</span></code> works. <code class="code docutils literal notranslate"><span class="pre">&quot;Geom&quot;</span></code> takes the geometric mesh file as input and computes the signed distance field as parameter to refine the given mesh.</p></td>
+<td><p><code class="code docutils literal notranslate"><span class="pre">Geom</span></code> selects cells by their centre’s distance from the surface.
+<code class="code docutils literal notranslate"><span class="pre">Field</span></code> splits a cell when its longest edge exceeds the minimum
+target size sampled over its bounding box.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">inp_meshfile</span></code></p></td>
-<td><p>file path to the input mesh file, currently supports Abaqus inp file and salome med file.</p></td>
+<td><p>Input HEX8 mesh file (for example, <code class="code docutils literal notranslate"><span class="pre">.inp</span></code> or <code class="code docutils literal notranslate"><span class="pre">.med</span></code>) or an
+existing mesh ID such as <code class="code docutils literal notranslate"><span class="pre">BackgroundHex</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">out_meshfile</span></code></p></td>
-<td><p>file path for the export mesh file, currently supports Abaqus inp file and salome med file.</p></td>
+<td><p>Refined mesh file path (for example, <code class="code docutils literal notranslate"><span class="pre">Refined.inp</span></code>) or an
+extensionless ID for use in later workflow steps.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">Fieldfile</span></code></p></td>
-<td><p>In <code class="code docutils literal notranslate"><span class="pre">&quot;Geom&quot;</span></code> type, this string has to be a path to <code class="code docutils literal notranslate"><span class="pre">stl</span></code>, <code class="code docutils literal notranslate"><span class="pre">ply</span></code> or <code class="code docutils literal notranslate"><span class="pre">obj</span></code> file. In future, it shall support the field data file.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">numCoverNodes</span></code></p></td>
-<td><p>can be range from -1 to 8. If not <code class="code docutils literal notranslate"><span class="pre">0</span></code>, the function will eliminate the after refinement mesh elements, any element with the number of inside nodes less then this value shall be removed. if it is <code class="code docutils literal notranslate"><span class="pre">-1</span></code>, the function will check whether the mid-point of a element is inside of the geometry. If the value is above 8, the algorithm will not remove the mesh outside of geometry, and it will only performs the element sub-divisions.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">refine_stepsize</span></code></p></td>
-<td><p>The function will gradually expand its checking range by using this step size value.</p></td>
+<td><p>For <code class="code docutils literal notranslate"><span class="pre">Geom</span></code>, a closed surface mesh file (for example, STL). An empty
+string uses <code class="code docutils literal notranslate"><span class="pre">Setup.Geomfile</span></code>. For <code class="code docutils literal notranslate"><span class="pre">Field</span></code>, the ID of a scalar
+grid field defined or loaded earlier in the workflow. The field must cover
+the full input mesh and contain positive edge lengths in model units.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">num_refinements</span></code></p></td>
-<td><p>The function will gradually expand its checking range by using this step size number.</p></td>
+<td><p>Maximum subdivision depth in <code class="code docutils literal notranslate"><span class="pre">Field</span></code> mode, or number of distance-band
+passes in <code class="code docutils literal notranslate"><span class="pre">Geom</span></code> mode. Each split creates eight children.
+<code class="code docutils literal notranslate"><span class="pre">0</span></code> performs no subdivision.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">refine_stepsize</span></code></p></td>
+<td><p>Required for <code class="code docutils literal notranslate"><span class="pre">Geom</span></code>. The surface-distance band grows by this amount
+per pass, starting at one step.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="code docutils literal notranslate"><span class="pre">numCoverNodes</span></code></p></td>
+<td><p>Required for <code class="code docutils literal notranslate"><span class="pre">Geom</span></code>. Sets the retention test after refinement.
+<code class="code docutils literal notranslate"><span class="pre">0</span></code> keeps all cells, <code class="code docutils literal notranslate"><span class="pre">-1</span></code> tests the cell centre, and
+<code class="code docutils literal notranslate"><span class="pre">1</span></code> to <code class="code docutils literal notranslate"><span class="pre">8</span></code> specify the minimum number of nodes inside or on the surface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="code docutils literal notranslate"><span class="pre">transition_method</span></code></p></td>
+<td><p><code class="code docutils literal notranslate"><span class="pre">Simple</span></code> (default, also accepts <code class="code docutils literal notranslate"><span class="pre">Legacy</span></code>) splits selected
+cells directly and can leave hanging nodes. <code class="code docutils literal notranslate"><span class="pre">Dual</span></code> builds a
+conforming all-hex mesh across the grid. <code class="code docutils literal notranslate"><span class="pre">LocalDual</span></code> builds
+conforming transitions while retaining the original coarse cells where
+possible. Both dual methods require a complete, uniformly spaced,
+axis-aligned Cartesian hex grid.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Above JSON produce the following refined mesh,</p>
-<img alt="_images/Octreemesh_01.png" src="_images/Octreemesh_01.png" />
-<p>and its cross-sectional view as below.</p>
-<img alt="_images/Octreemesh_02.png" src="_images/Octreemesh_02.png" />
+<p>The <a class="reference download internal" download="" href="_downloads/735f1713809f650f3bec75ed634d3cf9/Octree_SizeField_Example.json"><code class="xref download docutils literal notranslate"><span class="pre">Octree_SizeField_Example.json</span></code></a>
+workflow creates a <code class="code docutils literal notranslate"><span class="pre">6</span> <span class="pre">×</span> <span class="pre">6</span> <span class="pre">×</span> <span class="pre">6</span></code> mesh with unit-length edges.
+<code class="code docutils literal notranslate"><span class="pre">Define_ScalarField_CombineGeometry</span></code> sets a target edge length of
+<code class="code docutils literal notranslate"><span class="pre">0.5</span></code> inside a central box of width <code class="code docutils literal notranslate"><span class="pre">1.4</span></code> and <code class="code docutils literal notranslate"><span class="pre">10.0</span></code> elsewhere.
+All three runs use one refinement level and export a separate <code class="code docutils literal notranslate"><span class="pre">.inp</span></code> for each transition method.</p>
+<figure class="align-default" id="id1">
+<img alt="Three octree mesh cross-sections comparing Simple, Dual and LocalDual with the same central fine region." src="_images/Octreemesh_01.png" />
+<figcaption>
+<p><span class="caption-text">Cross-sections at z = 3.125. The dashed box marks the fine size-field region.
+For this example, LocalDual preserves 152 of the original coarse cells.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<img alt="Cutaway of the Schwarz Primitive lattice generated from the LocalDual mesh, showing fine cells in the centre." src="_images/Octreemesh_02.png" />
+<figcaption>
+<p><span class="caption-text">A central slab of the Schwarz Primitive lattice exported from the LocalDual mesh.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 </section>
 <section id="skin-regeneration">
 <h2>Skin Regeneration<a class="headerlink" href="#skin-regeneration" title="Link to this heading">#</a></h2>

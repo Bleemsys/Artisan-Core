@@ -4,14 +4,14 @@ Projects, geometry and file paths
 Open and save a project
 =======================
 
-Choose **Open** to load a workflow JSON file. ArtGUI reads ``Setup``, numbered
-``WorkFlow`` steps and ``PostProcess`` into the interface. **New** starts an
+Choose **File → Open…** to load a workflow JSON file. ArtGUI reads ``Setup``, numbered
+``WorkFlow`` steps and ``PostProcess`` into the interface. **File → New workflow** starts an
 empty workflow. New and Open ask before discarding unsaved changes.
 
 **Save** writes the current project. A new project opens a file dialog;
 an opened project saves back to its existing path.
 
-Choose **Save as**, immediately beside Save in the top bar, to choose another
+Choose **File → Save as…**, to choose another
 JSON filename or folder. After a successful save, the project name changes
 and subsequent Save actions write to the chosen file. Cancelling the dialog
 keeps the current path and unsaved changes. Use **Ctrl+S** for Save and

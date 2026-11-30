@@ -1,0 +1,54 @@
+{
+  "Setup": {
+    "Type": "Sample",
+    "Sample": {"Domain": [[-6.0, 6.0], [-6.0, 6.0], [-6.0, 6.0]], "Shape": "Box"},
+    "Geomfile": "",
+    "Rot": [0.0, 0.0, 0.0],
+    "res": [0.25, 0.25, 0.25],
+    "Padding": 2,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 1073741824
+  },
+  "WorkFlow": {
+    "1": {"Add_Geometry": {
+      "Name": "Box",
+      "Paras": {"ori": [0.0, 0.0, 0.0], "normal": [0, 0, 1], "length": [4.0, 3.5, 2.5], "z_angle": 0.0},
+      "k_factor": 0.0,
+      "push2GeomField": false
+    }},
+    "2": {"Copy_GridField": {"input_field": "lattice", "output_field": "Body"}},
+    "3": {"Clear_LatticeField": {}},
+    "4": {"Add_Geometry": {
+      "Name": "Cylinder",
+      "Paras": {"pa": [0.0, 0.0, -4.5], "pb": [0.0, 0.0, 4.5], "r": 1.5},
+      "k_factor": 0.0,
+      "push2GeomField": false
+    }},
+    "5": {"Copy_GridField": {"input_field": "lattice", "output_field": "Drill"}},
+    "6": {"Check_GridField": {
+      "input_field": "Body",
+      "purpose": "boolean",
+      "with_field": "Drill",
+      "report_file": "../../../Test_results/FieldRouting_BooleanDifference_Check.json"
+    }},
+    "7": {"OP_Boolean_GridField": {
+      "operation": "Difference",
+      "input_field": "Body",
+      "tool_field": "Drill",
+      "output_field": "DrilledBody"
+    }},
+    "8": {"Load_LatticeField": {"Source": {"Type": "Field", "ID": "DrilledBody"}}},
+    "9": {"Export": {
+      "outfile": "../../../Test_results/FieldRouting_BooleanDifference.stl",
+      "fieldfile": "../../../Test_results/FieldRouting_BooleanDifference.h5",
+      "GridFieldIDs": ["Body", "Drill", "DrilledBody"]
+    }}
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "RemovePartitionMeshFile": true,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Field Operation 02 &#8212; Artisan 0.2.19 documentation</title>
+    <title>Field Operation 02 &#8212; Artisan 0.2.20 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=377e7130"></script>
+    <script src="_static/documentation_options.js?v=0423034f"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -132,7 +132,7 @@
   
   
   
-    <p class="title logo__title">Artisan 0.2.19 documentation</p>
+    <p class="title logo__title">Artisan 0.2.20 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -154,7 +154,7 @@
 <li class="toctree-l1"><a class="reference internal" href="OtherTools.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="QStart/QStart.html">Basics 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GeomOPT/GeomOPT.html">Basics 02</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Lattices and Custom Lattice Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesh.html">Mesh Lattice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_01.html">Meshing 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_02.html">Meshing 02</a></li>
@@ -181,10 +181,12 @@
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workspace.html">Find your way around</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/lattices.html">Define and reuse lattices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/generation.html">Generate models and read the log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/help.html">Help and the offline user manual</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="Supports.html">Supports</a></li>
@@ -341,9 +343,22 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fields-and-masks">Fields and masks</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whole-region-protection-and-transition-space">Whole-region protection and transition space</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#movement-parameters">Movement parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sweep-and-twist">Sweep and twist</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sweep">Sweep</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#twist">Twist</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ordered-movements-and-original-coordinates">Ordered movements and original coordinates</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#staged-movement">Staged movement</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-controls">Numerical controls</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limits-and-subsequent-operations">Limits and subsequent operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gas-turbine-blade-sweep-twist-and-their-combination">Gas turbine blade: sweep, twist and their combination</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#masks-and-free-transition-space">Masks and free transition space</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scalar-controls-along-the-span">Scalar controls along the span</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-twist-before-sweep">Apply twist before sweep</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#results-and-sampling">Results and sampling</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scalar-fields-from-geometry-regions">Scalar Fields from Geometry Regions</a><ul class="nav section-nav flex-column">
@@ -442,7 +457,7 @@ appropriate to its own input configuration.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">domain_mask</span></code> is required. Outside it the deformation is zero.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">fixed_mask</span></code> optionally names a protected region. An empty string (default)
 omits this additional region; the outside and grid boundary remain fixed.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">moving_regions</span></code> is a nonempty list of up to 32 independent rigid movements.
+<li><p><code class="docutils literal notranslate"><span class="pre">moving_regions</span></code> is a nonempty ordered instruction list for up to 32 distinct masks.
 Each entry requires a <code class="docutils literal notranslate"><span class="pre">mask</span></code>. A mask must select at least one grid point.</p></li>
 <li><p>The remaining space inside the domain supplies the deformable transition.</p></li>
 </ul>
@@ -467,7 +482,7 @@ lost in the sampled input cannot be recovered by morphing.</p>
 </section>
 <section id="movement-parameters">
 <h3>Movement parameters<a class="headerlink" href="#movement-parameters" title="Link to this heading">#</a></h3>
-<p>Each moving entry accepts:</p>
+<p>Each rigid moving entry accepts:</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id3">
 <caption><span class="caption-text">Rigid movement</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
 <colgroup>
@@ -502,19 +517,160 @@ lost in the sampled input cannot be recovered by morphing.</p>
 </table>
 </div>
 <p>Unknown parameter names are rejected, including misspellings inside moving
-entries. Scaling and other non-rigid prescribed transformations are not exposed
-in this version.</p>
+entries. Sweep and twist use the nested parameters described below. There is
+no separate <code class="docutils literal notranslate"><span class="pre">scale</span></code> parameter.</p>
+</section>
+<section id="sweep-and-twist">
+<span id="morph-sweep-twist"></span><h3>Sweep and twist<a class="headerlink" href="#sweep-and-twist" title="Link to this heading">#</a></h3>
+<p>Sweep and twist prescribe movement with <strong>named scalar fields</strong>. A sweep field
+supplies a distance at each original point; a twist field supplies an angle.
+Create those fields before the morph, for example with
+<code class="docutils literal notranslate"><span class="pre">Define_ScalarField_Ramp</span></code> or <code class="docutils literal notranslate"><span class="pre">OP_ExprOperation_GridField</span></code>. A scalar field
+contains values only; <code class="docutils literal notranslate"><span class="pre">Proc_Field_Morph</span></code> applies their meaning as movement.</p>
+<p>The geometry field, masks and control fields must have the same grid axes.
+Control fields must be separate named fields, not <code class="docutils literal notranslate"><span class="pre">lattice</span></code>, and contain only
+finite values. Lengths follow the model coordinate units. Positive twist angles
+follow the right-hand rule about the specified axis; negative distances and
+angles reverse the corresponding movement.</p>
+<section id="sweep">
+<h4>Sweep<a class="headerlink" href="#sweep" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">sweep</span></code> shifts each selected point along one model-space direction. The scalar
+value at that point determines the distance. A constant distance field produces
+a rigid translation; a distance that varies along the span can bend the blade
+centreline. The ramp’s direction determines <strong>where values vary</strong>; the sweep’s
+direction determines <strong>where points move</strong>. For example, values can vary along
+Z while movement is along X.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id4">
+<caption><span class="caption-text">Parameters inside <code class="docutils literal notranslate"><span class="pre">sweep</span></code></span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">distance_field</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Named scalar field supplying signed movement distances in model units.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">direction</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Three finite coordinates forming a nonzero direction; normalized internally.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An entry in <code class="docutils literal notranslate"><span class="pre">moving_regions</span></code> can be written as:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;mask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MovingBlade&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;sweep&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;distance_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SweepDistance&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;direction&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>In ArtGUI, choose <strong>Sweep</strong>, select the distance field, and set <strong>Sweep direction</strong>.
+Use <strong>Aim direction</strong>, the rotation dial or the X/Y/Z presets to edit the direction
+in the viewport. The arrow length is a guide; the scalar field sets the distance.</p>
+</section>
+<section id="twist">
+<h4>Twist<a class="headerlink" href="#twist" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">twist</span></code> rotates each selected point about a model-space axis by the angle in
+its scalar field. A constant angle produces a rigid rotation about that axis.
+An angle that varies along the span gives different sections different
+orientations. If the control depends only on span and the axis is aligned with
+that span, each cross-section can remain rigid while the blade as a whole twists.
+A general field that also varies within a section can deform that section too.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id5">
+<caption><span class="caption-text">Parameters inside <code class="docutils literal notranslate"><span class="pre">twist</span></code></span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">angle_field</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Named scalar field supplying the signed rotation angle at each point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">axis_origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code></p></td>
+<td><p>A point on the rotation axis, in model coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">axis_direction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">1]</span></code></p></td>
+<td><p>Finite nonzero axis direction; normalized internally.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">angle_units</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;degrees&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;degrees&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;radians&quot;</span></code>; specifies how angle-field values are interpreted.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;mask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MovingBlade&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;twist&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;angle_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TwistAngle&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;axis_origin&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;axis_direction&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;angle_units&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;degrees&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">value_units</span></code> on a ramp is descriptive metadata; it does not convert values.
+Set <code class="docutils literal notranslate"><span class="pre">twist.angle_units</span></code> to match the actual numbers in the angle field.
+The ramp origin and twist-axis origin serve different purposes and need not
+coincide. In ArtGUI, use <strong>Move axis origin</strong> or <strong>Pick axis origin</strong> for the
+twist axis, and <strong>Aim direction</strong> to orient it.</p>
+</section>
+<section id="ordered-movements-and-original-coordinates">
+<h4>Ordered movements and original coordinates<a class="headerlink" href="#ordered-movements-and-original-coordinates" title="Link to this heading">#</a></h4>
+<p>Use a separate list entry for each sweep, twist or nonzero constant movement.
+An entry cannot combine <code class="docutils literal notranslate"><span class="pre">sweep</span></code> and <code class="docutils literal notranslate"><span class="pre">twist</span></code>. Entries sharing a <code class="docutils literal notranslate"><span class="pre">mask</span></code>
+compose from top to bottom on the same originally selected material points.
+For example, the blade example uses two <code class="docutils literal notranslate"><span class="pre">MovingBlade</span></code> entries: twist, then
+sweep. Reversing them generally changes the result because the sweep offset
+is rotated when sweep comes first.</p>
+<p>Every scalar control is sampled at the <strong>original material position</strong>, including
+after a previous entry has moved that point. Each transformation acts on the
+position produced by the preceding entry. Directions, axes and origins remain
+in model coordinates; earlier movements do not automatically move a later axis.
+The fixed and domain masks still apply. Different moving masks must satisfy
+the existing overlap and one-cell protection rules; repeating the same mask
+creates a sequence rather than another competing constraint group.</p>
+<p>Within one rigid entry, rotation still precedes translation. To translate first
+and rotate second, repeat the same mask in two entries. The same ordering rule
+applies when rigid and scalar-controlled entries are mixed.</p>
+<p>See <a class="reference internal" href="#blade-sweep-twist"><span class="std std-ref">Gas turbine blade: sweep, twist and their combination</span></a> for complete sweep-only, twist-only and combined
+workflows, their control curves, and computed STL results.</p>
+</section>
 </section>
 <section id="staged-movement">
 <h3>Staged movement<a class="headerlink" href="#staged-movement" title="Link to this heading">#</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">stages</span></code> is a positive integer, default 1. Use a larger count to divide the
+<p><code class="docutils literal notranslate"><span class="pre">stages</span></code> is a positive integer, default 1, and supports rigid movements,
+sweep and twist. For translation and rotation, use a larger count to divide the
 total translation and rotation of every moving region into equal increments
 within this same <code class="docutils literal notranslate"><span class="pre">Proc_Field_Morph</span></code> operation. For example, a translation of
 20 units and rotation of 60 degrees with <code class="docutils literal notranslate"><span class="pre">stages:</span> <span class="pre">10</span></code> uses increments of
 2 units and 6 degrees. Each stage deforms the preceding stage’s solved field,
 not the original field. The rotation centre follows the accumulated translation
 so the final rigid pose matches the requested rotation followed by translation.</p>
-<p>The masks supplied by the user describe the original configuration. Moving
+<p>The masks supplied by the user describe the original configuration. For rigid
+movements, moving
 selections are regenerated internally from their original mask values and
 accumulated rigid poses, using trilinear sampling and <code class="docutils literal notranslate"><span class="pre">mask_threshold</span></code> on the
 same grid. They are not repeatedly resampled from earlier mask results. Fixed
@@ -536,11 +692,26 @@ the maximum stage gradient is not a bound on the composed displacement.
 <code class="docutils literal notranslate"><span class="pre">inverse_tolerance</span></code> applies to each stage, not to the complete accumulated
 coordinate error. Repeated field resampling can blur thin features; staging
 does not remove the need for sufficient transition space or a feasible target.</p>
+<p>Sweep and twist support <code class="docutils literal notranslate"><span class="pre">stages</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> through their material-coordinate stage
+calculation. At progress
+<code class="docutils literal notranslate"><span class="pre">s</span></code>, the solver scales each instruction’s distance, angle and constant movement
+by <code class="docutils literal notranslate"><span class="pre">s</span></code> and composes the instructions in list order to obtain an absolute target.
+All axes and origins stay in model coordinates. Controls are sampled at original
+material positions, including after preceding instructions. Before advancing a
+constraint node, the solver inverts the previous prescribed target, including
+newly covered one-cell halos, then computes its displacement to the next target.
+It does not repeatedly apply the same fraction of the final displacement.</p>
+<p>Original moving masks are sampled through an inverse-warped material-coordinate
+grid. This grid uses trilinear interpolation per stage, whose accumulated error
+is separate from <code class="docutils literal notranslate"><span class="pre">inverse_tolerance</span></code>. Fixed and domain masks stay stationary.
+Rigid-only workflows retain their separate affine stage and mask-transport path;
+the solvers share constraint construction, native deformation checks and quality
+report aggregation. <code class="docutils literal notranslate"><span class="pre">stage_solver</span></code> identifies the path in the quality report.</p>
 </section>
 <section id="numerical-controls">
 <h3>Numerical controls<a class="headerlink" href="#numerical-controls" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id4">
-<caption><span class="caption-text">Solver options</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id6">
+<caption><span class="caption-text">Solver options</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 28.0%" />
 <col style="width: 18.0%" />
@@ -578,7 +749,7 @@ arithmetic. Resampling and floating-point errors are additional.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stages</span></code></p></td>
 <td><p>1</p></td>
-<td><p>Positive integer number of equal translation/rotation increments.
+<td><p>Positive integer number of movement stages, including sweep and twist.
 Each stage starts from the preceding solved field.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_grid_points</span></code></p></td>
@@ -598,7 +769,7 @@ the dense control system.</p></td>
 <p>Control samples are selected deterministically from constraint interfaces.
 The native engine fits all three displacement components using one RBF matrix
 factorization. It evaluates the free grid vertices and enforces the prescribed
-rigid/zero displacement at every protected vertex. The final forward map uses
+rigid, sweep, twist or zero displacement at every protected vertex. The final forward map uses
 this continuous trilinear displacement grid.</p>
 <p>Every cell receives a bound on the displacement gradient throughout its interior,
 not only at its corners. A global bound below one and the identity outside the
@@ -633,6 +804,184 @@ accumulate error. Existing FE mesh connectivity is not preserved.</p></li>
 thickness, manufacturability, or an extracted surface mesh’s quality.</p></li>
 </ul>
 </section>
+<section id="gas-turbine-blade-sweep-twist-and-their-combination">
+<span id="blade-sweep-twist"></span><span id="bar-sweep-twist"></span><h3>Gas turbine blade: sweep, twist and their combination<a class="headerlink" href="#gas-turbine-blade-sweep-twist-and-their-combination" title="Link to this heading">#</a></h3>
+<p>The reference workflows below use <code class="docutils literal notranslate"><span class="pre">sample-obj/gas-turbine-blade.stl</span></code>. The
+blade already has camber, taper, sweep, lean and twist; these examples prescribe
+<strong>additional</strong> movement. The mounting root, platform and lower fillet are fixed.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id7">
+<caption><span class="caption-text">Reference example files</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 45.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Workflow</p></th>
+<th class="head"><p>Added movement at the tip</p></th>
+<th class="head"><p>Stages</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FieldMorph_Bar_Sweep.json</span></code></p></td>
+<td><p>8 mm along model +X</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FieldMorph_Bar_Twist.json</span></code></p></td>
+<td><p>25 degrees about model Z</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FieldMorph_SweepTwist.json</span></code></p></td>
+<td><p>25 degrees, followed by 8 mm along +X</p></td>
+<td><p>8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Open these example files from <code class="docutils literal notranslate"><span class="pre">Test_json/FieldContainer/Morph/</span></code> in the
+application folder. The legacy filenames containing <code class="docutils literal notranslate"><span class="pre">Bar</span></code> are retained for
+existing references, but all three cases use the blade. The figures use the
+packaged 25-degree reference case; a locally edited working copy may have
+different settings. The JSON mesh path is
+<code class="docutils literal notranslate"><span class="pre">../../../sample-obj/gas-turbine-blade.stl</span></code> relative to its directory. Keep
+<code class="docutils literal notranslate"><span class="pre">Test_json</span></code> and <code class="docutils literal notranslate"><span class="pre">sample-obj</span></code> alongside each other when moving the examples,
+or update <code class="docutils literal notranslate"><span class="pre">inp_meshfile</span></code> explicitly.</p>
+<section id="masks-and-free-transition-space">
+<h4>Masks and free transition space<a class="headerlink" href="#masks-and-free-transition-space" title="Link to this heading">#</a></h4>
+<p>The model measures 56 x 36 x 122.6 mm. Its mounting root spans Z = -25 to 0 mm,
+the platform Z = 0 to 4 mm, the fillet Z = 4 to 7 mm, and the blade ends at
+Z = 97.6 mm. The three masks are created with <code class="docutils literal notranslate"><span class="pre">Define_ScalarField_CombineGeometry</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id8">
+<caption><span class="caption-text">Reference mask bounds in model millimetres</span><a class="headerlink" href="#id8" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 24.0%" />
+<col style="width: 24.0%" />
+<col style="width: 24.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>X interval</p></th>
+<th class="head"><p>Y interval</p></th>
+<th class="head"><p>Z interval</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MorphDomain</span></code></p></td>
+<td><p>[-54, 62]</p></td>
+<td><p>[-46, 46]</p></td>
+<td><p>[-38, 134]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FixedRoot</span></code></p></td>
+<td><p>[-32, 32]</p></td>
+<td><p>[-22, 22]</p></td>
+<td><p>[-31, 7]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MovingBlade</span></code></p></td>
+<td><p>[-28, 28]</p></td>
+<td><p>[-18, 18]</p></td>
+<td><p>[13, 103]</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The gap from Z = 7 to 13 mm leaves a transition between the fixed and moving
+selections. Leave free space around the airfoil and above its tip as well.
+The source sampling box is X = [-60, 68], Y = [-52, 52], Z = [-44, 140] mm.</p>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="_images/FieldMorph_SweepTwist_Masks.png"><img alt="Original turbine blade with its mounting root and platform in blue, transition in gold, upper airfoil in teal, and wireframe domain and selection boxes." src="_images/FieldMorph_SweepTwist_Masks.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original-coordinate masks and transition space. The boxes show the geometric
+selections before the solver adds its one-cell protection layer. The gold
+strip is free transition space, not another moving mask.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="scalar-controls-along-the-span">
+<h4>Scalar controls along the span<a class="headerlink" href="#scalar-controls-along-the-span" title="Link to this heading">#</a></h4>
+<p>Create <code class="docutils literal notranslate"><span class="pre">SweepDistance</span></code> with a Quadratic ramp from 0 to 8 mm and <code class="docutils literal notranslate"><span class="pre">TwistAngle</span></code>
+with a Smoothstep ramp from 0 to 25 degrees. Both use <code class="docutils literal notranslate"><span class="pre">origin:</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>,
+<code class="docutils literal notranslate"><span class="pre">direction:</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">1]</span></code>, <code class="docutils literal notranslate"><span class="pre">input_range:</span> <span class="pre">[10,</span> <span class="pre">97]</span></code> and <code class="docutils literal notranslate"><span class="pre">outside_range:</span> <span class="pre">&quot;Clamp&quot;</span></code>.
+At original Z = 53.5 mm, the values are 2 mm and 12.5 degrees. At and above
+Z = 97 mm, they stay at 8 mm and 25 degrees. Both controls are zero below Z = 10 mm.</p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="_images/FieldMorph_SweepTwist_Controls.png"><img alt="Quadratic sweep-distance and smoothstep twist-angle curves over Z equals 10 to 97 millimetres, marking midpoint values of 2 millimetres and 12.5 degrees." src="_images/FieldMorph_SweepTwist_Controls.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Two independent scalar fields describe the prescribed distances and angles.
+Their common Z direction defines how values vary; it does not set the sweep
+movement direction or relocate the twist axis.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="apply-twist-before-sweep">
+<h4>Apply twist before sweep<a class="headerlink" href="#apply-twist-before-sweep" title="Link to this heading">#</a></h4>
+<p>After <code class="docutils literal notranslate"><span class="pre">Body</span></code>, the masks and both scalar fields exist, the combined morph step is:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Proc_Field_Morph&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;input_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Body&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;output_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lattice&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;domain_mask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MorphDomain&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;fixed_mask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;FixedRoot&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;moving_regions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;mask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MovingBlade&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;twist&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;angle_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TwistAngle&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;axis_origin&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
+<span class="w">          </span><span class="nt">&quot;axis_direction&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span>
+<span class="w">          </span><span class="nt">&quot;angle_units&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;degrees&quot;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;mask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MovingBlade&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;sweep&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;distance_field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SweepDistance&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;direction&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;stages&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;max_control_points&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;max_gradient&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.95</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;quality_report&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;blade-sweep-twist-quality.json&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The fixed Z axis passes through the model origin. Because the input blade is
+already swept and leaned, twisting also rotates that existing offset. The
+following sweep adds displacement along model +X. If their order is reversed,
+the added sweep offset is rotated too. In ArtGUI, use the movement-list arrows
+to change the order, then recompute the preview.</p>
+</section>
+<section id="results-and-sampling">
+<h4>Results and sampling<a class="headerlink" href="#results-and-sampling" title="Link to this heading">#</a></h4>
+<figure class="align-center" id="id11">
+<a class="reference internal image-reference" href="_images/FieldMorph_SweepTwist_BladeComparison.png"><img alt="Original turbine blade and computed sweep-only, twist-only and twist-then-sweep STL results, with the same mounting root and platform protected." src="_images/FieldMorph_SweepTwist_BladeComparison.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Computed reference results. Sweep changes the centreline; twist changes
+section orientation. The combined example applies those effects in list order.</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>All reference cases use CPU calculation, a 1 mm sampling grid and 512 control
+points. Four stages suffice for the individual cases; eight smaller stages let
+the combined reference motion pass the same <code class="docutils literal notranslate"><span class="pre">max_gradient:</span> <span class="pre">0.95</span></code> check. These
+are example settings, not fixed stage-count requirements for sweep or twist.</p>
+<p>The three reference runs produce one watertight solid each and preserve the
+field values in <code class="docutils literal notranslate"><span class="pre">FixedRoot</span></code> exactly. Their STL/HDF5 output stems are
+<code class="docutils literal notranslate"><span class="pre">blade-sweep</span></code>, <code class="docutils literal notranslate"><span class="pre">blade-twist</span></code> and <code class="docutils literal notranslate"><span class="pre">blade-sweep-twist</span></code>, with corresponding
+<code class="docutils literal notranslate"><span class="pre">*-quality.json</span></code> reports. HDF5 includes <code class="docutils literal notranslate"><span class="pre">Body</span></code>, <code class="docutils literal notranslate"><span class="pre">DeformedBody</span></code>, both selection
+masks and both scalar controls. Compare <code class="docutils literal notranslate"><span class="pre">Body</span></code> and <code class="docutils literal notranslate"><span class="pre">DeformedBody</span></code> in the field
+inspector; the lattice result supplies the STL surface.</p>
+<p>Fixed <strong>field values</strong> do not imply an identical triangulation to the input STL.
+Surface extraction from the 1 mm grid can round the thin trailing edge, chamfers
+and root grooves, including in the fixed region. Finer sampling requires more
+memory; additional stages cannot restore detail absent from the sampled field.</p>
+</section>
+</section>
 </section>
 <section id="scalar-fields-from-geometry-regions">
 <span id="scalar-field-combine-geometry"></span><h2>Scalar Fields from Geometry Regions<a class="headerlink" href="#scalar-fields-from-geometry-regions" title="Link to this heading">#</a></h2>
@@ -660,8 +1009,8 @@ field.</p>
 <p>Here the field is 4 inside <code class="docutils literal notranslate"><span class="pre">HeelRegion</span></code>. Outside the region it smoothly
 returns to 8 over a distance of 12, in the model’s units. <code class="docutils literal notranslate"><span class="pre">HeelRegion</span></code> must
 already be loaded as a mesh-container ID, or be replaced with a mesh-file path.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id5">
-<caption><span class="caption-text">Scalar-field parameters</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id12">
+<caption><span class="caption-text">Scalar-field parameters</span><a class="headerlink" href="#id12" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 28.0%" />
 <col style="width: 72.0%" />
@@ -778,8 +1127,8 @@ no tessellation or intermediate mesh file is needed. All lengths use the model
 coordinate units. Thus a radius of 8 means 8 mm when the model is in mm.
 The resulting field contains the specified regional/background values, not
 the primitive’s signed distances.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id6">
-<caption><span class="caption-text">Geometry objects</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id13">
+<caption><span class="caption-text">Geometry objects</span><a class="headerlink" href="#id13" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 18.0%" />
 <col style="width: 42.0%" />
@@ -901,12 +1250,12 @@ the boxes, shaping the gradient across the entire section.</p>
 <p>Both boxes use <code class="docutils literal notranslate"><span class="pre">transition_width:</span> <span class="pre">0</span></code>. The <code class="docutils literal notranslate"><span class="pre">Linear</span></code> interpolation fills
 the space outside them, so the required <code class="docutils literal notranslate"><span class="pre">default_value</span></code> of 0.5 plays no
 part in the calculation.</p>
-<figure class="align-center" id="id7">
+<figure class="align-center" id="id14">
 <a class="reference internal image-reference" href="_images/BigCube_LinearGeometry_BlendField.png"><img alt="Diagonal field section with a blue box at 0, a gold box at 1, and a continuous gradient between them." src="_images/BigCube_LinearGeometry_BlendField.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">The exported <code class="docutils literal notranslate"><span class="pre">BlendControl</span></code> field on the plane X = Y, which passes
-through both box centers.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+through both box centers.</span><a class="headerlink" href="#id14" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">Add_Lattice</span></code> creates the BC lattice. <code class="docutils literal notranslate"><span class="pre">OP_FieldMerge</span></code> uses
@@ -914,22 +1263,22 @@ through both box centers.</span><a class="headerlink" href="#id7" title="Link to
 1 selects the BCCubic field, and intermediate values blend the two fields
 before the surface is extracted. Both lattices use the same 12-unit cell
 size and thickness setting of 1.2.</p>
-<figure class="align-center" id="id8">
+<figure class="align-center" id="id15">
 <a class="reference internal image-reference" href="_images/BigCube_LinearGeometry_MergedLattice.png"><img alt="The merged lattice cube colored from blue at the low-field corner through teal to gold at the high-field corner." src="_images/BigCube_LinearGeometry_MergedLattice.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">The exported lattice surface colored by the local field value. The
-colors use the same scale as the field section.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+colors use the same scale as the field section.</span><a class="headerlink" href="#id15" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<figure class="align-center" id="id9">
+<figure class="align-center" id="id16">
 <a class="reference internal image-reference" href="_images/BigCube_LinearGeometry_TopologyDetail.png"><img alt="Three crops show diagonal BC struts, intermediate branches, and a BCCubic cell with a frame of edge struts." src="_images/BigCube_LinearGeometry_TopologyDetail.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Equal 12-unit crops along the cube diagonal. The BC end shows diagonal
 struts. Edge branches begin to appear in the blend zone and form a
 frame joined to the diagonal network near the BCCubic end. The number
-below each crop is the field value at its center.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+below each crop is the field value at its center.</span><a class="headerlink" href="#id16" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1015,9 +1364,22 @@ For field creation, tet meshing and conformal infill together, see
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fields-and-masks">Fields and masks</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whole-region-protection-and-transition-space">Whole-region protection and transition space</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#movement-parameters">Movement parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sweep-and-twist">Sweep and twist</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sweep">Sweep</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#twist">Twist</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ordered-movements-and-original-coordinates">Ordered movements and original coordinates</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#staged-movement">Staged movement</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-controls">Numerical controls</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limits-and-subsequent-operations">Limits and subsequent operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gas-turbine-blade-sweep-twist-and-their-combination">Gas turbine blade: sweep, twist and their combination</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#masks-and-free-transition-space">Masks and free transition space</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scalar-controls-along-the-span">Scalar controls along the span</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-twist-before-sweep">Apply twist before sweep</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#results-and-sampling">Results and sampling</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scalar-fields-from-geometry-regions">Scalar Fields from Geometry Regions</a><ul class="nav section-nav flex-column">

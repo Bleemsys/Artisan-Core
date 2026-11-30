@@ -1,0 +1,22 @@
+2026-11-17 20:38:22,544 [INFO] This is testing package of Artisan distributed under CC BY-NC-ND 3.0 license.If you have been granted a trial business license,the terms of that license may supersede the above CC BY-NC-ND 3.0 license.Please refer to your specific business license agreement for more details.
+2026-11-17 20:38:22,544 [INFO] Disclaimer: This software is provided "as is," and the author or provider makes no representations or warranties, express or implied,including but not limited to warranties of merchantability orfitness for a particular purpose or that the use of the software will not infringe any patent,copyright, trademark, or other proprietary rights.
+2026-11-17 20:38:22,544 [INFO] Version: 0.2.19
+2026-11-17 20:38:22,544 [INFO] Working Directory: C:\Users\wangy\Documents\Project-Artisan\Artisan\Artisan\Src\Test_json\FieldContainer\CombineGeometry
+2026-11-17 20:38:22,544 [INFO] reading Json file: C:\Users\wangy\Documents\Project-Artisan\Artisan\Artisan\Src\Test_json\FieldContainer\CombineGeometry\artisan_run_5c8afe52-7d87-44af-96e7-2997bd28e43e.json
+2026-11-17 20:38:22,544 [INFO] cmd: {'Setup': {'Type': 'Sample', 'Sample': {'Domain': [[-1.0, 5.0], [-1.0, 5.0], [-1.0, 2.0]], 'Shape': 'Box'}, 'Geomfile': '', 'Rot': [0.0, 0.0, 0.0], 'res': [0.25, 0.25, 0.25], 'Padding': 1, 'onGPU': False, 'JsonWorkDir': True, 'memorylimit': 1073741824}, 'WorkFlow': {'1': {'Define_ScalarField_CombineGeometry': {'field_id': 'CellSize', 'default_value': 6.0, 'overlap': 'InverseDistance', 'regions': [{'name': 'CubeA', 'geometry': {'type': 'Box', 'center': [0.5, 0.5, 0.5], 'size': [1, 1, 1]}, 'value': 4.0, 'transition_width': 0.0}, {'name': 'CubeB', 'geometry': {'type': 'Box', 'center': [3.5, 0.5, 0.5], 'size': [1, 1, 1]}, 'value': 8.0, 'transition_width': 0.0}, {'name': 'CubeC', 'geometry': {'type': 'Box', 'center': [0.5, 3.5, 0.5], 'size': [1, 1, 1]}, 'value': 12.0, 'transition_width': 0.0}], 'distance_power': 2.0}}, '2': {'Export': {'outfile': 'CombineGeometry_InverseDistance.h5', 'GridFieldIDs': ['CellSize']}}}, 'PostProcess': {'CombineMeshes': True, 'CleanExportedMesh': False, 'RemovePartitionMeshFile': True, 'RemoveIsolatedParts': False, 'ExportLazPts': False}}
+2026-11-17 20:38:22,546 [INFO] Setup basic fill domain......
+2026-11-17 20:38:22,546 [INFO] Number of Domain Partition: 1
+2026-11-17 20:38:22,546 [INFO] Calculating Sub-Domain:1
+2026-11-17 20:38:22,546 [INFO] Building Up Sample Domain
+2026-11-17 20:38:22,549 [INFO] Geometry & Field Domain Infomation: 
+2026-11-17 20:38:22,549 [INFO] Domain: 
+2026-11-17 20:38:22,549 [INFO] Lower Bound: [-1.5 -1.5 -1.5]
+2026-11-17 20:38:22,549 [INFO] Upper Bound: [5.5 5.5 2.5]
+2026-11-17 20:38:22,549 [INFO] Resolution: [0.25925926 0.25925926 0.26666667]
+2026-11-17 20:38:22,549 [INFO] Workflow Calculation: 
+2026-11-17 20:38:22,549 [INFO] Calculating Define_ScalarField_CombineGeometry
+2026-11-17 20:38:22,549 [INFO] Calculating Export
+2026-11-17 20:38:23,004 [INFO] PostProcessing Meshes......
+2026-11-17 20:38:23,010 [INFO] Export step 2: wrote HDF5 field C:\Users\wangy\Documents\Project-Artisan\Artisan\Artisan\Src\Test_json\FieldContainer\CombineGeometry\CombineGeometry_InverseDistance.h5
+2026-11-17 20:38:23,011 [INFO] Process finished, check the result file.
+2026-11-17 20:38:23,011 [INFO] Peak Memory Usage: 2.5491676330566406 MB

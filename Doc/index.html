@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Artisan’s documentation &#8212; Artisan 0.2.19 documentation</title>
+    <title>Artisan’s documentation &#8212; Artisan 0.2.20 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=377e7130"></script>
+    <script src="_static/documentation_options.js?v=0423034f"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -134,7 +134,7 @@
   
   
   
-    <p class="title logo__title">Artisan 0.2.19 documentation</p>
+    <p class="title logo__title">Artisan 0.2.20 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -156,7 +156,7 @@
 <li class="toctree-l1"><a class="reference internal" href="OtherTools.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="QStart/QStart.html">Basics 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GeomOPT/GeomOPT.html">Basics 02</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Lattices and Custom Lattice Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesh.html">Mesh Lattice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_01.html">Meshing 01</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Mesher_02.html">Meshing 02</a></li>
@@ -183,10 +183,12 @@
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workspace.html">Find your way around</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/projects.html">Projects, geometry and file paths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/workflows.html">Build and edit workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/multiblock.html">Multi-block hex mesh panel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/lattices.html">Define and reuse lattices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/generation.html">Generate models and read the log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/viewer.html">Inspect models in the 3D Workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ArtGUI/troubleshooting.html">Troubleshooting and common questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ArtGUI/help.html">Help and the offline user manual</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="Supports.html">Supports</a></li>
@@ -373,7 +375,8 @@ document.write(`
 <li class="toctree-l2"><a class="reference internal" href="GeomOPT/GeomOPT.html#boundary-inflation">Boundary Inflation</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Customization</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="Customization/Customization.html">Lattices and Custom Lattice Design</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Customization/Customization.html#spinodoid-structures">Spinodoid structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Customization/Customization.html#strut-lattice">Strut Lattice</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Customization/Customization.html#tpms-lattice">TPMS Lattice</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Customization/Customization.html#geometry-lattice">Geometry Lattice</a></li>
@@ -431,13 +434,13 @@ document.write(`
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Conformal_02.html">Conformal Lattice 02</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#new-options-for-the-polycube-workflow">New Options for the Polycube Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#polycube-generation">PolyCube Generation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#polycube-hex-meshing-cartesianfit">Polycube Hex Meshing: CartesianFit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#cartesian-meshing">Cartesian Meshing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#pull-back-transformation">Pull back Transformation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#automatic-cuboid-decomposition-hex-meshing">Automatic cuboid decomposition hex meshing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#recommendation">Recommendation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#choose-a-hex-meshing-workflow">Choose a hex meshing workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#direct-hex-mesh-generation">Direct hex mesh generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#regional-multi-block-meshing">Regional multi-block meshing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#polycube-based-hex-meshing">Polycube-based hex meshing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#fit-and-map-hex-meshes">Fit and map hex meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#generate-the-conformal-lattice">Generate the conformal lattice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Conformal_02.html#worked-examples-and-quality-checks">Worked examples and quality checks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="SurfaceLattice.html">Surface Lattice</a><ul>
@@ -474,7 +477,12 @@ document.write(`
 <li class="toctree-l2"><a class="reference internal" href="OPField_02.html#scalar-fields-from-geometry-regions">Scalar Fields from Geometry Regions</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="FieldContainer.html">Grid Field Container</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FieldContainer.html">Grid Field Container</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="FieldContainer.html#copy-check-and-combine-named-fields">Copy, check and combine named fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="FieldContainer.html#fit-and-reuse-a-scalar-field">Fit and reuse a scalar field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="FieldContainer.html#directional-scalar-ramps">Directional scalar ramps</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="LineStructure.html">Line Structure 01</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="LineStructure.html#minimum-spanning-tree">Minimum Spanning Tree</a></li>
 <li class="toctree-l2"><a class="reference internal" href="LineStructure.html#streamlines-over-field">Streamlines over Field</a></li>

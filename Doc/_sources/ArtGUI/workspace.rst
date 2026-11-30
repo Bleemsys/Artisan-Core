@@ -21,7 +21,7 @@ The main areas
    * - Area
      - Use it to
    * - Top bar
-     - Create, open, save or Save as a project; open the JSON editor; choose a backend;
+     - Use File for New workflow, Open and Save as; use Save directly; open JSON or choose a backend;
        open Help. The project name and saved/unsaved status appear here.
    * - Project
      - Select project settings, source and reference geometry, supporting
@@ -109,3 +109,13 @@ The **Expand / Collapse** control on the Workflow/Resources panel shows or
 hides its contents. Selecting either tab reopens the panel. This is separate
 from expanding the 3D Workspace; it preserves the current selection and data.
 In Chinese, **Point clouds → + Add** appears as **点云 → + 添加**.
+
+Help and offline manual
+=======================
+
+Choose **Help** to open Quick start, User manual, and About & licences.
+**Open user manual** opens the bundled HTML documentation in a separate,
+resizable window. It works offline, including chapter navigation, search and
+equations. Select the manual language in the User manual tab, or switch
+languages in the manual window. Closing the manual leaves ArtGUI running.
+See :doc:`help`.

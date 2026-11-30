@@ -1,0 +1,34 @@
+{
+  "Setup": {
+    "Type": "Sample",
+    "Sample": {"Domain": [[-3.0, 3.0], [-2.0, 2.0], [-1.5, 1.5]], "Shape": "Box"},
+    "Geomfile": "",
+    "Rot": [0.0, 0.0, 0.0],
+    "res": [0.25, 0.25, 0.25],
+    "Padding": 2,
+    "onGPU": false,
+    "JsonWorkDir": true,
+    "memorylimit": 1073741824
+  },
+  "WorkFlow": {
+    "1": {"Copy_GridField": {
+      "input_field": {"Type": "Geometry"},
+      "output_field": "BoxSnapshot"
+    }},
+    "2": {"Check_GridField": {
+      "input_field": "BoxSnapshot",
+      "purpose": "inspect",
+      "report_file": "../../../Test_results/FieldRouting_CopyAndCheck.json"
+    }},
+    "3": {"Export": {
+      "outfile": "../../../Test_results/FieldRouting_CopyAndCheck.h5",
+      "GridFieldIDs": ["BoxSnapshot"]
+    }}
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "RemovePartitionMeshFile": true,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}

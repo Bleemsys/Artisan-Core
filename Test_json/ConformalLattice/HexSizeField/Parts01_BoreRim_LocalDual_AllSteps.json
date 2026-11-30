@@ -1,0 +1,274 @@
+{
+  "Setup": {
+    "Type": "Geometry",
+    "Sample": {
+      "Domain": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ],
+      "Shape": "Box"
+    },
+    "Geomfile": "./sample-obj/Parts01/Parts01.stl",
+    "Rot": [0.0, 0.0, 0.0],
+    "res": [0.32, 0.32, 0.32],
+    "Padding": 5,
+    "onGPU": false,
+    "JsonWorkDir": false,
+    "memorylimit": 16106127360
+  },
+  "WorkFlow": {
+    "1": {
+      "Gen_TetMesh_Adaptive": {
+        "mesh_file": "./sample-obj/Parts01/Parts01.stl",
+        "export_mesh": ".//Test_results//Parts01_BoreRim_adaptive_tet.inp",
+        "sampling_size": [2.5, 2.5, 2.5],
+        "padding": 5.0,
+        "hsiz": 4.0,
+        "hmin": 1.0,
+        "hmax": 0.0,
+        "hausd": 0.1,
+        "hgrad": 1.3,
+        "angle": 45.0,
+        "detect_sharp_edges": false,
+        "allow_swaps": true,
+        "max_points": 750000,
+        "adaptive": true,
+        "surface_size": 2.0,
+        "feature_size": 1.0,
+        "adapt_band": 1.5,
+        "adapt_iterations": 8
+      }
+    },
+    "2": {
+      "Proc_Mesh_PolyCube": {
+        "inp_meshfile": ".//Test_results//Parts01_BoreRim_adaptive_tet.inp",
+        "out_meshfile": ".//Test_results//Parts01_BoreRim_polycube.inp",
+        "cube": 100.0,
+        "smoothness": 10.0,
+        "distortion_angle": 10.0,
+        "distortion_volume": 10.0,
+        "max_iteration": 600,
+        "minimum_jacobian": 0.001,
+        "continuation_steps": 3,
+        "ftol": 1e-08,
+        "gtol": 1e-06,
+        "quality_report": ".//Test_results//Parts01_BoreRim_polycube_quality.json"
+      }
+    },
+    "3": {
+      "Proc_Mesh_ExtractSurf": {
+        "inp_meshfile": ".//Test_results//Parts01_BoreRim_polycube.inp",
+        "out_meshfile": ".//Test_results//Parts01_BoreRim_polycube_exterior.stl",
+        "isSplitTris": false,
+        "Elem_Type": "Tet"
+      }
+    },
+    "4": {
+      "Gen_MultiBlockHexMesh": {
+        "method": "CuboidUnion",
+        "blocks": [
+          {
+            "id": "rear_web",
+            "bounds": [
+              [-108.0, -92.0],
+              [1.0, 49.0],
+              [-28.0, -4.0]
+            ]
+          },
+          {
+            "id": "rear_raised_land",
+            "bounds": [
+              [-108.0, -100.0],
+              [1.0, 49.0],
+              [-4.0, 0.0]
+            ]
+          },
+          {
+            "id": "lower_outer_rail",
+            "bounds": [
+              [-92.0, -8.0],
+              [1.0, 5.0],
+              [-28.0, -4.0]
+            ]
+          },
+          {
+            "id": "bore_bridge",
+            "bounds": [
+              [-92.0, -52.0],
+              [13.0, 37.0],
+              [-28.0, -4.0]
+            ]
+          },
+          {
+            "id": "upper_outer_rail",
+            "bounds": [
+              [-92.0, -8.0],
+              [45.0, 49.0],
+              [-28.0, -4.0]
+            ]
+          },
+          {
+            "id": "lower_inner_rail",
+            "bounds": [
+              [-80.0, -8.0],
+              [5.0, 13.0],
+              [-28.0, -4.0]
+            ]
+          },
+          {
+            "id": "upper_inner_rail",
+            "bounds": [
+              [-80.0, -8.0],
+              [37.0, 45.0],
+              [-28.0, -4.0]
+            ]
+          },
+          {
+            "id": "centre_raised_land",
+            "bounds": [
+              [-76.0, -52.0],
+              [13.0, 37.0],
+              [-4.0, 0.0]
+            ]
+          },
+          {
+            "id": "lower_raised_land",
+            "bounds": [
+              [-72.0, -52.0],
+              [1.0, 13.0],
+              [-4.0, 0.0]
+            ]
+          },
+          {
+            "id": "upper_raised_land",
+            "bounds": [
+              [-72.0, -52.0],
+              [37.0, 49.0],
+              [-4.0, 0.0]
+            ]
+          },
+          {
+            "id": "nose_bridge",
+            "bounds": [
+              [-28.0, 0.0],
+              [13.0, 37.0],
+              [-28.0, -12.0]
+            ]
+          },
+          {
+            "id": "lower_nose_shoulder",
+            "bounds": [
+              [-8.0, -4.0],
+              [9.0, 13.0],
+              [-28.0, -4.0]
+            ]
+          },
+          {
+            "id": "upper_nose_shoulder",
+            "bounds": [
+              [-8.0, -4.0],
+              [37.0, 41.0],
+              [-28.0, -4.0]
+            ]
+          }
+        ],
+        "cell_size": [4.0, 4.0, 4.0],
+        "grid_origin": [0.0, 1.0, 0.0],
+        "padding_fraction": 0.0,
+        "max_cells": 250000,
+        "out_meshfile": ".//Test_results//Parts01_BoreRim_explicit_polycube_seed.inp",
+        "quality_report": ".//Test_results//Parts01_BoreRim_explicit_polycube_seed_quality.json"
+      }
+    },
+    "5": {
+      "Proc_Mesh_FitHexToSurface": {
+        "inp_source_meshfile": ".//Test_results//Parts01_BoreRim_explicit_polycube_seed.inp",
+        "inp_target_meshfile": ".//Test_results//Parts01_BoreRim_polycube_exterior.stl",
+        "out_meshfile": ".//Test_results//Parts01_BoreRim_explicit_polycube_fitted.med",
+        "surface_tolerance": 1.85,
+        "min_scaled_jacobian": 0.1,
+        "quality_report": ".//Test_results//Parts01_BoreRim_explicit_polycube_fit_quality.json"
+      }
+    },
+    "6": {
+      "Define_ScalarField_CombineGeometry": {
+        "field_id": "Parts01TargetSize",
+        "default_value": 8.0,
+        "overlap": "Minimum",
+        "regions": [
+          {
+            "name": "Small bore rim",
+            "geometry": {
+              "type": "Box",
+              "center": [-82.51593127561395, 15.069559873433878, -6.694229633748705],
+              "size": [1.5, 1.5, 1.5]
+            },
+            "value": 2.2,
+            "transition_width": 0.0
+          }
+        ]
+      }
+    },
+    "7": {
+      "Proc_Mesh_Octree": {
+        "Type": "Field",
+        "inp_meshfile": ".//Test_results//Parts01_BoreRim_explicit_polycube_fitted.med",
+        "Fieldfile": "Parts01TargetSize",
+        "num_refinements": 1,
+        "transition_method": "LocalDual",
+        "out_meshfile": "./Test_results/Parts01_BoreRim_refined.med"
+      }
+    },
+    "8": {
+      "Proc_Mesh_MappingHexElem": {
+        "inp_original_meshfile": ".//Test_results//Parts01_BoreRim_polycube.inp",
+        "inp_deformed_meshfile": ".//Test_results//Parts01_BoreRim_adaptive_tet.inp",
+        "inp_Hex_meshfile": "./Test_results/Parts01_BoreRim_refined.med",
+        "out_meshfile": ".//Test_results//Parts01_BoreRim_hex_mesh.med",
+        "method": "OptimizedPullback",
+        "surface_tolerance": 2.0,
+        "min_scaled_jacobian": 0.22,
+        "quality_report": "./Test_results/Parts01_BoreRim_pullback_quality.json",
+        "max_iteration": 60
+      }
+    },
+    "9": {
+      "Define_Lattice": {
+        "la_name": "Parts01Conformal",
+        "definition": {
+          "type": "ConformalLattice",
+          "definition": {
+            "meshfile": ".//Test_results//Parts01_BoreRim_hex_mesh.med",
+            "la_name": "SchwarzPrimitive",
+            "k": 0.0
+          }
+        }
+      }
+    },
+    "10": {
+      "Add_Lattice": {
+        "la_name": "Parts01Conformal",
+        "size": [1.0, 1.0, 1.0],
+        "thk": 0.15,
+        "Rot": [0.0, 0.0, 0.0],
+        "Trans": [0.0, 0.0, 0.0],
+        "Inv": false,
+        "Fill": false,
+        "Cube_Request": {}
+      }
+    },
+    "11": {
+      "Export": {
+        "outfile": ".//Test_results//Parts01_BoreRim_explicit_polycube_SchwarzPrimitive.stl"
+      }
+    }
+  },
+  "PostProcess": {
+    "CombineMeshes": true,
+    "CleanExportedMesh": true,
+    "RemovePartitionMeshFile": true,
+    "RemoveIsolatedParts": false,
+    "ExportLazPts": false
+  }
+}
